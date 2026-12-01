@@ -1,0 +1,21 @@
+{
+  "name": "enc-shaivra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch:papers": "bun run scripts/fetch-papers.ts",
+    "fetch:repos": "bun run scripts/fetch-repos.ts",
+    "index": "bun run scripts/build-index.ts",
+    "fetch": "bun run fetch:papers && bun run index",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

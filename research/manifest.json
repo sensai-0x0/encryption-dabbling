@@ -1,0 +1,671 @@
+{
+  "arxiv": [
+    {
+      "id": "2609.11882",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2611.32024",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2601.14926",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2606.26486",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2607.27510",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2611.36380",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2603.16735",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2601.21966",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2610.23078",
+      "domain": "cryptology",
+      "topic": "secure-messaging"
+    },
+    {
+      "id": "2605.17412",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2603.22109",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2601.20917",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2610.10992",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2610.30383",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2608.24447",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2609.35053",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2608.13948",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2611.39984",
+      "domain": "cryptology",
+      "topic": "post-quantum"
+    },
+    {
+      "id": "2611.27909",
+      "domain": "cryptology",
+      "topic": "metadata-privacy"
+    },
+    {
+      "id": "2611.22732",
+      "domain": "cryptology",
+      "topic": "metadata-privacy"
+    },
+    {
+      "id": "2608.13008",
+      "domain": "cryptology",
+      "topic": "metadata-privacy"
+    },
+    {
+      "id": "2609.01326",
+      "domain": "cryptology",
+      "topic": "metadata-privacy"
+    },
+    {
+      "id": "2611.28552",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2609.18275",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2610.33185",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2611.06124",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2602.17307",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2603.00544",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2611.16244",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2603.21694",
+      "domain": "cryptology",
+      "topic": "advanced-primitives"
+    },
+    {
+      "id": "2611.31335",
+      "domain": "cryptology",
+      "topic": "homomorphic"
+    },
+    {
+      "id": "2610.37061",
+      "domain": "cryptology",
+      "topic": "homomorphic"
+    },
+    {
+      "id": "2605.15774",
+      "domain": "cryptology",
+      "topic": "homomorphic"
+    },
+    {
+      "id": "2609.22018",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2603.09899",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2608.06826",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2607.14624",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2610.21488",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2607.25552",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2608.02494",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2601.20979",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2601.05922",
+      "domain": "mathematics",
+      "topic": "isogenies"
+    },
+    {
+      "id": "2606.18920",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2602.22414",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2608.03564",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2601.07511",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2608.02478",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2611.04336",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2609.02764",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2609.21612",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2608.12664",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2611.32605",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2605.17505",
+      "domain": "mathematics",
+      "topic": "lattices"
+    },
+    {
+      "id": "2609.17732",
+      "domain": "mathematics",
+      "topic": "coding-theory"
+    },
+    {
+      "id": "2611.34835",
+      "domain": "mathematics",
+      "topic": "coding-theory"
+    },
+    {
+      "id": "2606.31601",
+      "domain": "mathematics",
+      "topic": "coding-theory"
+    },
+    {
+      "id": "2604.17864",
+      "domain": "mathematics",
+      "topic": "coding-theory"
+    },
+    {
+      "id": "2602.09882",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2601.18287",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2607.26241",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2611.10134",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2605.03551",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2608.00636",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2601.03465",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2610.30921",
+      "domain": "mathematics",
+      "topic": "nonstandard-algebra"
+    },
+    {
+      "id": "2610.03590",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2608.17629",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2607.28561",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2603.08916",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2611.05985",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2609.40289",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2611.07413",
+      "domain": "ancillary",
+      "topic": "unclonable-quantum"
+    },
+    {
+      "id": "2607.01989",
+      "domain": "ancillary",
+      "topic": "qkd-randomness"
+    },
+    {
+      "id": "2603.28085",
+      "domain": "ancillary",
+      "topic": "qkd-randomness"
+    },
+    {
+      "id": "2604.16174",
+      "domain": "ancillary",
+      "topic": "qkd-randomness"
+    },
+    {
+      "id": "2611.33270",
+      "domain": "ancillary",
+      "topic": "qkd-randomness"
+    },
+    {
+      "id": "2603.04493",
+      "domain": "ancillary",
+      "topic": "qkd-randomness"
+    },
+    {
+      "id": "2604.21394",
+      "domain": "ancillary",
+      "topic": "steganography-ai"
+    },
+    {
+      "id": "2606.09135",
+      "domain": "ancillary",
+      "topic": "steganography-ai"
+    },
+    {
+      "id": "2602.23163",
+      "domain": "ancillary",
+      "topic": "steganography-ai"
+    },
+    {
+      "id": "2609.28900",
+      "domain": "ancillary",
+      "topic": "steganography-ai"
+    },
+    {
+      "id": "2609.24994",
+      "domain": "ancillary",
+      "topic": "steganography-ai"
+    },
+    {
+      "id": "2608.05736",
+      "domain": "ancillary",
+      "topic": "ml-cryptanalysis"
+    },
+    {
+      "id": "2606.10692",
+      "domain": "ancillary",
+      "topic": "ml-cryptanalysis"
+    },
+    {
+      "id": "2609.09553",
+      "domain": "ancillary",
+      "topic": "ml-cryptanalysis"
+    },
+    {
+      "id": "2605.04352",
+      "domain": "ancillary",
+      "topic": "ml-cryptanalysis"
+    },
+    {
+      "id": "2602.02689",
+      "domain": "ancillary",
+      "topic": "ml-cryptanalysis"
+    },
+    {
+      "id": "2607.04936",
+      "domain": "ancillary",
+      "topic": "physical-dynamical"
+    },
+    {
+      "id": "2608.11187",
+      "domain": "ancillary",
+      "topic": "physical-dynamical"
+    },
+    {
+      "id": "2601.01916",
+      "domain": "ancillary",
+      "topic": "physical-dynamical"
+    },
+    {
+      "id": "2603.20937",
+      "domain": "ancillary",
+      "topic": "physical-dynamical"
+    },
+    {
+      "id": "2605.21118",
+      "domain": "ancillary",
+      "topic": "physical-dynamical"
+    }
+  ],
+  "documents": [
+    {
+      "slug": "signal-x3dh",
+      "domain": "protocols/signal",
+      "title": "The X3DH Key Agreement Protocol",
+      "url": "https://signal.org/docs/specifications/x3dh/x3dh.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "signal-pqxdh",
+      "domain": "protocols/signal",
+      "title": "The PQXDH Key Agreement Protocol",
+      "url": "https://signal.org/docs/specifications/pqxdh/pqxdh.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "signal-double-ratchet",
+      "domain": "protocols/signal",
+      "title": "The Double Ratchet Algorithm",
+      "url": "https://signal.org/docs/specifications/doubleratchet/doubleratchet.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "signal-mlkem-braid",
+      "domain": "protocols/signal",
+      "title": "The ML-KEM Braid Protocol (SPQR / Triple Ratchet)",
+      "url": "https://signal.org/docs/specifications/mlkembraid/mlkembraid.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "signal-sesame",
+      "domain": "protocols/signal",
+      "title": "The Sesame Algorithm: Session Management for Asynchronous Message Encryption",
+      "url": "https://signal.org/docs/specifications/sesame/sesame.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "signal-xeddsa",
+      "domain": "protocols/signal",
+      "title": "The XEdDSA and VXEdDSA Signature Schemes",
+      "url": "https://signal.org/docs/specifications/xeddsa/xeddsa.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "matrix-olm",
+      "domain": "protocols/matrix",
+      "title": "Olm: A Cryptographic Ratchet",
+      "url": "https://gitlab.matrix.org/matrix-org/olm/-/raw/master/docs/olm.md",
+      "format": "md"
+    },
+    {
+      "slug": "matrix-megolm",
+      "domain": "protocols/matrix",
+      "title": "Megolm Group Ratchet",
+      "url": "https://gitlab.matrix.org/matrix-org/olm/-/raw/master/docs/megolm.md",
+      "format": "md"
+    },
+    {
+      "slug": "matrix-vodozemac-audit-least-authority",
+      "domain": "protocols/matrix",
+      "title": "Least Authority: Matrix vodozemac Final Audit Report",
+      "url": "https://matrix.org/media/Least%20Authority%20-%20Matrix%20vodozemac%20Final%20Audit%20Report.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "arxiv-2408.12743-matrix-reloaded",
+      "domain": "protocols/matrix",
+      "title": "The Matrix Reloaded: A Mechanized Formal Analysis of the Matrix Cryptographic Suite",
+      "url": "https://export.arxiv.org/pdf/2408.12743",
+      "format": "pdf"
+    },
+    {
+      "slug": "rfc9420-mls",
+      "domain": "protocols/standards",
+      "title": "RFC 9420: The Messaging Layer Security (MLS) Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9420.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "rfc9750-mls-architecture",
+      "domain": "protocols/standards",
+      "title": "RFC 9750: The Messaging Layer Security (MLS) Architecture",
+      "url": "https://www.rfc-editor.org/rfc/rfc9750.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "nist-fips-203-ml-kem",
+      "domain": "protocols/standards",
+      "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "nist-fips-204-ml-dsa",
+      "domain": "protocols/standards",
+      "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "nist-fips-205-slh-dsa",
+      "domain": "protocols/standards",
+      "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "noise-protocol-framework",
+      "domain": "protocols/standards",
+      "title": "The Noise Protocol Framework",
+      "url": "https://noiseprotocol.org/noise.pdf",
+      "format": "pdf"
+    },
+    {
+      "slug": "apple-imessage-pq3-formal-analysis",
+      "domain": "protocols/standards",
+      "title": "A Formal Analysis of the iMessage PQ3 Messaging Protocol (Basin et al.)",
+      "url": "https://security.apple.com/assets/files/A_Formal_Analysis_of_the_iMessage_PQ3_Messaging_Protocol_Basin_et_al.pdf",
+      "format": "pdf"
+    }
+  ],
+  "manual": [
+    {
+      "title": "Practically-exploitable Cryptographic Vulnerabilities in Matrix (Albrecht et al., IEEE S&P 2023)",
+      "url": "https://eprint.iacr.org/2023/485",
+      "reason": "IACR ePrint returns 403 to automated clients; download manually in a browser"
+    },
+    {
+      "title": "Formal verification of PQXDH (Bhargavan et al., USENIX Security 2024)",
+      "url": "https://eprint.iacr.org/2024/702",
+      "reason": "IACR ePrint returns 403 to automated clients; download manually in a browser"
+    }
+  ],
+  "repos": [
+    {
+      "name": "libsignal",
+      "url": "https://github.com/signalapp/libsignal",
+      "why": "Signal's Rust core: X3DH/PQXDH, Double Ratchet, ML-KEM Braid (SPQR), sealed sender",
+      "clone": true
+    },
+    {
+      "name": "vodozemac",
+      "url": "https://github.com/matrix-org/vodozemac",
+      "why": "Rust Olm/Megolm used by Element; audited by Least Authority",
+      "clone": true
+    },
+    {
+      "name": "matrix-rust-sdk",
+      "url": "https://github.com/matrix-org/matrix-rust-sdk",
+      "why": "matrix-sdk-crypto: Element's E2EE state machine (device verification, key backup, cross-signing)",
+      "clone": true
+    },
+    {
+      "name": "matrix-spec",
+      "url": "https://github.com/matrix-org/matrix-spec",
+      "why": "Source of the Matrix spec incl. end-to-end encryption module",
+      "clone": true
+    },
+    {
+      "name": "element-web",
+      "url": "https://github.com/element-hq/element-web",
+      "why": "Element client; crypto delegated to matrix-rust-sdk via WASM. Large, so not cloned by default",
+      "clone": false
+    },
+    {
+      "name": "openmls",
+      "url": "https://github.com/openmls/openmls",
+      "why": "Rust implementation of MLS (RFC 9420)",
+      "clone": true
+    },
+    {
+      "name": "mls-rs",
+      "url": "https://github.com/awslabs/mls-rs",
+      "why": "AWS's MLS implementation with PQ cipher-suite experiments",
+      "clone": true
+    },
+    {
+      "name": "liboqs",
+      "url": "https://github.com/open-quantum-safe/liboqs",
+      "why": "Open Quantum Safe C library: ML-KEM, ML-DSA, SLH-DSA, Falcon, HQC, Classic McEliece",
+      "clone": true
+    },
+    {
+      "name": "PQClean",
+      "url": "https://github.com/PQClean/PQClean",
+      "why": "Clean, portable reference implementations of PQ schemes",
+      "clone": true
+    },
+    {
+      "name": "libcrux",
+      "url": "https://github.com/cryspen/libcrux",
+      "why": "Formally verified (hax/F*) ML-KEM, ML-DSA and classical primitives",
+      "clone": true
+    },
+    {
+      "name": "tfhe-rs",
+      "url": "https://github.com/zama-ai/tfhe-rs",
+      "why": "TFHE fully homomorphic encryption in Rust",
+      "clone": true
+    },
+    {
+      "name": "the-sqisign",
+      "url": "https://github.com/SQISign/the-sqisign",
+      "why": "SQIsign isogeny signature reference implementation (NIST additional-signatures round)",
+      "clone": true
+    }
+  ]
+}

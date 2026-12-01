@@ -1,0 +1,63 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Purpose
+
+A research workspace for exploring novel encryption. Right now it is a curated, reproducible **corpus** of papers, protocol specs and reference implementations, plus the bun tooling that fetches it. No cipher code exists yet. Put new experimental constructions in their own top-level folder, not under `research/`.
+
+## Commands
+
+Use bun only. Do not use npm, yarn or pnpm.
+
+```bash
+bun install
+bun test                       # all unit tests
+bun test scripts/lib/paths     # one test file (matched by path substring)
+bun test -t "rejects"          # tests whose name matches a pattern
+bun run typecheck              # tsc --noEmit (strict, noUncheckedIndexedAccess)
+
+bun run fetch                  # fetch:papers then index
+bun run fetch:papers           # download everything in the manifest (resumable; skips existing files)
+bun run fetch:papers 2609.11882 signal-pqxdh   # only entries whose id/slug contains a filter
+bun run fetch:repos            # shallow-clone clone:true repos into research/repos/ (gitignored)
+bun run fetch:repos element-web                # clone a repo that has clone:false
+bun run index                  # regenerate research/INDEX.md
+```
+
+You need `pdftotext` (poppler) on your PATH for the PDF→Markdown step.
+
+## Architecture
+
+**`research/manifest.json` is the single source of truth.** Everything else is derived from it, either downloaded or generated. To add or remove sources, edit the manifest and then run `bun run fetch`. Never hand-edit `research/INDEX.md`.
+
+The manifest has four sections, validated by the zod schema in `scripts/lib/manifest.ts`:
+- `arxiv[]` has `{id, domain, topic}`. Ids have no version suffix; the latest version comes from the arXiv API. `domain` is a folder under `research/` and `topic` groups entries in the index.
+- `documents[]` holds non-arXiv specs (Signal, Matrix/Olm/Megolm, RFCs, NIST FIPS, Noise, PQ3) with an explicit `slug` and `format` (`pdf` or `md`).
+- `manual[]` lists sources that block automated clients (IACR ePrint returns 403). Do not work around this. List them so a human can download them.
+- `repos[]` lists GitHub reference implementations. `clone:false` marks repos that are too large to clone by default.
+
+Pipeline (`scripts/fetch-papers.ts`):
+1. Batch-fetch arXiv metadata and cache it in `research/.meta/arxiv.json`. Cached ids are never refetched.
+2. Download each PDF to `research/<domain>/raw/<slug>.pdf`. Writes are atomic (`.part` then rename), and the response must start with the `%PDF-` magic bytes or it is rejected as a paywall or HTML page.
+3. Convert each PDF to `<slug>.md` with `pdftotext -layout`.
+
+arXiv slugs are `<id>-<kebab title, ≤8 words>`. The slug must stay identical across `.pdf` and `.md`.
+
+**Respect arXiv rate limits.** Use `export.arxiv.org` and leave ≥3s between requests (`ARXIV_DELAY_MS`). Don't parallelise arXiv downloads.
+
+### Corpus layout
+
+```
+research/
+  cryptology/raw/      2026 arXiv: secure messaging, PQC, metadata privacy, advanced primitives, FHE
+  mathematics/raw/     2026 arXiv: isogenies, lattices/SVP, coding theory, non-standard algebra (braid, tropical, operad, Clifford)
+  ancillary/raw/       2026 cross-domain: unclonable/quantum crypto, QKD & randomness, LLM steganography, ML cryptanalysis, PUFs/chaos
+  protocols/{signal,matrix,standards}/raw/
+  repos/               shallow clones (gitignored)
+```
+
+Each `raw/` folder follows the `/download-papers` → `/decompose-research` convention. Running `/decompose-research` on a `raw/` folder produces a sibling `processed/` folder with one digest per paper. Run `/meta-analysis` over the `processed/` folders for cross-paper synthesis.
+
+### Element / Matrix note
+Element clients delegate all E2EE to `matrix-rust-sdk` (`crates/matrix-sdk-crypto`), which builds on `vodozemac` (Olm/Megolm). Read those two repos for Element's crypto. `element-web` is UI code.
