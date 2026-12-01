@@ -1,0 +1,423 @@
+# Implementing Shaivra — a step-by-step guide
+
+> **What this is.** This is the build order for the protocol in `goal.md` and `analysis/YOLO.md`: the Shaivra Quad Ratchet. The guide turns milestones P0–P5 into concrete steps. Each step has an input, an output, and a gate. A gate is a test that must pass before the next step starts.
+>
+> **What this is not.** It is not a proof, and nothing in it is audited. Every property marked **[CLAIM]** stays a claim until the step that tests it has passed. If a gate fails, the guide says what to do, and sometimes the answer is "stop".
+>
+> **Status when written:** 2026-12-02, pre-P0. No cipher code exists. `cli/src/cipher.rs` still wires in `Pending`.
+
+---
+
+## How to read this guide
+
+| If you want to… | Read |
+|---|---|
+| Know what you are building | §1 |
+| Know what must be decided before any code | §2 |
+| Build it | §3–§10, in order |
+| Check a byte count, label or dependency | Appendices A–C |
+
+The steps follow the milestone table in `goal.md`, with one change: **the capacity measurement in P2 is pulled forward** to run alongside P0. Both are kill criteria. P2's measurement takes days and needs no cryptography, so there is no reason to build a state machine before knowing whether the carrier can hold it.
+
+```
+Step 0  Freeze the spec ─────────────────────────────┐
+Step 1  P0  Combiner proof (Tamarin/ProVerif)   ◄─ KILL GATE
+Step 2  P2a Capacity + determinism measurement  ◄─ KILL GATE   (parallel with Step 1)
+Step 3  P1  SCKA lane state machine
+Step 4  P2b Stego codec
+Step 5  P3  Hedged-entropy extractor
+Step 6  P4  Quad combiner + clone tripwire
+Step 7  P5  Auditor harness                      ◄─ KILL GATE
+Step 8      Wire into the CLI (flip is_available)
+```
+
+---
+
+## 1. What you are building
+
+Shaivra leaves Signal's Triple Ratchet unchanged on the **visible** channel. Beside it runs a **covert lane**: a sparse continuous key agreement (SCKA) with these properties:
+
+- Its messages are a Classic McEliece ciphertext, a SQIsign signature and a cross-lane commitment.
+- They are erasure-coded and hidden in ordinary LLM-generated text.
+- Its output key is mixed into the root key as a **fourth strand**.
+- All randomness passes through a **hedged-entropy extractor**.
+- The two lanes commit to each other's transcripts, so a silently cloned device that starts sending creates a detectable divergence.
+
+```
+ visible lane  ─ DR (X25519) ──────────┐
+               ─ SPQR (ML-KEM braid) ──┼─► combiner ─► root ─► chain ─► AEAD
+ covert  lane  ─ McEliece SCKA (stego) ┘      ▲
+                                              │
+          r = Ext_s( OS_RNG ∥ HKDF(state) ∥ device_share )
+```
+
+### 1.1 What the covert lane buys, and when
+
+Copy this table into any write-up, and do not upgrade the wording without new evidence. It restates `analysis/02-avenue.md` §2.
+
+| Property | Gained? | Condition |
+|---|---|---|
+| Undetectable to censors and non-compromised observers | Yes, *if* Step 7 passes | The measured stego gap is ≤ ε |
+| PCS against an attacker who stole software state | **Only with a device share** (PUF or TEE) that the attacker lacks, or a carrier platform the attacker does not watch | Otherwise the stolen state lets them trial-decode the lane |
+| Detection of silent cloning | Partial | Only a clone that *sends* is detected. A passive clone is not. |
+| Faster PCS than SPQR | **No** | The covert lane heals over days, by design |
+
+### 1.2 Threat model
+
+Signal's model (an active network, plus full state compromise at chosen times), extended with:
+
+- **A1** Endpoint entropy failure: an early-boot hole or a subverted RNG path (`2611.32024`).
+- **A2** Correlated hybrid failure: one event breaks X25519 and ML-KEM together (`2611.39984`).
+- **A3** Censor or auditor: wants to learn *whether* key agreement is happening.
+- **A4** Silent cloner: copies device state and keeps operating.
+
+The adversary cannot clone the device share. It also cannot watch every carrier platform *and* hold the device share at the same time.
+
+---
+
+## 2. Decisions to make before any code
+
+`AGENTS.md` lets agents edit only `cli/src/`. It also forbids adding dependencies or crates without asking. Each item below therefore needs the **lead's** written decision. Record each one in `src/state/log.md` before the step that needs it.
+
+| # | Decision | Recommendation | Why it matters |
+|---|---|---|---|
+| D1 | Where the core lives | A `crates/` directory: `shaivra-core`, `shaivra-stego`, `shaivra-sqisign-sys`. Keep `cli/` as a thin front end. | Resolves the open question in `status.md`. Keeps `unsafe` confined to one `-sys` crate. |
+| D2 | Licence | Decide **before** linking `spqr` or `libsignal`. Both are **AGPL-3.0-only** ([SPQR licence](https://remotebranch.eu/Stowage/SparsePostQuantumRatchet/raw/branch/main/README.md)). | Linking them makes the `shaivra` binary AGPL. libcrux, the-sqisign and raptorq are Apache-2.0. |
+| D3 | McEliece crate | `classic-mceliece-rust` 3.1.x: pure safe Rust, passes the reference KATs, and is libcrux-psq's own dependency. **No audit found.** Do **not** use `pqcrypto-classicmceliece`, which is unmaintained ([RUSTSEC-2026-0167](https://rustsec.org/advisories/RUSTSEC-2026-0167)). | `rules/rust.md` requires primitives from audited crates. This crate falls short of that, and the gap must be written down. |
+| D4 | SQIsign binding | A new `shaivra-sqisign-sys` crate that builds `research/repos/the-sqisign` with CMake and binds `nistapi` via FFI. It is the **only** crate allowed `unsafe`, and every block carries a `// SAFETY:` comment. | No Rust SQIsign crate exists. `rules/rust.md` allows a single FFI crate to opt in to `unsafe`. |
+| D5 | ML-DSA / ML-KEM | `libcrux-ml-kem` and `libcrux-ml-dsa` (formally verified with hax/F\*). If RustCrypto `ml-dsa` is ever used, pin **≥ 0.1.0-rc.4** ([CVE-2026-24850](https://nvd.nist.gov/vuln/detail/CVE-2026-24850)). | Prefer verified code. The RustCrypto crate states it has never been audited. |
+| D6 | Extractor | See Step 5. No audited Rust Toeplitz crate was found, so the lead must approve one of: a small in-repo Toeplitz hash validated against `randextract` test vectors, or HKDF-Extract with a computational argument instead of the leftover hash lemma. | Either choice changes which theorem the proof can use. |
+| D7 | What the CLI means | `shaivra encrypt` today takes a file. Shaivra is a **session** ratchet. Decide whether the CLI drives sessions (state file, peer identity) or only exports keys. | Until D7 is decided, `Backend` stays `Pending`. |
+
+---
+
+## 3. Step 0 — Freeze the specification
+
+**Input:** `analysis/YOLO.md`.
+**Output:** `docs/spec/shaivra-v1.md`. This needs the lead's approval to create.
+
+Write down every byte. A Tamarin model, a Rust test and a future auditor must all read the same document. At minimum, the spec covers the following.
+
+1. **Domain-separation labels.** Use Appendix B as the starting registry. Changing a label is a breaking change (`rules/rust.md`).
+2. **Strand encoding in the combiner.** Encode every strand as `presence_tag(1 B) ∥ len(u16 BE) ∥ bytes`. An absent strand (⊥) is `0x00 ∥ 0x0000`. A present strand is `0x01 ∥ len ∥ key`. Never let ⊥ and a present all-zero key encode the same way.
+3. **The root step.**
+   ```
+   ikm  = enc(k_dr) ∥ enc(k_spqr) ∥ enc(k_cov)
+   info = "shaivra/root/v1" ∥ u64(ep_spqr) ∥ u64(ep_cov)
+   rk'  = HKDF-SHA-256(salt = rk, ikm, info, L = 32)
+   ```
+4. **The covert epoch payload** (Appendix A gives the sizes).
+   ```
+   xc   = SHA-256("shaivra/xc/v1" ∥ u64(ep_vis) ∥ tip_vis ∥ u64(ep_cov) ∥ tip_cov)
+   body = u64(ep_cov) ∥ ct_mceliece ∥ xc
+   sig  = SQIsign.Sign(sk_lane, "shaivra/lane-sig/v1" ∥ body)
+   payload = body ∥ sig
+   ```
+   `ep_vis` goes inside `xc` on purpose. Each side compares the peer's `xc` against **its own visible tip at that epoch**, not its latest tip. Reordering and message loss then cannot cause a false clone alarm (see Step 6).
+5. **The claims list.** Number every **[CLAIM]** from YOLO and name the step that tests it.
+
+**Gate 0:** the spec has no "TBD" in any byte layout, and every [CLAIM] is mapped to a step.
+
+---
+
+## 4. Step 1 (P0) — Prove the combiner cannot hurt the visible lane
+
+**This is the first kill gate.** If a malicious `k_cov` can weaken the Triple Ratchet, stop the project (`goal.md`).
+
+### 4.1 What exactly to prove
+
+Write the property in two forms, because neither one covers it alone.
+
+**(a) Symbolic (Tamarin 1.12 or ProVerif).** Model `k_cov` as **adversary-chosen**: the attacker supplies it, possibly as a function of everything it has seen. Then prove:
+
+- **L1 Secrecy preservation:** if `rk` is secret, *or* the round's `k_dr` is honest and secret, *or* `k_spqr` is honest and secret, then `rk'` is secret. This must hold for every `k_cov`.
+- **L2 PCS preservation:** after a full state compromise, one honest DR round trip, or one honest SPQR epoch, restores secrecy of later message keys. This is exactly as in the Triple Ratchet without the fourth strand.
+- **L3 No strand confusion:** no `(k_dr, k_spqr, ⊥)` and `(k_dr', k_spqr', k_cov)` produce the same `ikm` unless the components are equal. This tests the encoding from Step 0.
+- **L4 Epoch binding:** a replayed or rolled-back covert key changes `info`, so it cannot reproduce an earlier `rk'`.
+- **Sanity lemmas:** every rule is reachable (an `exists-trace` lemma per step). Without these, a model that proves L1 by never running is useless.
+
+Starting points, all in the corpus or linked:
+
+- Signal's SPQR design was modelled in **ProVerif** by Cryspen ([Cryspen post](https://cryspen.com/post/signal-spqr-verification/)). If those models are available, extend them with a third ikm input instead of starting from zero.
+- `2609.11882` built Tamarin models of Signal and WhatsApp that a runtime monitor checks against real executions. Reuse its rule structure for the Double Ratchet part.
+- A 2026 ProVerif analysis of the Double Ratchet found forward-secrecy attacks automatically ([Oxford MRG](https://mrg.cs.ox.ac.uk/publications/automated-formal-analysis-of-signals-double-ratchet-attacks-fixes-and-security-proofs/main.pdf)). Check your DR model against those attacks before trusting it.
+- Tamarin's latest release is 1.12.0 (March 2026) ([releases](https://www.github.com/tamarin-prover/tamarin-prover/releases)).
+
+**(b) Computational write-up.** A symbolic model treats HKDF as a perfect hash, so it **cannot** see the real risk. The real risk is whether HMAC stays a PRF in its *message* input when part of that input is adversarial. Write a two-page argument:
+
+- When `rk` is secret, `HKDF-Extract(rk, ikm)` is HMAC keyed by `rk`. This is a PRF, so adversarial `ikm` does no harm.
+- When `rk` is compromised, security rests on HMAC as a **dual PRF**, keyed through `ikm` by the honest `k_dr` or `k_spqr`. Concatenation followed by HKDF-Extract is the hybrid-KEM combiner whose security under the dual-PRF assumption on HMAC was proven by Bindel et al. ([discussion](https://arxiv.org/pdf/2611.21528)). The dual-PRF property of HMAC was itself only rigorously established in 2023 ([draft-wang-cfrg-key-combiners](https://www.ietf.org/archive/id/draft-wang-cfrg-key-combiners-01.txt)).
+- State the gap honestly: in those proofs the honest secret sits at a fixed position among other inputs of fixed length. Check that the length-prefixed encoding from Step 0 keeps that true when `k_cov` is adversarial and variable-length. **If it does not, make `k_cov` fixed-length (32 B) and drop the length field for it.**
+
+### 4.2 Deliverables
+
+```
+proofs/
+  shaivra_combiner.spthy    # Tamarin, or .pv for ProVerif
+  README.md                 # how to run, expected lemma output, runtime
+  computational.md          # the dual-PRF argument in (b)
+```
+
+**Gate 1:** L1–L4 and all sanity lemmas are verified. The computational argument has been reviewed by someone other than its author. Log the exact Tamarin/ProVerif version and run time in `src/state/log.md`.
+
+**If L1 or L2 fails:** read the counterexample trace. If an encoding change fixes it, change Step 0 and re-run. If the failure comes from the fourth strand itself, **stop**. That is the first kill criterion in `goal.md`.
+
+---
+
+## 5. Step 2 (P2a) — Measure capacity and determinism first
+
+**This is a kill gate, and it needs no cryptography.** Run it alongside Step 1.
+
+### 5.1 Determinism: can two machines reproduce the same distribution?
+
+White-box provably secure steganography needs both parties to compute **bit-identical next-token distributions**. The list-decoding scheme (`2604.21394`) says outright that "tokenisation or numerical mismatches would break synchronisation". GPU inference is usually not batch-invariant: changing the batch shape changes the reduction order and therefore the logits. Batch-invariant kernels exist but cost throughput ([survey of fixes](https://arxiv.org/pdf/2609.25624); [SGLang deterministic mode](https://sgl-project.github.io/_sources/advanced_features/deterministic_inference.md)). One integer-only inference paper reports exact int32 logits ([NeurIPS 2026](https://neurips.cc/virtual/2026/178970)). I found no evidence either way that llama.cpp's CPU or CUDA paths are batch-invariant, and upgrading llama.cpp versions can change token sequences.
+
+Procedure:
+
+1. Pin one open-weights model file by SHA-256, one inference build, one quantisation, CPU only, a fixed thread count and batch size 1.
+2. On two different machines, generate 10⁴ prompts × 200 tokens. Hash every logit vector.
+3. **Gate 2a:** 100% of logit hashes match, *or* switch to a black-box scheme (§5.2, row 2), which needs only a shared seed and the text.
+
+### 5.2 Capacity: does one covert epoch fit in a week?
+
+The payload is **336 B** (Appendix A). With rate-½ fountain coding it becomes **5,376 bits** of cover capacity per covert epoch. The kill criterion is one epoch per week.
+
+| Scheme (corpus) | Published rate | Tokens needed per epoch | Notes |
+|---|---|---|---|
+| List-decoding PSS (`2604.21394`) | Approaches the mean token entropy H bits/token; F1 of a steganalyser ≈ 50% | ≈ 5,376 / H. **H is unmeasured for your carrier.** | White-box. Needs Gate 2a. |
+| Feedback coding, BAM (`2609.24994`) | 8 bits in about 50 tokens, 0–0.1% error | ≈ 33,600 tokens | Black-box: shared seed only. 6–30% slower than ArcMark. |
+| Seed channel (`2606.09135`) | 32 bits per generation, recovered from about 300 tokens with a known prompt | about 168 generations | No sampler change. The payload must already be uniform-looking ciphertext. |
+
+Procedure:
+
+1. Collect a realistic carrier corpus: the kinds of text the user really generates (replies, summaries, commit messages). Do not use synthetic high-temperature prose.
+2. Measure the per-token entropy H on that corpus with the pinned model.
+3. Compute weekly capacity = H × (tokens the user really generates per week) × (fraction of the time the user would accept assisted text).
+
+**Gate 2b:** measured weekly capacity ≥ 5,376 bits, with margin. **If not:** shrink the payload (drop SQIsign and authenticate with a MAC keyed from the visible lane, giving 136 B) and re-measure. If even that fails, the avenue shrinks to "covert PSK refresh" (`analysis/02-avenue.md` §3).
+
+---
+
+## 6. Step 3 (P1) — The SCKA lane state machine
+
+**Input:** the frozen spec. **Output:** `crates/shaivra-core/src/lane/` (after D1).
+
+### 6.1 Shape
+
+Reuse the SCKA interface from the ML-KEM Braid spec without changes (`signal-mlkem-braid`), so proofs and intuitions carry over. Keep the carrier abstract:
+
+```rust
+/// Moves opaque, already-encrypted chunks. Knows nothing about keys.
+pub trait Carrier {
+    fn send(&mut self, chunk: &Chunk) -> Result<(), CarrierError>;
+    fn poll(&mut self) -> Result<Vec<Chunk>, CarrierError>;
+}
+
+/// The covert SCKA, as in the braid spec: Send / Receive, keys only at epoch boundaries.
+pub struct Lane<K: Kem, S: LaneSigner> { /* private state, Zeroizing secrets */ }
+
+impl<K: Kem, S: LaneSigner> Lane<K, S> {
+    pub fn send(&mut self, rng: &mut impl CryptoRng) -> Result<Outbound, LaneError>;
+    pub fn receive(&mut self, chunk: Chunk) -> Result<Option<EpochKey>, LaneError>;
+}
+```
+
+Rules from `rules/rust.md` that bite here:
+
+- `Epoch(u64)` and `Chunk(Vec<u8>)` are newtypes.
+- `EpochKey` lives in `Zeroizing`, with no `Clone` and no derived `Debug`.
+- Compare `xc` values with `subtle::ConstantTimeEq`.
+- Every failure is a typed `LaneError`. Nothing panics on peer input.
+
+### 6.2 Build order (TDD)
+
+1. **Fakes first, named as fakes.** `#[cfg(test)] struct FakeKem` and `FakeSigner` must be visibly non-cryptographic (for example, `ct = epoch.to_be_bytes()`), so nobody mistakes them for real crypto (`AGENTS.md` hard stop).
+2. **Property tests (`proptest`)** over random schedules of send, drop, duplicate and reorder:
+   - *Agreement:* when both sides emit a key for epoch e, the keys are equal.
+   - *Monotonicity:* epochs are strictly increasing. An old chunk never rolls an epoch back.
+   - *Uniqueness:* no two epochs yield the same key.
+   - *Liveness:* when loss is below the fountain code's overhead, every epoch eventually completes.
+3. **Erasure coding:** wrap the payload with `raptorq` (RFC 6330, Apache-2.0). Reconstruction succeeds with probability 1 − 1/256^(h+1) after K + h packets ([raptorq docs](https://docs.rs/crate/raptorq/latest)). Pick the overhead h from Step 2's measured loss rate.
+4. **Real KEM:** swap `FakeKem` for Classic McEliece 348864. The public key (261,120 B) is sent **once per rotation period over the visible lane**, signed with ML-DSA. Only the 96 B ciphertext travels covertly.
+5. **Real lane signature:** SQIsign `p324_3` through `shaivra-sqisign-sys` (D4). The clone's `api.h` gives an 83 B public key and a 200 B signature. Test against the KAT files in `the-sqisign/KAT`. SQIsign is a NIST additional-signatures **round-3** candidate, not a standard ([NIST, May 2026](https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc)). Keep it behind the `LaneSigner` trait so it can be replaced.
+
+**Gate 3:** 100% of the property tests pass on ≥ 10⁵ random schedules with real primitives. The KAT tests pass. `cargo clippy -D warnings` is clean.
+
+---
+
+## 7. Step 4 (P2b) — The stego codec
+
+**Input:** the scheme chosen by Step 2. **Output:** `crates/shaivra-stego/`.
+
+1. **Encrypt before you embed.** The embedded bits must already be pseudorandom. `2606.09135` notes that its "perfect security" argument assumes a uniform seed. Derive the stego key per YOLO §3.2: `K_stego = HKDF(root_k ∥ device_share, "shaivra/stego/v1" ∥ epoch)`. Encrypt the chunk with an AEAD under a key derived from it.
+2. **Implement the codec as a `Carrier`**, so Step 3's property tests run unchanged over real cover text.
+3. **Harness:** run inference out of process (the pinned model from Step 2), and give the codec only token distributions or token IDs. That keeps model code out of the trusted core.
+4. **Measure real throughput:** bits per token, decode error rate, and time per epoch, on the carrier corpus from Step 2.
+
+**Gate 4:** the lane's property tests pass over the real codec. The decode error per epoch is below the fountain code's tolerance. Measured capacity meets Gate 2b.
+
+---
+
+## 8. Step 5 (P3) — Hedged entropy
+
+**Output:** `crates/shaivra-core/src/hedge/`.
+
+### 8.1 Sources
+
+```rust
+pub trait EntropySource {
+    /// Returns bytes plus the *claimed* min-entropy in bits. Claims are audited in tests.
+    fn draw(&mut self, n: usize) -> Result<(Zeroizing<Vec<u8>>, MinEntropyBits), EntropyError>;
+}
+```
+
+There are three sources: `getrandom` (OS), `HKDF(state, "shaivra/hedge/v1")`, and a `DeviceShare` slot. The slot holds a PUF response when hardware exists, and otherwise a TEE-sealed secret. The TEE secret is weaker: it can be cloned by an attacker who compromises the TEE.
+
+### 8.2 The extractor — choose deliberately (D6)
+
+The leftover hash lemma bounds in `2603.04493` and `2611.33270` apply to **universal hash families**. `2611.33270` shows the bound is tight up to a constant for 4-universal families. Two options:
+
+- **Toeplitz hashing (information-theoretic).** No audited Rust crate was found. The `randextract` reference library provides test vectors, and its authors found a real bug in a deployed Toeplitz implementation ([randextract](https://arxiv.org/pdf/2506.00124)). FFT-accelerated Toeplitz hashing has leaked keys through power analysis, so use the plain O(n·m) constant-time matrix product. This is an in-repo primitive and needs explicit sign-off under `rules/rust.md`.
+- **HKDF-Extract (computational).** Uses an audited crate. You lose the information-theoretic bound and argue with HMAC as a randomness extractor instead.
+
+### 8.3 A flaw to fix in the YOLO claim
+
+YOLO §5 says the output is uniform "as long as *any one* source holds enough min-entropy". With a **public, fixed seed** `s`, that is false against A1. A subverted RNG shim that knows `s` can choose its output to bias `Ext_s`, because seeded extractors require the source to be independent of the seed. Before claiming hedging, do one of the following:
+
+- (a) Derive `s` per session from a source the shim cannot see (for example, the device share), and prove that independence.
+- (b) Apply the extractor only to the honest-by-assumption sources, and combine its output with the OS RNG through a computational combiner.
+- (c) Downgrade the claim to "uniform if the OS RNG is not adversarial and *some* source has entropy".
+
+Record which one you chose as a [CLAIM] in the spec.
+
+### 8.4 Fault injection
+
+Reproduce the Entropy Attack Suite from `2611.32024` against all three strands:
+
+- an early-boot deterministic window (the DRBG is a function of a b-bit seed);
+- an RNG-path shim that replaces RNG output with a 16-bit LCG.
+
+That paper found Hamming-weight checks look normal *even when the key was fully recoverable*. So test by **recovering keys from transcripts**, not with statistical tests.
+
+**Gate 5:** with any single source failed, transcript-based recovery finds no key in 10⁴ runs. With all sources failed, the session **refuses to start** (fail closed) rather than proceeding.
+
+---
+
+## 9. Step 6 (P4) — Quad combiner and clone tripwire
+
+1. **Simulation first.** Build a Triple-Ratchet-shaped harness in `shaivra-core` from the `spqr` crate's SCKA plus a DR model, *if* D2 allows AGPL code. Otherwise use your own DR over `x25519-dalek` for simulation only. Integration with production libsignal comes later and is optional.
+2. **Combiner:** implement Step 0's root step exactly as specified. Its unit tests are Tamarin lemmas L3–L4, re-expressed as byte-level tests.
+3. **Tripwire:** each side keeps a ring buffer of `(ep_vis, tip_vis)`. On receiving a covert epoch, look up the peer's claimed `ep_vis` and compare `xc` in constant time.
+   - A **match** confirms the epoch.
+   - A **mismatch** raises `CLONE_SUSPECTED` and forces full re-initialisation.
+   - An **unknown** `ep_vis` (too old, or not yet seen) is buffered, never treated as a mismatch.
+4. **Simulate the cloner (A4):** fork a device's full state mid-session and let the clone send one visible message.
+
+**Gate 6:**
+- Clone injection is detected within one covert epoch in 100% of 10⁴ simulations.
+- **Zero** false alarms under the random loss and reorder schedules from Step 3. A tripwire that fires on packet loss is a denial-of-service lever.
+- An attacker who can only *drop* covert traffic can delay detection but cannot trigger it.
+
+---
+
+## 10. Step 7 (P5) — Try to break it
+
+Pre-register ε, δ and the sample sizes in `src/state/log.md` **before** running anything.
+
+| Attack | Method (corpus) | Pass condition |
+|---|---|---|
+| Stego detection | Steganographic gap Δ = I_rec − I_sen with a trusted Sentinel model of comparable capability (`2602.23163`). Also run a paraphraser. | Normalised gap ≤ ε at N = 10⁴ |
+| Carrier statistics | Neural distinguisher on cover vs normal text (`2606.10692` recipe) | AUC ≤ 0.5 + δ |
+| In-context leakage | Arbitrary-cipher probes on the generating model (`2609.09553`) | The model does not reproduce the stego mapping |
+| Entropy | Step 5's suite, re-run on the integrated system | As Gate 5 |
+| Combiner | Step 1's models, re-run against the *implemented* encodings | As Gate 1 |
+
+`2602.23163` warns that a weaker Sentinel can produce *negative* gaps. Use a Sentinel at least as capable as the generator, or the test passes vacuously.
+
+**Gate 7 (kill):** every row passes. If stego detection fails, the "unseen" property is dead. The lane may survive as a second PQ healing path, but stop calling it covert.
+
+---
+
+## 11. Step 8 — Wire into the CLI
+
+Do this only after Gates 1, 3, 5 and 6 pass, and only once D7 is decided.
+
+1. Implement `Backend` for the real session type in a new module under `cli/src/`. Write the failing `#[cfg(test)]` test first.
+2. `is_available()` returns `true` only when every required component initialised successfully. Any initialisation error keeps it `false`. **Never** fall back to plaintext or a debug key.
+3. Map each new error to a documented exit code. Error messages must not include key material.
+4. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`. The acceptance suite in `cli/tests/` belongs to the lead. Do not edit it to make your change pass.
+
+---
+
+## 12. Kill criteria, collected
+
+| Criterion | Tested at | Action |
+|---|---|---|
+| The combiner lets a malicious `k_cov` weaken the visible lane | Gate 1 | **Stop** |
+| Capacity < 336 B per week on a realistic carrier | Gate 2b / 4 | Shrink to a 136 B payload; if that fails, covert PSK refresh only |
+| No deterministic inference path and black-box capacity too low | Gate 2a + 2b | Stop the covert lane |
+| An LLM auditor detects the carrier | Gate 7 | Drop the "unseen" claim |
+| Without a device share, no PCS benefit over SPQR | Step 6 analysis | Ship only with hardware, or stop |
+
+---
+
+## Appendix A — Byte budget (verified against local clones)
+
+| Item | Bytes | Source |
+|---|---:|---|
+| Classic McEliece 348864 public key | 261,120 | `research/repos/PQClean/crypto_kem/mceliece348864/clean/api.h` |
+| Classic McEliece 348864 ciphertext | 96 | same |
+| Classic McEliece 348864 shared secret | 32 | same |
+| SQIsign `p324_3` public key / signature | 83 / 200 | `research/repos/the-sqisign/src/nistapi/p324_3/api.h` |
+| SQIsign `p500_27` / `p664_17` signature | 306 / 406 | same directory |
+| Epoch counter | 8 | spec |
+| Cross-lane commitment `xc` | 32 | spec (SHA-256) |
+| **Covert payload per epoch** | **336** | 96 + 200 + 8 + 32 |
+| After rate-½ fountain coding | 672 (5,376 bits) | Step 2 |
+| Payload without SQIsign (MAC instead) | 136 | Step 2 fallback |
+
+## Appendix B — Domain-separation registry (v1)
+
+| Label | Used for |
+|---|---|
+| `shaivra/root/v1` | Combiner HKDF info |
+| `shaivra/xc/v1` | Cross-lane commitment |
+| `shaivra/lane-sig/v1` | Prefix of the SQIsign-signed message |
+| `shaivra/stego/v1` | Stego key derivation |
+| `shaivra/payload/v1` | AEAD over covert chunks |
+| `shaivra/hedge/v1` | State-derived entropy source |
+
+## Appendix C — Dependency shortlist (needs lead approval, see §2)
+
+| Need | Crate | Licence | Assurance | Caveat |
+|---|---|---|---|---|
+| ML-KEM, ML-DSA | `libcrux-ml-kem`, `libcrux-ml-dsa` | Apache-2.0 | hax/F\* verified | Version varies across sources; check crates.io when pinning |
+| McEliece | `classic-mceliece-rust` 3.1.x | MIT | Passes the C reference KATs; no audit found | Record the audit gap |
+| SQIsign | `shaivra-sqisign-sys` (FFI to the-sqisign) | Apache-2.0 | Reference C, round-3 candidate | The only `unsafe` crate |
+| SCKA reference | `spqr` | **AGPL-3.0-only** | hax/F\* CI for panic-freedom | Licence decision D2 |
+| Fountain code | `raptorq` 2.x | Apache-2.0 | RFC 6330 | — |
+| KDF, hash, AEAD | `hkdf`, `sha2`, `chacha20poly1305` | MIT/Apache | RustCrypto | — |
+| Secret hygiene | `zeroize`, `subtle`, `getrandom` | MIT/Apache | — | Required by `rules/rust.md` |
+| Property tests | `proptest` | MIT/Apache | — | dev-dependency only |
+
+## References
+
+Corpus digests are in `research/*/processed/`, cited by arXiv id or slug above.
+
+External sources used for this guide:
+- [Cryspen — Helping secure Signal's post-quantum transition](https://cryspen.com/post/signal-spqr-verification/)
+- [Signal — SPQR blog](https://signal.org/blog/spqr/)
+- [SPQR README (mirror)](https://remotebranch.eu/Stowage/SparsePostQuantumRatchet/raw/branch/main/README.md)
+- [Automated formal analysis of Signal's Double Ratchet](https://mrg.cs.ox.ac.uk/publications/automated-formal-analysis-of-signals-double-ratchet-attacks-fixes-and-security-proofs/main.pdf)
+- [Tamarin releases](https://www.github.com/tamarin-prover/tamarin-prover/releases)
+- [X-Wing hybrid KEM draft](https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem)
+- [draft-wang-cfrg-key-combiners](https://www.ietf.org/archive/id/draft-wang-cfrg-key-combiners-01.txt)
+- [Hybrid ML-KEM for Wi-Fi (HKDF-concat as a dual-PRF combiner)](https://arxiv.org/pdf/2611.21528)
+- [Mitigating LLM inference nondeterminism across GPUs](https://arxiv.org/pdf/2609.25624)
+- [SGLang deterministic inference](https://sgl-project.github.io/_sources/advanced_features/deterministic_inference.md)
+- [Integer-only LLM inference](https://neurips.cc/virtual/2026/178970)
+- [classic-mceliece-rust](https://docs.rs/classic-mceliece-rust) · [RUSTSEC-2026-0167](https://rustsec.org/advisories/RUSTSEC-2026-0167)
+- [CVE-2026-24850 (RustCrypto ml-dsa)](https://nvd.nist.gov/vuln/detail/CVE-2026-24850)
+- [raptorq](https://docs.rs/crate/raptorq/latest)
+- [randextract](https://arxiv.org/pdf/2506.00124)
+- [NIST — nine candidates advance to round 3](https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc)
