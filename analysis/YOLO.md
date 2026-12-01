@@ -1,6 +1,8 @@
 # YOLO — the Shaivra Quad Ratchet
 
-_Take the Triple Ratchet, add a fourth strand that is unseen, device-anchored and entropy-hedged, and see what breaks. This is a design sketch, not a proof. Everything marked **[CLAIM]** needs a reduction before anyone trusts it._
+_Take the Triple Ratchet, add a fourth strand that is unseen, device-anchored and entropy-hedged, and see what breaks. This is a design sketch, not a proof. Everything marked **[CLAIM]** needs a reduction before anyone trusts it. Basically, this is what Claude Opus 5.5 designates as a hail mary of encryption based on the 110 papers digested and direction from other repositories.
+
+Take all of this lightly. We will end up with a cli tool for encrypting data in a novel way. The same thing we do every day pinky - try and take over the world 😝
 
 ---
 
