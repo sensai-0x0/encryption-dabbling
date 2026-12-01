@@ -8,7 +8,9 @@ A research workspace for exploring novel encryption. Right now it is a curated, 
 
 ## Branching
 
-`develop` is the default working branch. Branch features from `develop` and merge them back there; `main` is the release line and only receives promoted changes.
+`develop` is the default working branch. Branch every change from `develop` and merge it back into `develop`.
+
+Never merge into `main` unless the user explicitly instructs it. `main` is the release line, not a working branch.
 
 ## Commands
 
