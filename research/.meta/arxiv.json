@@ -1,0 +1,1444 @@
+[
+  {
+    "id": "2602.22414",
+    "version": "v1",
+    "title": "Simultaneous Approximation for Lattice-Based Cryptography",
+    "authors": [
+      "Julia VanLandingham"
+    ],
+    "published": "2026-02-25T21:14:14Z",
+    "categories": [
+      "math.NT"
+    ],
+    "summary": "We define two new problems called SIAP and CAP related to solving SIVP and CVP in a subset of lattices called Simultaneous Approximation (SA) lattices. We give dimension- and gap-preserving, deterministic polynomial-time and space reductions from SVP$_γ$, SIVP$_γ$, and CVP$_γ$ to their corresponding problems in SA lattices. These reductions show that instances of these problems in SA lattices are just as hard as general instances and thus are interesting new problems to consider for use in cryptography. We also show that the reductions are optimal in regards to integer inflation."
+  },
+  {
+    "id": "2601.05922",
+    "version": "v1",
+    "title": "Abelian surfaces in Hesse form and explicit isogeny formulas",
+    "authors": [
+      "Thomas Decru",
+      "Sabrina Kunzweiler"
+    ],
+    "published": "2026-01-09T16:37:34Z",
+    "categories": [
+      "math.AG",
+      "math.NT"
+    ],
+    "summary": "We develop a new method for the computation of $(3,3)$-isogenies between principally polarized abelian surfaces. The idea is to work with models in $\\mathbb{P}^8$ induced by a symmetric level-$3$ theta structure. In this setting, the action of three-torsion points is linear, and the isogeny formulas can be described in a simple way as the composition of easy-to-evaluate maps. In the description of these formulas, the relation with the Burkhardt quartic threefold plays an important role. Furthermore, we discuss generalizations of the idea to higher dimensions as well as different isogeny degrees."
+  },
+  {
+    "id": "2610.21488",
+    "version": "v2",
+    "title": "Smoothness of Shortest Isogenies to Frobenius Conjugates",
+    "authors": [
+      "Yi Ouyang",
+      "Wei Wei",
+      "Zheng Xu"
+    ],
+    "published": "2026-10-15T08:25:39Z",
+    "categories": [
+      "math.NT",
+      "cs.CR"
+    ],
+    "summary": "Let $E$ be chosen uniformly from the geometric isomorphism classes of supersingular elliptic curves over $\\overline{\\mathbb{F}}_p$ and $δ_E$ be the minimum degree of isogenies from $E$ to its Frobenius conjugate $E^{(p)}$. We establish bounds for the smoothness probability of $δ_E$ and hence affirm Wesolowski's $p^{1/3+o(1)}$ attack on the supersingular endomorphism ring problem is unconditional. We also establish a uniform asymptotic formula, with a main term expressed in terms of Dirichlet $L$ values, for the probability that a connection isogeny of degree $n$ exists between $E$ and $E^{(p)}$."
+  },
+  {
+    "id": "2611.06124",
+    "version": "v1",
+    "title": "A Post-Quantum Interactive Hashing Theorem",
+    "authors": [
+      "Céline Chevalier",
+      "Laurent Holin",
+      "Quoc-Huy Vu"
+    ],
+    "published": "2026-11-04T08:08:32Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR"
+    ],
+    "summary": "Interactive hashing, introduced by Ostrovsky, Venkatesan, and Yung [OVY93], is a building block in many cryptographic protocols, including perfectly hiding commitments from one-way permutations [NOVY92]. Its multi-output generalization is a key ingredient in constructions of statistical zero-knowledge arguments for NP and statistically hiding commitments from arbitrary one-way functions [NOV06,HR07]. In this note, we give a post-quantum security proof for this multi-output interactive hashing protocol with arbitrary relations."
+  },
+  {
+    "id": "2611.16244",
+    "version": "v1",
+    "title": "SEC: One-Share Everywhere-Short Secret Sharing from Lossless Expanders",
+    "authors": [
+      "Muhammad Arzaki",
+      "Muhammed F. Esgin",
+      "Amin Sakzad",
+      "Ron Steinfeld"
+    ],
+    "published": "2026-11-12T03:41:04Z",
+    "categories": [
+      "cs.CR",
+      "cs.IT"
+    ],
+    "summary": "We introduce SEC, an expander-code-based ramp secret sharing scheme over $\\mathbb{Z}$-modules, particularly suitable for lattice-based distributed cryptography. It is everywhere-short: bounded secret coefficients yield bounded share coefficients, and the integer reconstruction vectors have bounded entries. Moreover, each participant receives exactly one share, regardless of the number of parties and the privacy and reconstruction thresholds. This improves on prior schemes with bounded share coefficients and bounded entries in the integer reconstruction vectors, in which the number of sub-shares or shares per participant grows either with the number of parties and the threshold or with the security parameter. The construction rests on a coding-theoretic observation: in the bi-adjacency matrix of a lossless bipartite expander, unique-neighbor peeling completes every sufficiently small set of columns to a square unimodular submatrix. We prove correctness, everywhere-shortness, and linearity, and give a publicly computable entrywise bound on the reconstruction vector our algorithm returns for each authorized set. For privacy, we introduce hard-core local leakage resilience, which strengthens the leakage-resilience notion of Nielsen and Simkin (EUROCRYPT 2020) to protect a hard-core function of the secret, and we prove that SEC satisfies it against correlated multi-query local leakage under the MatrixHint-MLWE problem, which admits a reduction from the standard MLWE problem. For $n=60$ participants and security parameter $κ=128$, SEC achieves privacy threshold 6 against $2^{64}$ leakage queries and empirical reconstruction threshold 46. The ideal entropy-coded secret and share sizes are about 3.5 KiB and 6.4 KiB, respectively."
+  },
+  {
+    "id": "2611.04336",
+    "version": "v1",
+    "title": "Gaussian Difference Dynamics: Breaking the $2^{n/2}$ Barrier for the Shortest Vector Problem and Discrete Gaussian Sampling",
+    "authors": [
+      "Yiming Gao",
+      "Xuyuan Han",
+      "Honggang Hu"
+    ],
+    "published": "2026-11-03T05:22:06Z",
+    "categories": [
+      "cs.DS",
+      "cs.CR"
+    ],
+    "summary": "We give classical randomized algorithms in a word RAM model that break the $2^{n/2}$ barrier for both discrete Gaussian sampling (DGS) and the Shortest Vector Problem (SVP). For every fixed $α>1$, shifted DGS on arbitrary lattices at width $σ\\geαη_{1/2}(L)$ takes $$ (3/2)^{n/2+o(n)}\\text{ time} \\qquad\\text{and}\\qquad (4/3)^{n/2+o(n)}\\text{ space}. $$ These bounds match the Becker--Ducas--Gama--Laarhoven (BDGL) heuristic sieving exponents. At widths at least $3η_{1/2}(L)/2$, the same total cost suffices for an entire batch of $\\lfloor(4/3)^{n/2}\\rfloor$ samples jointly close to independent target Gaussians. For SVP on arbitrary lattices, our algorithm returns a shortest nonzero vector with high probability in $$ 2^{0.4130n+o(n)}\\text{ time} \\qquad\\text{and}\\qquad 2^{0.3138n+o(n)}\\text{ space}. $$ As a corollary, we obtain centered DGS at every width with the same exponents, answering a question of Stephens-Davidowitz (SODA 2016). We introduce Gaussian difference dynamics (GDD), a framework for tracking expected counts and pairwise clustering of vectors through repeated differencing. A closed recursion for the first two counting moments controls these quantities relative to a Gaussian reference, without requiring independence within intermediate lists. Accurate moment bounds let us extract a Gaussian sample by weighted selection, while the weaker bounds needed to establish a shortest vector representation allow us to retain more differences. We perform these transitions on thin spherical shells, where the Gaussian rejection weights can be renormalized at subexponential cost. For batch sampling, we combine this geometry with the double rejection technique of Doulgerakis and Laarhoven to control the joint distribution of outputs while reusing vectors."
+  },
+  {
+    "id": "2611.28552",
+    "version": "v1",
+    "title": "Praxis: Practical Witness Encryption for NP",
+    "authors": [
+      "David Tse",
+      "Nikhil Vanjani",
+      "Psi Vesely"
+    ],
+    "published": "2026-11-21T04:19:36Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Witness encryption encrypts a message to an NP statement so that whoever holds a witness can decrypt. Over a decade after its introduction, known constructions for general NP statements are far from practical or rest on heuristic or broken assumptions. We propose Praxis, a practical scheme for NP, and prove it extractable in the bilinear generic group and random oracle models under Module-SIS. Our instantiation encrypts to a Groth16 verifier on BN254, set up honestly, which serves every NP relation at the same cost: at $100$-bit security, its ciphertext is $7.88$ GiB, encryption takes $2^{34.2}$ base-field multiplications, and decryption with a Groth16 proof $2^{33.0}$ on average. We give Lean 4 proofs of correctness and extraction at this instantiation's parameters. Praxis starts from the rank-gap template of the recent feasibility result [Hair and Sahai, arXiv 2026]. Where they raise the gap to keep decryption polynomial, we fix it, so decryption ends with a search that is exponential but concretely fast: $O(2^{λ/4} N^{1/4})$ expected operations for a statement in $N$ Boolean unknowns at $λ$-bit security. A quadratic arithmetic program makes our hidden matrix low rank, so where their ciphertext encodes a basis of a matrix space, ours holds factors of width two, which a pairing multiplies. Weights and identities from an extension field tie copies of this matrix, so an adversary telling encryptions apart yields a witness or a Module-SIS solution. For the same Groth16 statement and $100$-bit security level, Praxis reduces the ciphertext size and the cost of encryption of either of their constructions by over ten orders of magnitude, and that of decryption by over six."
+  },
+  {
+    "id": "2611.39984",
+    "version": "v1",
+    "title": "Correlated Failures in Hybrid Post-Quantum and Quantum Key Distribution: A Formal Security Model",
+    "authors": [
+      "Mona Alotaibi",
+      "Noora Fetais",
+      "Saif Al-Kuwari"
+    ],
+    "published": "2026-11-29T19:05:11Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Defense in depth is possible with hybrid key exchange systems that combine post-quantum cryptography and quantum key exchange. Previous research has produced cryptographic security guaranties for a hybrid key exchange system that are at least as robust as those for its best component but has not examined its defense in depth. This study addresses that gap using a security model. A joint probability distribution represents security concerns for components of the hybrid key exchange system, such as cryptographic assumptions, physical systems, authentication keys, client and server computers, and human users. A key indistinguishability game model reveals the key at each tier if a component is compromised. Proven bounds link the hybrid system's key's maximal distinguishing advantage to the probability of both layers' keys being disclosed up to tiny cryptographic terms. Using a shared-cause dependence parameter limits the security gains from adding a second layer to one bit. With shared causes, total security is limited by -log shared-cause probability and extra security bits from a second layer by log2(1+a_P/c), where a_P and c represent PQC-specific and shared-cause compromise probabilities. If the shared-cause probability exceeds the post-quantum layer failure probability, a second layer can only add one bit of protection. Research indicates that a fail-open hybrid of PQC and QKD, with PQC as a backup for QKD, provides no additional security benefits and evaluates the security of the system without using postquantum cryptography. The same approach applies and gives 33 bits of security per block of the QKD protocol for a finite-key parameter of epsilon_Q = 10^-10 in the QKD protocol. This is far below the 128-bit security level that might be assumed."
+  },
+  {
+    "id": "2605.17412",
+    "version": "v2",
+    "title": "Module Lattice Security (Part IV): Probabilistic Polynomial Quantum Attack on Module-LWE over 2-Power Cyclotomics",
+    "authors": [
+      "Ming-Xing Luo"
+    ],
+    "published": "2026-05-17T12:16:04Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR",
+      "math.CO",
+      "math.RA"
+    ],
+    "summary": "We present a quantum attack on ML-KEM and related 2-power cyclotomic lattice schemes. Combining with Parts I-III, we provide an algorithm and verify the resulting approximation factor satisfies $γ\\le 21 < q/2=1664.5$ for ML-KEM-1024, with a success probability $\\ge 0.99$. We apply a tower decomposition of the Principal Ideal Problem (PIP) through the chain $\\Q\\subset \\Q(ζ_8)\\subset\\cdots\\subset \\Q(ζ_{2^k})$ which yields a polynomial-time quantum algorithm costing $O(n^3 \\log^2 n)$ gates, $O(n^2 \\log n)$ qubits, and poly$(n)$ classical bit operations. We extend the analysis to Falcon, Hawk, and NTRU over 2-power cyclotomic rings with polynomial-time quantum algorithms."
+  },
+  {
+    "id": "2608.13948",
+    "version": "v2",
+    "title": "Exposing SIMD Parallelism in SQIsign: An AVX-512 Implementation",
+    "authors": [
+      "Weize Wang",
+      "Chutong Wang",
+      "Yu Wu",
+      "Qifan Xue",
+      "Jieyu Zheng",
+      "Yunlei Zhao"
+    ],
+    "published": "2026-08-14T04:39:36Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Modern isogeny-based cryptosystems spend much of their running time in finite-field, elliptic-curve, and higher-dimensional isogeny arithmetic. Exploiting SIMD parallelism is nontrivial: routines such as Montgomery ladders contain loop-carried dependencies, while point, pairing, and theta-coordinate formulas expose only irregular fine-grained parallelism. We show that substantial SIMD parallelism can be recovered by reorganizing the arithmetic dependency graphs of higher-level primitives rather than vectorizing field multiplication in isolation. We develop an end-to-end AVX-512IFMA implementation of SQIsign in which data remain in a radix-$2^{51}$ vector representation across most of the curve-side computation. Our redesign includes projective xDBLADD schedules, batched point doubling in several coordinate systems, a vectorized biscalar ladder, fused cubical-arithmetic pairing steps, and batched one- and two-dimensional isogeny evaluation. Relative to the reference C implementation, we achieve end-to-end speedups of $1.76\\times$, $1.71\\times$, and $3.18\\times$ for key generation, signing, and verification at NIST level~I; combined with Qlapoti, key-generation and signing speedups rise to $2.90\\times$ and $2.69\\times$. We further apply the same backend and methodology to CORAL, a recent isogeny group action for post-quantum non-interactive key exchange based on two-dimensional $2$-isogenies. Across five parameter sets, this yields $1.28$--$1.40\\times$ speedups for key generation and $1.92$--$2.46\\times$ for shared-key computation. These results provide cross-scheme evidence that algorithm-level SIMD scheduling is a reusable optimization dimension for higher-dimensional isogeny cryptography."
+  },
+  {
+    "id": "2607.27510",
+    "version": "v1",
+    "title": "Send and Pretend: Exploiting Transcript Consistency Issues in End-to-End Encrypted Group Chats",
+    "authors": [
+      "Gabriel K. Gegenhuber",
+      "Moritz Grefner",
+      "Maximilian Günther",
+      "Matthäus Wininger",
+      "David Schmidt",
+      "Aljosha Judmayer"
+    ],
+    "published": "2026-07-29T22:54:21Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "End-to-end encrypted (E2EE) messaging apps are widely praised for their security and thus also used for sensitive coordination in group chats (e.g., by political decision makers). After Threema and WhatsApp, also Signal and iMessage have recently introduced polls to aid agreement processes in groups. This implicitly sets the expectation that all participants see the same outcome and thus have the same view of the conversation. This property is commonly referred to as transcript consistency (TC). In this work, we demonstrate that today's major E2EE messengers do not guarantee any form of TC for group chats, allowing a malicious group member to selectively omit, reorder, or present altered content to different recipients without triggering warnings in their user interface. We systematically investigate the extent of the problem under a malicious-participant threat model that targets the integrity of the shared transcript, or inconsistent delivery across a user's linked devices. We identify multiple equivocation vectors that range from protocol fallback paths to deliberate use of pairwise delivery channels within groups. We demonstrate concrete exploitation scenarios such as social engineering, evading moderation, and, in particular, rigging polls. Beyond these cross-service design issues, we also uncover implementation-specific behaviors with privacy implications (e.g., device OS fingerprinting). Finally, we contextualize our findings within prior transcript-consistency research and outline practical low-overhead mitigations and UI signaling strategies that can be integrated into state-of-the-art E2EE group protocols."
+  },
+  {
+    "id": "2609.22018",
+    "version": "v1",
+    "title": "The Supersingular Isogeny Problem in Time and Memory $p^{1/3+o(1)}$, Unconditionally",
+    "authors": [
+      "José Luis Delgado"
+    ],
+    "published": "2026-09-18T17:12:07Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Given a supersingular elliptic curve $E/\\mathbb{F}_{p^2}$, the $\\mathsf{OneEnd}$ problem asks for a non-scalar endomorphism of $E$. By known reductions, solving this problem also solves the supersingular endomorphism ring and isogeny problems. Wesolowski obtained exponent $1/3$ under an assumption on the factorization of a small degree, whereas the previous unconditional exponent was $2/5$. We give a Las Vegas algorithm, analyzed without a smoothness heuristic, with expected time and memory \\[ p^{1/3}\\exp\\bigl(O(\\sqrt{\\log p\\,\\log\\log p})\\bigr) = p^{1/3+o(1)}. \\] The algorithm fixes in advance a family of degrees that are products of small primes. Known counting results provide many isogenies of these degrees from curves to their Frobenius conjugates, and a collision estimate shows that the isogenies occur on sufficiently many distinct curves for a random walk to reach one of them. From such a curve, the algorithm splits a degree into two parts, enumerates two lists of shorter isogenies, and matches their targets to obtain an isogeny to the conjugate, whose composition with Frobenius gives the required endomorphism."
+  },
+  {
+    "id": "2609.18275",
+    "version": "v3",
+    "title": "Witness Encryption via Prime-Order Generic Groups",
+    "authors": [
+      "Isaac M Hair",
+      "Amit Sahai"
+    ],
+    "published": "2026-09-16T07:54:36Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "For every constant $c > 0$, we unconditionally construct witness encryption for NP in the classical generic cyclic group model with the following properties. For SAT instances of size $n$, encryption runs in time poly$(n)$, and any satisfying assignment can be used to decrypt in poly$(n)$ time with correctness error $2^{-n}$. If no satisfying assignment exists, every generic adversary making at most $n^{(\\log n)^c}$ group queries has distinguishing advantage at most $n^{-(\\log n)^c}$. Along the way, we give the first superconstant-factor NP-hardness of approximation result for homogeneous MinRank under randomized polynomial-time reductions. We obtain a gap of $(\\log n)^c$ for any prescribed constant $c>0$, even when YES instances are required to have a rank-one matrix of the form $\\mathbf u\\mathbf v^T$ where $\\mathbf v$ is a 0/1 vector. The main results of this paper were discovered by Codex / ChatGPT 6 Astra Ultra using harness components from the UCLA Moonshot Harness Project, in response to a general strategy for witness encryption suggested by the authors. See the end of the introduction for a discussion."
+  },
+  {
+    "id": "2603.00544",
+    "version": "v2",
+    "title": "On Best-Possible One-Time Programs",
+    "authors": [
+      "Aparna Gupte",
+      "Jiahui Liu",
+      "Luowen Qian",
+      "Justin Raizes",
+      "Bhaskar Roberts",
+      "Mark Zhandry"
+    ],
+    "published": "2026-02-28T08:46:02Z",
+    "categories": [
+      "cs.CR",
+      "quant-ph"
+    ],
+    "summary": "One-time programs (OTPs) aim to let a user evaluate a program on a single input while revealing nothing else. Classical OTPs require hardware. Quantum measurement suggests a physical basis for one-time use, yet deterministic functionalities remain impossible due to gentle-measurement attacks (Broadbent, Gutoski and Stebila, 2013). Recent constructions cover randomized functionalities with high-entropy outputs (Gunn, Movassagh 2025; Gupte et al., 2025), but the strongest achievable security remains unclear. Inspired by classical obfuscation, we ask for a \"best-possible\" one-time compiler that, for any functionality, leaks the least information compared with any other one-time implementation. We prove that such a generic compiler cannot exist even for classical randomized functionalities assuming $\\mathsf{SZK} \\not\\subseteq \\mathsf{BQP}$. We then identify a natural subclass: testable OTP compilers, which output quantum states augmented with reflection programs for themselves. We formulate a simplified, generalized Single-Effective-Query (SEQ) simulation security notion for quantum channels, using self-adjoint implementations whose behavior under arbitrary quantum interactions depends only on the channel. SEQ security implies best-possible testable one-time security. We construct SEQ-secure OTPs for all quantum functionalities in the classical oracle model, giving the first positive results for arbitrary quantum channels beyond classical randomized functionalities. SEQ security could thus serve as a testable one-time analogue of virtual black-box (VBB) security. Finally, we propose stateful quantum indistinguishability obfuscation (stateful quantum iO): quantum state obfuscation for stateful quantum programs. It implies best-possible testable OTPs and is achievable in the classical oracle model, offering an approach towards best-possible testable OTPs in the plain model."
+  },
+  {
+    "id": "2611.27909",
+    "version": "v1",
+    "title": "Metadata-Private Voice Communication over Tor using Post-Quantum Key Encapsulation",
+    "authors": [
+      "Noah Zeinali Yazdi",
+      "Samuel Zeinali Yazdi"
+    ],
+    "published": "2026-11-20T17:47:48Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Encrypted voice communication systems commonly protect call content but expose significant metadata, including the network identities of both parties, call timing, and traffic patterns. Simultaneously, advances in quantum computing threaten the asymmetric primitives underlying conventional key exchange, creating a harvest-now, decrypt-later risk for long-lived sensitive communications. Existing systems address at most one of these concerns: secure VoIP applications such as Signal and Wire rely on centralized infrastructure and classical cryptography, while anonymous communication tools built on the Tor network support only text messaging and lack post-quantum key encapsulation. This paper presents SAPEC (Secure Anonymous Peer Exchange Communicator), a peer-to-peer voice communication system that simultaneously addresses anonymity, decentralization, and quantum resistance. SAPEC routes all traffic exclusively through Tor hidden services, concealing the IP addresses of both parties, and augments the standard TLS handshake with a custom protocol layer that performs ML-KEM-1024 key establishment, a settle on AES-256 symmetrical keys and mutual Dilithium identity verification before any audio is transmitted. All audio is subsequently encrypted under AES-256. A removable Crypto Ignition Key prevents identity key material from being stored on the device. Empirical evaluation across 45 independently circuit-rebuilt test runs yielded a median one-way audio delay of 355 milliseconds and a median connection setup time of 7.61 seconds on same-region Tor circuits, demonstrating that interactive voice communication over onion routing is practically achievable."
+  },
+  {
+    "id": "2611.31335",
+    "version": "v1",
+    "title": "High Throughput Meets Low Latency: CKKS Functional Bootstrapping on GPUs",
+    "authors": [
+      "Carlos Agulló-Domingo",
+      "Carlo Pascoe",
+      "Óscar Vera-López",
+      "Andreea Alexandru",
+      "Ahmad Al Badawi",
+      "José L. Abellán",
+      "Yuriy Polyakov"
+    ],
+    "published": "2026-11-23T15:36:54Z",
+    "categories": [
+      "cs.CR",
+      "cs.DC"
+    ],
+    "summary": "Functional (programmable) bootstrapping extends the bootstrapping operation of Fully Homomorphic Encryption (FHE) to evaluate an arbitrary function while refreshing a ciphertext. This capability was a unique feature of scalar CGGI/DM cryptosystems for many years until it was recently added to the toolset of vectorized FHE schemes, with CKKS being the most promising option both in terms of throughput (amortized time) and functionality. Previous work showed that CKKS functional bootstrapping outperforms CGGI/DM functional bootstrapping in terms of throughput by two to three orders of magnitude, but still loses in latency on CPU by two to three orders of magnitude. We present an optimized GPU implementation of CKKS functional bootstrapping that closes the latency gap. Our implementation supports evaluating functions over both small integers (as in CGGI/DM) and real numbers (unique to CKKS), which we call discrete-CKKS and continuous-CKKS functional bootstrapping, respectively."
+  },
+  {
+    "id": "2611.36380",
+    "version": "v1",
+    "title": "Stress Testing Social Media Authentication Ceremonies of End-to-End Encrypted Messaging with Ephemeral Fake Accounts",
+    "authors": [
+      "Mashari Alatawi",
+      "Md Shahidur Rahaman",
+      "Nitesh Saxena"
+    ],
+    "published": "2026-11-26T16:53:45Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The authentication ceremony in end-to-end encrypted messaging verifies the binding between a user's identity and their public key, preserving security even against an adversarial, compromised, or coerced key server. To improve usability, recent proposals replace opaque fingerprint comparison with social media-based verification, as in Vaziripour et al. (CHI'19) and Linker and Basin (USENIX Sec'24). We show that this design decision introduces a structural vulnerability: by placing identity selection under service control, social authentication transfers the trust anchor from a cryptographic primitive to the very service it is meant to constrain. We formalize the single condition a ceremony must satisfy to resist an adversarial service, and introduce SocFakeID, an attack that violates it by construction. A compromised or coerced key server binds attacker-controlled social media accounts to forged public keys and delivers them as the identity evidence shown during the ceremony, requiring no credential compromise, no off-platform lure, and operating entirely within the trusted application interface. We evaluate SocFakeID in a controlled study of 30 participants drawn from a technically skilled, security-aware cohort, the group least likely to fail, and observe a 93.33% attack success rate against 2% for clearly mismatched profiles. Even participants who inspected the linked accounts failed at high rates, indicating that the failure stems from the ceremony's interface constraints rather than from user inattention. Our findings show that social authentication ceremonies cannot provide meaningful security guarantees when the service controls identity presentation and the interface surfaces only forgeable cues."
+  },
+  {
+    "id": "2601.21966",
+    "version": "v1",
+    "title": "Secure Group Key Agreement on Cyber-Physical System Buses",
+    "authors": [
+      "Sebastian N. Peters",
+      "Lukas Lautenschlager",
+      "David Emeis",
+      "Jason Lochert"
+    ],
+    "published": "2026-01-29T16:45:05Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Cyber-Physical Systems (CPSs) rely on distributed embedded devices that often must communicate securely over buses. Ensuring message integrity and authenticity on these buses typically requires group-shared keys for Message Authentication Codes (MACs). To avoid insecure fixed pre-shared keys and trust-on-first-use concepts, a Group Key Agreement (GKA) protocol is needed to dynamically agree on a key amongst the devices. Yet existing GKA protocols lack adaptability to constrained CPS buses. This paper targets authenticated, fully distributed GKA suitable for bus topologies under constraints of industrial and cyber-physical systems, including broadcast-only links, half-duplex operation, resource limits, dynamic membership (including unannounced leaves), a long device lifetime, and a strong Dolev-Yao adversary capable of partitioning the bus. We first systematise existing protocols, then derive the requirements necessary for an authenticated and fully distributed GKA on bus systems. Finally, we design, implement, and evaluate a custom GKA protocol based on TreeKEM."
+  },
+  {
+    "id": "2601.20979",
+    "version": "v1",
+    "title": "Ordinary abelian varieties: isogeny graphs and polarizations",
+    "authors": [
+      "Edgar Costa",
+      "Taylor Dupuy",
+      "Stefano Marseglia",
+      "David Roe",
+      "Christelle Vincent"
+    ],
+    "published": "2026-01-28T19:28:53Z",
+    "categories": [
+      "math.NT"
+    ],
+    "summary": "Given an integer $D$ and an ordinary isogeny class of abelian varieties defined over a finite field $\\mathbb{F}_q$ with commutative $\\mathbb{F}_q$-endomorphism algebra, we provide algorithms for computing all isogenies of degree dividing $D$ and polarizations of degree dividing $D$. We discuss phenomena that arise for higher dimension abelian varieties but not elliptic curves, bounds on the diameter of the graph of minimal isogenies, and decompositions of isogeny graphs into orbits for the Picard group of the Frobenius order."
+  },
+  {
+    "id": "2603.16735",
+    "version": "v2",
+    "title": "Ember: A Serverless Peer-to-Peer End-to-End Encrypted Messaging System over an IPv6 Mesh Network",
+    "authors": [
+      "Hamish Alsop",
+      "Leandros Maglaras",
+      "Naghmeh Moradpoor"
+    ],
+    "published": "2026-03-17T16:18:03Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "A substantial body of research has focused on formalising what constitutes a ``secure'' messaging system, recognising that end-to-end encryption alone is insufficient to capture the full range of security, privacy, and usability properties that are expected by modern users. Several solutions have been proposed recently, including their own drawbacks, making the need for a direct secure messaging system a necessity. This paper presents Ember, a serverless peer-to-peer messaging system providing end-to-end encrypted communication over a decentralised IPv6 mesh network. Ember operates without central servers, enforces data minimisation through ciphertext-only local storage and time-based message expiration, and prioritises architectural clarity, explicit trust boundaries, and practical deployability on Android. The paper describes the system architecture, cryptographic design, network model, and security properties. Ember includes a ciphertext-only persistence model using an encrypted local database, ensuring that message plaintext is never written to disk. Through the integration of a time-to-live (TTL) mechanism for automatic message expiration, Ember enforces data minimisation on mobile devices. Ember is a layered and analysable system architecture with explicit trust boundaries separating user interface logic, cryptographic operations, storage, and networking components. The paper presents dynamic testing results demonstrating that no plaintext information can be recoverable from captured network traffic, and finally discusses limitations and future work."
+  },
+  {
+    "id": "2606.18920",
+    "version": "v1",
+    "title": "Structured lattices and their applications to security",
+    "authors": [
+      "Lenny Fukshansky",
+      "Camilla Hollanti",
+      "Rahinatou Y. Njah Nchiwo"
+    ],
+    "published": "2026-06-17T10:48:48Z",
+    "categories": [
+      "math.NT",
+      "cs.CR",
+      "cs.IT"
+    ],
+    "summary": "Euclidean lattices are an interesting object of study in many regards and can have a rich structure arising from various constructions, e.g., from number field extensions. A particularly interesting class is the one of well-rounded lattices, as they relate to the well-known densest sphere packing problem in geometry, theta function minimization, and the famous Minkowski and Woods conjectures. In addition to being an important mathematical object in their own right, lattices also play a central role in many applications. This paper offers a survey of structured lattices and discusses their recent applications in lattice-based cryptography and secure wireless communications. Our goal is to spark the interest of mathematicians and adjacent communities in these fascinating topics in the intersection of lattices, number theory, cryptography, and wireless communications."
+  },
+  {
+    "id": "2601.07511",
+    "version": "v2",
+    "title": "Principal ideal problem and ideal shortest vector over rational primes in power-of-two cyclotomic fields",
+    "authors": [
+      "Gaohao Cui",
+      "Jianing Li",
+      "Jincheng Zhuang"
+    ],
+    "published": "2026-01-12T13:09:36Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The shortest vector problem (SVP) over ideal lattices is closely related to the Ring-LWE problem, which is widely used to build post-quantum cryptosystems. Power-of-two cyclotomic fields are frequently adopted to instantiate Ring-LWE. Pan et al. (EUROCRYPT~2021) explored the SVP over ideal lattices via the decomposition fields and, in particular determined the length of the shortest vector in prime ideals lying over rational primes $p\\equiv3,5\\pmod{8}$ in power-of-two cyclotomic fields via explicit construction of reduced lattice bases. In this work, we first provide a new method (different from analyzing lattice bases) to analyze the length of the shortest vector in prime ideals in $\\mathbb{Z}[ζ_{2^{n+1}}]$ when $p\\equiv3,5\\pmod{8}$. Then we precisely characterize the length of the shortest vector in the cases of $p\\equiv7,9\\pmod{16}$. Furthermore, we derive a new upper bound $\\sqrt[4]{2^{2n+1}p}$ for this length, which is tighter than the bound $2^n\\sqrt[4]{p}$ obtained from Minkowski's theorem. Our key technique is to investigate whether a generator of a principal ideal can achieve the shortest length after embedding as a vector. If this holds for the ideal, finding the shortest vector in this ideal can be reduced to finding its shortest generator."
+  },
+  {
+    "id": "2607.14624",
+    "version": "v1",
+    "title": "Minimal degree of an isogeny between a supersingular elliptic curve and its conjugate",
+    "authors": [
+      "Yves Aubry",
+      "Roger Oyono",
+      "Christelle Vincent"
+    ],
+    "published": "2026-07-16T06:41:29Z",
+    "categories": [
+      "math.NT"
+    ],
+    "summary": "Let $E$ be a supersingular elliptic curve defined over $\\bar{\\mathbb{F}}_p$ and $E^{(p)}$ be its conjugate. We give a bound on the minimal degree of an isogeny from $E$ to $E^{(p)}$ depending on $p$, and show that this bound is both asymptotically optimal as well as sharp in many cases. This bound is obtained by developing a new technique to compute the degree of certain isogenies from a supersingular elliptic curve to its conjugate, and we present extensive computations of the successive minima of the lattice containing these isogenies. Following this, we give several conjectures supported by the data we have obtained, including some on the set of primes $p$ for which the bound we give in this article is attained."
+  },
+  {
+    "id": "2608.13008",
+    "version": "v1",
+    "title": "OmniSphinx: Active Mix Networks (Extended Version)",
+    "authors": [
+      "Daniel Schadt",
+      "Christoph Coijanovic",
+      "Shabi Shabani",
+      "Thorsten Strufe"
+    ],
+    "published": "2026-08-13T09:26:29Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Mix networks are an important tool to implement anonymous communication, which protects not just the content but also the metadata of messages. Over time, various packet formats for mix networks have been proposed, usually with single, specific goals in mind. These formats are incompatible with each other, requiring separate software and infrastructure to be set up. In this paper, we propose a new format, OmniSphinx, which solves this issue. In OmniSphinx, senders embed code in their packets that determines how they must be processed. The resulting active mix network can emulate any other mix format within a single deployment. Our empirical evaluation shows that emulation in OmniSphinx incurs reasonable overhead compared to native execution for typical mix network use cases: For Sphinx, the most compact format, computation time increases by around 90μs, while headers increase by 33% in size."
+  },
+  {
+    "id": "2608.02478",
+    "version": "v2",
+    "title": "Solving the Shortest Vector Problem in $2^{0.6039n}$ Time via Mid-point Hessian",
+    "authors": [
+      "Minki Hhan"
+    ],
+    "published": "2026-08-03T16:46:49Z",
+    "categories": [
+      "cs.DS",
+      "cs.CR"
+    ],
+    "summary": "We present randomized algorithms for the shortest vector problem (SVP). For the $n$-dimensional lattice $\\mathcal L$, our algorithms solve SVP in time $2^{0.6039n+o(n)}$ classically and $2^{0.5411n+o(n)}$ quantumly and space $2^{0.5n+o(n)}$, improving the previous best algorithm running in $2^{n+o(n)}$ time and space of Aggarwal, Dadush, Regev, and Stephens-Davidowitz [STOC'15]. Our algorithms heavily use the property of the Hessian of the periodic Gaussian function at the half shortest vector: For a shortest vector $v \\in \\mathcal L$, the Hessian at $v/2$ has the eigenvector close to $v$, which can be used to recover $v$ using the (preprocessing) bounded distance decoding algorithm. Given the periodicity modulo $\\mathcal L$, the candidate midpoints are indexed by the parity classes in $\\mathcal L/2\\mathcal L$. Our algorithm searches for the class of a shortest vector by estimating the corresponding Hessians using discrete Gaussian samples. We optimize the algorithm using random sublattice cosets and various sampling technique, achieving the final complexity. The optimization techniques may be of independent interest."
+  },
+  {
+    "id": "2608.06826",
+    "version": "v1",
+    "title": "POKEx: Performance analysis of POKE-key exchange and SIDH-variants",
+    "authors": [
+      "Hyeonhak Kim",
+      "Suhri Kim"
+    ],
+    "published": "2026-08-07T05:36:59Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "In this paper, we present a comparative performance analysis of the POKE-based key exchange and SIDH variants. SIDH gained attention for its small key size and efficient performance, and has been selected as an alternate candidate in NIST PQC Round 4. However, following the key recovery attack by Castryck and Decru in 2022, SIDH was shown to be vulnerable to polynomial-time attacks on classical computers, undermining its security and removing it from consideration. Given that SIDH was regarded as the leading isogeny-based algorithm, several countermeasures, such as MSIDH, MD-SIDH, and bin/terSIDH have been proposed. However, these approaches still face performance limitations. Meanwhile, POKE, proposed by Basso and Maino at Eurocrypt 2025, is an isogeny-based public key encryption scheme that combines a SIDH-like protocol with higher-dimensional isogenies and has drawn attention for its efficient performance. In this work, we adapt POKE into a key exchange algorithm and benchmark it against M-SIDH, terSIDH, and CSIDH. Targeting NIST security level 1, POKE-based KEM is approximately 21.21 times faster than terSIDH and 64.97 times faster than CSIDH, showing that the POKE-based KEM is currently the most promising isogeny-based key exchange candidate."
+  },
+  {
+    "id": "2609.02764",
+    "version": "v1",
+    "title": "Finding a Shortest Vector and More in $2^{n/2+o(n)}$ Time using $q$-ary Coset Difference Tree",
+    "authors": [
+      "Minki Hhan"
+    ],
+    "published": "2026-09-02T16:05:16Z",
+    "categories": [
+      "cs.DS"
+    ],
+    "summary": "This paper presents a new randomized algorithm for solving the exact shortest vector problem. For the $n$-dimensional lattice $\\mathcal L$, our algorithm runs in time and space $2^{n/2+o(n)}$. Our algorithm can be viewed as a $q$-ary analogue of the midpoint Hessian for an odd prime $q$; more precisely, we use the fact that, for a shortest vector $v$, the gradient (rather than Hessian) of the periodic Gaussian function at $v/q$ is nearly proportional to $v$ (up to sign), even after aggregation over a relatively large random affine coset. We compute the relevant coset gradient along a chain of intermediate lattices using a combinatorial procedure inspired by Wagner's generalized birthday algorithm, yielding the $2^{n/2+o(n)}$ time and space complexity. A variant of the algorithm solves the exact closest vector problem on every input $(y,\\mathcal L)$ with a distance guarantee $\\operatorname{dist}(y,\\mathcal L)\\le 1.039λ_1(\\mathcal L)$ within the same time and space complexity. This guarantee holds for a random target and a random lattice drawn according to the Haar-Siegel measure. Thus, this algorithm solves a closest vector problem on such random instances in time and space $2^{n/2+o(n)}$."
+  },
+  {
+    "id": "2610.33185",
+    "version": "v2",
+    "title": "Post-Quantum Perfect Zero-Knowledge Arguments for NP From Any One-Way Permutation",
+    "authors": [
+      "Frédéric Dupuis",
+      "Rémi Ligez",
+      "Khaireddine Medhioub",
+      "Louis Salvail",
+      "Louis-Charles Thibodeau"
+    ],
+    "published": "2026-10-23T18:27:44Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR"
+    ],
+    "summary": "In this paper, we show for the first time that post-quantum one-way permutations are sufficient for perfect zero-knowledge classical arguments for all of NP with security guaranteed against quantum adversaries. We first establish that Naor, Ostrovsky, Venkatesan, and Yung's bit commitment scheme built from any permutation using interactive hashing, called the NOVY scheme, is sum-binding and collapse-binding against quantum polynomial-time committers provided the permutation is post-quantum one-way. We then show that the collapse-binding property of the NOVY scheme allows for Blum's perfect zero-knowledge argument for HAMCYCLE to remain so exactly as it stands against quantum adversaries."
+  },
+  {
+    "id": "2601.14926",
+    "version": "v1",
+    "title": "On Implementing Hybrid Post-Quantum End-to-End Encryption",
+    "authors": [
+      "Aditi Gandhi",
+      "Aakankshya Das",
+      "Aswani Kumar Cherukuri"
+    ],
+    "published": "2026-01-21T12:17:24Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The emergence of quantum computing poses a fundamental threat to current public key cryptographic systems. This threat is necessitating a transition to quantum resistant cryptographic alternatives in all the applications. In this work, we present the implementation of a practical hybrid end-to-end encryption system that combines classical and post-quantum cryptographic primitives to achieve both security and efficiency. Our system employs CRYSTALS-Kyber, a NIST-standardized lattice-based key encapsulation mechanism, for quantum-safe key exchange, coupled with AES-256-GCM for efficient authenticated symmetric encryption and SHA-256 for deterministic key derivation. The architecture follows a zero-trust model where a relay server facilitates communication without accessing plaintext messages or cryptographic keys. All encryption and decryption operations occur exclusively at client endpoints. The system demonstrates that NIST standardized post-quantum cryptography can be effectively integrated into practical messaging systems with acceptable performance characteristics, offering protection against both classical and quantum adversaries. As our focus is on implementation rather than on novelty, we also provide an open-source implementation to facilitate reproducibility and further research in post quantum secure communication systems."
+  },
+  {
+    "id": "2601.20917",
+    "version": "v6",
+    "title": "FIPS 204-Compatible Threshold ML-DSA via Shamir Nonce DKG",
+    "authors": [
+      "Leo Kao"
+    ],
+    "published": "2026-01-28T18:13:47Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "We present the first threshold ML-DSA (FIPS 204) scheme achieving nonce share privacy (conditional min-entropy guarantee; no computational assumptions) with arbitrary thresholds, while producing standard 3.3 KB signatures verifiable by unmodified implementations. Our primary technique, Shamir nonce DKG, generates the signing nonce as a degree-$(T-1)$ Shamir sharing, matching the structure of the long-term secret. This gives each honest party's nonce share conditional min-entropy exceeding $5\\times$ the secret-key entropy for signing sets of size at most 17. In coordinator-based profiles (P1, P3+), this removes the two-honest requirement ($|S| \\geq T$ suffices); in the fully distributed profile (P2), mask-hiding additionally requires $|S \\setminus C| \\geq 2$. Key privacy of the aggregate signature is an open problem, analogous to single-signer ML-DSA. As a secondary technique, pairwise-canceling PRF masks handle three challenges unique to lattice-based threshold signing: commitment binding, the r0-check predicate, and response aggregation."
+  },
+  {
+    "id": "2603.21694",
+    "version": "v1",
+    "title": "Bridges connecting Encryption Schemes",
+    "authors": [
+      "Mugurel Barcau",
+      "Cristian Lupascu",
+      "Vicentiu Pasol",
+      "George C. Turcas"
+    ],
+    "published": "2026-03-23T08:30:19Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The present work investigates a type of morphisms between encryption schemes, called bridges. By associating an encryption scheme to every such bridge, we define and examine their security. Inspired by the bootstrapping procedure used by Gentry to produce fully homomorphic encryption schemes, we exhibit a general recipe for the construction of bridges. Our main theorem asserts that the security of a bridge reduces to the security of the first encryption scheme together with a technical additional assumption."
+  },
+  {
+    "id": "2603.09899",
+    "version": "v1",
+    "title": "The SQInstructor: a guide to SQIsign and the Deuring Correspondence with level structures",
+    "authors": [
+      "Giacomo Borin",
+      "Luca De Feo",
+      "Guido Maria Lido",
+      "Sina Schaeffler"
+    ],
+    "published": "2026-03-10T16:53:49Z",
+    "categories": [
+      "math.NT",
+      "cs.CR"
+    ],
+    "summary": "We explore the use of level structures to generalize the SQIsign signature scheme. We give a general framework where, given the public key and the commitment, the challenge is to exhibit an isogeny between them with an additional requirement, namely to map a chosen level structure to another. We then instantiate the framework using 1-dimensional and 2-dimensional isogenies. In doing that we provide a new explicit Deuring correspondence for supersingular elliptic curves with level structures and solve new constrained norm equations."
+  },
+  {
+    "id": "2605.15774",
+    "version": "v1",
+    "title": "Beyond Controlled Noise: Achieving Symmetric FHE through Dynamic Position Shifting",
+    "authors": [
+      "Mostefa Kara"
+    ],
+    "published": "2026-05-15T09:28:31Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Traditional Fully Homomorphic Encryption (FHE) schemes often suffer from prohibitive computational overhead and complex noise management. In this paper, we propose a novel symmetric FHE through a mechanism of plaintext fragmentation and dynamic interposition. Our approach is built upon a modular encryption foundation, c = mk + rp, which is naturally additive but typically limited by exponential noise growth during multiplication. To resolve this, we introduce an interposition framework where the plaintext is partitioned into multiple fragments across distinct logical positions. We introduce a dual-regulator system to govern the multiplication process; exponent regulators (t_i) redirect the product of fragments to a new target position, preventing the accumulation of secret key exponents, while coefficient regulators (d_i) normalize the resulting scalars. Security is established through a binding mechanism where exponents and coefficients are mutually dependent, shielding the secret key k from algebraic manipulation and substitution attacks."
+  },
+  {
+    "id": "2607.25552",
+    "version": "v1",
+    "title": "Refined Humbert Invariants in Supersingular Isogeny Degree Analysis",
+    "authors": [
+      "Eda Kırımlı",
+      "Gaurish Korpal"
+    ],
+    "published": "2026-07-28T10:33:11Z",
+    "categories": [
+      "math.NT"
+    ],
+    "summary": "We focus on refined Humbert invariants of principally polarized superspecial abelian surfaces, introduced by Kani in 1994. The main contributions are to enumerate principal polarizations on a superspecial surface, and for each polarization, to compute the refined Humbert invariant of a principally polarized superspecial abelian surface. Then, we present several applications of computing this invariant for isogeny-based cryptography. First, we provide a decision algorithm to check if two given polarizations are isomorphic. Second, we present an efficient algorithm to determine the geometric type of a principally polarized superspecial surface. Third, we prove an upper bound on the largest minimal isogeny degree among pairs of supersingular elliptic curves, independent of their endomorphism-ring structures, and our experimental evidence verifies this claim up to $p=659$, $p\\equiv 11\\pmod{12}$. Fourth, we present experimental evidence for a minimum isogeny frequency within the proven upper bounds. Lastly, we provide a different perspective on the fixed isogeny degree problem using refined Humbert invariants and analyze it without explicit endomorphism rings."
+  },
+  {
+    "id": "2608.02494",
+    "version": "v1",
+    "title": "Isogeny graphs of elliptic curves in characteristic zero",
+    "authors": [
+      "Alexander J. Barrios",
+      "Enrique González-Jiménez",
+      "Ivan Novak"
+    ],
+    "published": "2026-08-03T16:59:45Z",
+    "categories": [
+      "math.NT",
+      "math.AG",
+      "math.CO"
+    ],
+    "summary": "For an elliptic curve $E$ defined over a field $K$ of characteristic $0$ with $\\operatorname{End}_K \\! E \\cong \\mathbb{Z}$, we classify which isogeny graphs $\\mathcal{G}(E/K)$ can occur. We first show that $\\mathcal{G}(E/K)$ decomposes as a weak Cartesian product of its $p$-primary isogeny graphs, one for each prime $p$, thereby reducing the problem to classifying $p$-primary isogeny graphs. We then show that each such graph is isomorphic, as an edge-weighted graph, to a member of an explicit family of edge-weighted graphs $\\mathcal{H}_{p^k}^r$ and $\\mathcal{H}_{p^{\\infty,+}}^r$, every member of which occurs as a $p$-primary isogeny graph except for $\\mathcal{H}_{2^k}^0$ for $k\\ge 2$. The proof relies on a detailed study of the $p$-adic Galois representation attached to $E$, through which we identify each graph with a subgroup of $\\operatorname*{GL}\\nolimits_{2}(\\mathbb{Z}_{p})$. More generally, we identify subgroups of $\\operatorname*{GL}\\nolimits_{2}(\\widehat{\\mathbb{Z}})$ for each possible isogeny graph and describe their corresponding modular curves, completing, in the genus $0$ case, the explicit parameterization of isogeny graphs via parameterized isogenous families of elliptic curves. We also introduce the $p$-blooming invariant $\\mathfrak{I}_p(E/K)$, an isogeny class invariant determining the value of $r$ in the $p$-primary isogeny graph, and show that elliptic curves over fields with a real embedding attain the smallest possible value. As applications, we characterize the isogeny graphs of elliptic curves with potential complex multiplication; give an algorithm for determining the isogeny graph from the adelic Galois representation; recover the classification of rational isogeny graphs; and, under GRH, classify the isogeny graphs occurring over certain number fields."
+  },
+  {
+    "id": "2608.03564",
+    "version": "v1",
+    "title": "Explicit Jordan decompositions for ideal lattices in CM fields",
+    "authors": [
+      "Guilhem Mureau"
+    ],
+    "published": "2026-08-04T12:29:32Z",
+    "categories": [
+      "math.NT"
+    ],
+    "summary": "Let $E$ be a CM number field, $F$ a totally real subfield (e.g. $\\mathbb Q$), and let $\\mathfrak a$ be a non-zero fractional ideal of $E$. Endowed with the Hermitian trace form $h_{E/F}(x,y)=\\mathrm{Tr}_{E/F}(x\\overline{y})$, the ideal $\\mathfrak a$ defines an ideal lattice over $\\mathcal O_F$. In this paper, we give explicit formulas for the Jordan decomposition of this lattice at a prime ideal $\\mathfrak p\\subset\\mathcal O_F$, in terms of the prime ideal factorization of $\\mathfrak a$ in $E$. Following the approach of Erez, Morales, and Perlis, we reduce the computation to the local behavior at the primes above $\\mathfrak p$. Our results provide local invariants for the isometry relation between ideal lattices, with potential applications to the study of structured lattices arising in arithmetic and cryptography."
+  },
+  {
+    "id": "2602.17307",
+    "version": "v2",
+    "title": "Security of the Fischlin Transform in Quantum Random Oracle Model",
+    "authors": [
+      "Christian Majenz",
+      "Jaya Sharma"
+    ],
+    "published": "2026-02-19T12:18:28Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The Fischlin transform yields non-interactive zero-knowledge proofs with straight-line extractability in the classical random oracle model. This is done by forcing a prover to generate multiple accepting transcripts through a proof-of-work mechanism. Whether the Fischlin transform is straight-line extractable against quantum adversaries has remained open due to the difficulty of reasoning about the likelihood of query transcripts in the quantum-accessible random oracle model (QROM), even when using the compressed oracle methodology. In this work, we prove that the Fischlin transform remains straight-line extractable in the QROM, via an extractor based on the compressed oracle. This establishes the post-quantum security of the Fischlin transform, providing a post-quantum straight-line extractable NIZK alternative to Pass' transform with smaller proof size. Our techniques include tail bounds for sums of independent random variables and for martingales as well as symmetrization, query amplitude and quantum union bound arguments."
+  },
+  {
+    "id": "2609.01326",
+    "version": "v1",
+    "title": "Hidden Services Protocol for Mixnets",
+    "authors": [
+      "Nicolas Constantinides",
+      "Mahdi Rahimi",
+      "Stavros Nonis"
+    ],
+    "published": "2026-09-01T14:43:23Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Mix networks (mixnets) provide network-level privacy by routing each communication packet through a sequence of intermediaries, called mixnodes, that randomly delay and cryptographically transform packets before forwarding them, making it difficult for observers to link mixnet entries to exits. While this mechanism protects sender privacy from both external adversaries and the receiver, existing mixnets lack a secure and practical protocol that simultaneously protects receiver (destination) privacy, particularly from the sender. We close this gap. We introduce the first practical and secure hidden-service protocol for mixnets, providing receiver privacy alongside sender anonymity. Our design builds on Single-Use Reply Blocks (SURBs), which enable anonymous replies without revealing the receiver's address. We show, however, that existing approaches to using SURBs expose two practical attacks that can compromise sender or receiver anonymity when the opposing party controls only a single mixnode. We develop defenses against both vulnerabilities. Building on these defenses, we introduce NymHS, a secure and practical hidden-service protocol for mixnets that supports anonymous service discovery, authenticated bidirectional sessions, and asynchronous SURB replenishment. We implement NymHS on the open-source Nym codebase and evaluate its practicality through web-browsing experiments across 118 websites, measuring each of the 27 configurations three times (9,558 page loads). Our results demonstrate that hidden services can be deployed efficiently over mixnets. In particular, increasing the Sphinx payload from 2 KiB to 10 KiB reduces mean page-load latency by approximately 5.2x and decreases communication overhead from 21.7% to 4.3% relative to the current Nym baseline."
+  },
+  {
+    "id": "2610.23078",
+    "version": "v1",
+    "title": "Cryptographically Secure Agent-to-Agent Communication in Multi-Agent Systems",
+    "authors": [
+      "Karol Budzyn",
+      "Adrian Brodzik",
+      "Mateusz Szczepkowski"
+    ],
+    "published": "2026-10-16T07:49:54Z",
+    "categories": [
+      "cs.CR",
+      "cs.MA"
+    ],
+    "summary": "Multi-agent systems (MAS) comprise AI agents that collaborate or compete to perform complex, distributed tasks. Their dynamic interactions create opportunities for threat actors to target and impersonate other agents, intercept messages, inject malicious prompts, and exfiltrate sensitive data while simultaneously complicating the detection of anomalous behavior through conventional monitoring. This paper surveys threats and cryptographic challenges in agent-to-agent communication and presents a zero-trust architecture integrating identity, transport security, message integrity, and monitoring. The architecture establishes agent identities via decentralized identifiers and task-scoped verifiable credentials backed by a permissioned ledger, enforcing least-privilege authorization. For transport security, it provides mutually authenticated, crypto-agile TLS with hybrid post-quantum key establishment, and evaluates KEMTLS with pre-distributed public keys to reduce handshake overhead. Signed CBOR envelopes preserve payload integrity across multi-hop exchanges, while zero-knowledge proofs verify declared task constraints without exposing underlying inputs. Context-aware monitoring of inter-agent messages, tool activity, and execution telemetry informs the setting of risk-based trust thresholds and supports the detection of behavioral anomalies. Together, these mechanisms provide an integrated framework for securing and auditing agent communication, with implications for other agentic protocols and prospective 6G semantic communication."
+  },
+  {
+    "id": "2609.11882",
+    "version": "v2",
+    "title": "From Specs to Apps: Verifying and Monitoring Models of Signal and WhatsApp",
+    "authors": [
+      "Moustafa Said",
+      "Aurora Naska",
+      "Kevin Morio",
+      "Robert Künnemann"
+    ],
+    "published": "2026-09-10T17:48:49Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The Signal protocol is a prominent messaging protocol that secures communication for billions of users. It powers WhatsApp, the most widely used messaging application worldwide, and the Signal app, popular among privacy-conscious users. Extensive research in the computational and Dolev-Yao settings provides strong formal security guarantees for the protocol itself. However, a gap remains between the guarantees of the protocol specification and the implementation's actual behavior at runtime. In this work, we bridge this gap by applying SpecMon, a recently proposed runtime monitor, to check whether observed executions conform to formal protocol models. To this end, we instrument two applications (WhatsApp Web and Signal Desktop) to capture their interactions with the network and the cryptographic components. Using this instrumentation, we develop two multiset-rewrite models that are compatible with Tamarin, thus enabling verification. We derive the first model of WhatsApp Web's implementation of the Signal protocol and the most detailed model to date of Signal's original protocol. Monitoring establishes that observed executions conform to these models, relative to the trusted event extraction and the symbolic abstraction. For the core components of the Signal protocol, we verify authentication and secrecy properties. Finally, monitoring reveals previously undocumented differences between the original libsignal library and WhatsApp's fork. We evaluate our methodology and demonstrate its reproducibility. Developing the WhatsApp Web model, instrumenting the app, adding fuzzing, and running the experiments took three person-weeks. We also demonstrate efficient monitoring of real-world applications and detection of deliberately injected security faults, with low overhead in our measured setting."
+  },
+  {
+    "id": "2610.10992",
+    "version": "v1",
+    "title": "The Hint Weight of ML-DSA Signatures Is Key-Dependent: An Empirical Study across the Three FIPS 204 Parameter Sets",
+    "authors": [
+      "Dominik Blain"
+    ],
+    "published": "2026-10-07T23:26:48Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Every ML-DSA (FIPS 204) signature carries a public hint vector h. We find that the Hamming weight of each hint polynomial h_k depends on the signing key: to first order it measures the Euclidean norm of (t0)_k, the low-order part of t that key generation leaves out of the public key. A closed-form model predicts the per-key mean weight with Pearson r between 0.95 and 0.98; once the norm is accounted for, we detect no key-dependent signal above sampling noise. We measure the effect on the reference C implementation, with 200 keys and 2,000 signatures per key for each parameter set. A one-way ANOVA rejects key-independence of the total hint weight for ML-DSA-44, ML-DSA-65 and ML-DSA-87 (F = 30.1, 10.3, 11.1). The effect is weak: the key explains 0.5% to 1.5% of the variance of the total weight. A single signature identifies its key among 200 with 1.1 to 1.3 times chance accuracy from the total weight, and 1.5 to 1.8 times from the per-polynomial weight vector. A one-sided test at significance 0.001 separates two typical keys with probability one half after about 1,300 to 3,700 signatures per key. The hint weight does not endanger the signing key. The Dilithium designers do not treat t0 as secret, and t0 is known to be recoverable from signatures. The hint weight is, however, a weak statistical fingerprint: with enough signatures, it can be used to test whether they come from a common key, without the public key. Bounded-weight signing, a backward-compatible filter whose effect on the security argument we did not analyze, removes 86-91% of the between-key spread of the total weight but leaves the per-polynomial channel largely intact."
+  },
+  {
+    "id": "2611.32024",
+    "version": "v1",
+    "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
+    "authors": [
+      "Muhammad Asfand Hafeez",
+      "Zain Ul Abideen",
+      "Amna Zafar",
+      "Kazi Hassan Shakib",
+      "Arslan Munir"
+    ],
+    "published": "2026-11-24T06:05:11Z",
+    "categories": [
+      "cs.CR",
+      "cs.AR"
+    ],
+    "summary": "Long-lived secure channels for embedded and cyber-physical systems (CPSs) must resist quantum attacks and failures in endpoint randomness. While several post-quantum key exchange protocols exist, their security assumes reliable randomness at the endpoint, but this assumption is not always true in embedded devices. In this paper, we introduce the Entropy Attack Suite (EAS) to evaluate secure channels facing endpoint randomness failures, such as low-entropy boot and Random Number Generation (RNG) path subversion. As a case study, we design and implement APQKE-DR, a post-quantum secure channel. Its handshake uses ML-KEM [1] and ML-DSA [2], producing a root key for an X25519 Double Ratchet. We assess the performance of APQKE-DR and security for smart grid communication, and integrate it beneath ANSI C12.22 and DNP3 without altering payload formats. On a Raspberry Pi Compute Module 5, the APQKE handshake exchanges 9,610 bytes with median latencies of 1.99 ms (node) and 0.82 ms (server). The ratcheted channel adds 31 bytes per message. With fresh randomness and ideal cryptographic primitives, ProVerif verifies the modeled secrecy and authentication properties. If randomness fails, EAS can recover the RNG stream and root key from public transcripts. Under RNG-path subversion, a weak generator exposes the root key across sessions. If subversion also affects X25519 keys, attackers may access ratchet keys and plaintexts. TPM seeding prevents early-boot attacks but not later subversion, while measured boot can block modified firmware. Secure deployment thus requires integrity along the entire entropy path, not just strong cryptographic primitives."
+  },
+  {
+    "id": "2611.22732",
+    "version": "v1",
+    "title": "Provable Mixing Properties of Parallel Mixnets Revisited",
+    "authors": [
+      "Pierfrancesco Ingo",
+      "Peter Druschel",
+      "Deepak Garg"
+    ],
+    "published": "2026-11-17T13:02:51Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "A mix-network (mixnet) is a routing network that breaks source-to-destination message trackability by indistinguishably mixing the routes of concurrently transmitted messages, thus providing anonymity to senders, receivers and sender-receiver pairs. Given their potential use in high-stakes scenarios like protecting whistleblowers, one would like to prove formally that sender anonymity holds in a mixnet, even against strong adversaries that can compromise subsets of mixnet servers. However, existing work on anonymity in mixnets is either limited to linear mixnets (which do not scale horizontally), relies on special provisions such as additional noise or chaff messages, or is empirical -- typically based on entropy, which does not provide strong guarantees if the adversary has auxiliary information. In this paper, we present a new analysis of parallel mixnets which scale horizontally, showing that these networks can provide strong indistinguishability for messages even without additional noise messages. Our analysis works by bounding the statistical variance of the adversary's posterior likelihood of where a message of interest is at a given point in time. Using concentration bounds on this distribution, we show that parallel mixnets satisfy $(\\varepsilon, δ)$-differential indistinguishability for messages routed through the mixnet (similar to $(\\varepsilon, δ)$-differential privacy) with very small failure probabilities $δ$ and small privacy parameters $\\varepsilon$ under reasonable operating conditions. Our model also enables an examination of the quantitative trade-off between anonymity, latency and per-router bandwidth in parallel mixnets."
+  },
+  {
+    "id": "2606.26486",
+    "version": "v1",
+    "title": "DKVE: Decentralized Key Validation for End-to-End Encrypted Messaging",
+    "authors": [
+      "Subin Song",
+      "Taekyoung Kwon"
+    ],
+    "published": "2026-06-25T00:43:59Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "End-to-end encrypted messaging systems depend on authentic public key distribution to prevent man-in-the-middle (MitM) attacks. Current solutions present a stark trade-off: out-of-band (OOB) verification provides strong security but lacks scalability for large contact lists, while key transparency (KT) systems enable automated verification at high storage costs and operational complexity. We propose DKVE, a protocol that validates public keys through privacy-preserving cross-validation within users' social graphs. When obtaining a contact's public key from a key server, clients query mutual contacts to verify they hold the same key, combining Oblivious Pseudorandom Functions (OPRF) and Oblivious Key-Value Stores (OKVS) to preserve privacy of both queries and contact lists. DKVE employs a Sequential Probability Ratio Test (SPRT) to aggregate responses and detect server misbehavior with user-configurable error bounds. We evaluate DKVE through simulations on real social network datasets, demonstrating DKVE can detect MitM attacks with exceeding 97% for strong-to-moderate-tie networks. The remaining 3% of cases require validation through alternative methods such as KT and OOB verification. Our proof-of-concept implementation confirms feasibility for background operation on commodity hardware, in terms of the latency and bandwidth. As DKVE can reduce the frequency of KT queries by two orders of magnitude, it enables fundamental architectural shifts: KT directories can migrate from fast but space-inefficient Merkle trees to space-efficient data structures like RSA accumulators. While DKVE cannot replace existing methods entirely -- suffering from bootstrapping problems and degraded performance on weak-tie networks -- it provides a practical complementary key validation mechanism, making secure messaging more deployable for billion-user systems."
+  },
+  {
+    "id": "2609.21612",
+    "version": "v1",
+    "title": "Faster SVP in Polynomial Space",
+    "authors": [
+      "Yansong Feng",
+      "Yiming Gao",
+      "Jiaqi Liu"
+    ],
+    "published": "2026-09-18T10:54:44Z",
+    "categories": [
+      "cs.DS"
+    ],
+    "summary": "Kannan's algorithm, as analyzed by Hanrot and Stehlé in 2007, solves the exact Euclidean shortest vector problem in polynomial space and $n^{\\frac{n}{2e}+o(n)}$ time. In the classical setting with polynomial space, we obtain the first improvement on this bound via a randomized algorithm that runs in $n^{\\frac{n}{4e}+o(n)}$ time. The main idea is to represent a fixed shortest vector in many ways as a difference of samples, thereby enabling the low-space collision search of Lyu and Zhu (SODA 2023) to replace exhaustive enumeration in the original analysis."
+  },
+  {
+    "id": "2603.22109",
+    "version": "v5",
+    "title": "TALUS: FIPS-204-Exact Threshold ML-DSA via Boundary Clearance",
+    "authors": [
+      "Leo Kao",
+      "Raymond Chang"
+    ],
+    "published": "2026-03-23T15:37:37Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "We present TALUS, a threshold signing protocol for ML-DSA (FIPS 204) that supports an arbitrary number of parties, emits signatures accepted by any unmodified ML-DSA verifier, and reduces, for a bounded number of signatures per key, to ML-DSA's own assumptions (Module-LWE and SelfTargetMSIS). Its core is the Boundary Clearance Condition (BCC): for a constant fraction of nonces (31.7% at ML-DSA-65), the secret vector s2 provably cannot cross a rounding boundary, so the s2-dependent rejection check can be enforced offline on preprocessed nonces. This removes the interaction that forces multi-round signing in prior schemes, yielding a TEE-assisted one-round profile and a fully distributed honest-majority MPC profile with two online rounds, both built on a Carry Elimination Framework that computes the shared commitment w1 = HighBits(Ay) on secret shares, a step we show is unavoidable. We prove a lower bound: any FIPS-204-exact threshold scheme revealing a summed (Irwin-Hall) nonce admits an efficient key-recovery attack after about 2^30 signatures under one key (at ML-DSA-65), so no q_s-independent unforgeability is possible for this class. Complementing it, a q_s-bounded analysis certifies over 105 bits at the operational signing cap for the external view, with insider ceilings disclosed per view and a mandatory key rotation capping each key's signing lifetime. A Rust implementation across all three FIPS 204 levels demonstrates practicality."
+  },
+  {
+    "id": "2610.30383",
+    "version": "v3",
+    "title": "Rank Ceiling for Twiddle-Perturbation Faults on the Forward NTT",
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "published": "2026-10-21T19:44:32Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "ML-KEM and ML-DSA compute forward number-theoretic transforms on secret polynomials. Their fixed multipliers, or twiddles, are a documented fault-attack target. This paper characterises the linear map from a secret polynomial to the difference between correct and faulted transform outputs. Each selected twiddle takes a fixed changed field value at every use during one call; zero and nonzero replacements are covered. For one replacement, rank equals the number of butterflies sharing its twiddle, halving by layer from 128 to 2 for ML-KEM and to 1 for ML-DSA. With one replacement per layer, known fault positions, replacement values and a raw transform difference determine every coefficient except the constant and linear coefficients for ML-KEM, or the constant for ML-DSA. Lean 4 certifies this result for both 256-coefficient shapes over fields of characteristic other than two, with nonzero original twiddles. Those coefficients cancel from the difference for every allowed fault set and replacement choice. Seed storage motivates comparing a known correct public key with a released faulty key from the same seed. If only one ML-KEM secret-polynomial transform is affected and all other computations are unchanged, the decoded key difference is a known matrix column times the transform difference. An invertible column entry reconstructs the latter. For ML-DSA, reconstruction and exact candidate counts from paired compressed keys remain unestablished."
+  },
+  {
+    "id": "2610.37061",
+    "version": "v1",
+    "title": "GKS Fully Homomorphic Encryption: Security Analysis",
+    "authors": [
+      "John Graham",
+      "Soundes Marzougui",
+      "Miloš Pavlović",
+      "Vladimir Shpilrain"
+    ],
+    "published": "2026-10-27T11:28:49Z",
+    "categories": [
+      "cs.CR",
+      "math.RA"
+    ],
+    "summary": "All traditional encryption schemes share a fundamental operational vulnerability: encrypted data must be decrypted before it can be used. Fully homomorphic encryption eliminates this vulnerability by enabling computation directly on encrypted data, but existing FHE schemes impose substantial practical constraints that limit deployment. This paper presents a formal security analysis of the Gribov-Kahrobaei-Shpilrain (GKS) private-key FHE scheme. GKS requires no bootstrapping or de-linearization, produces bit-exact decryption, supports native encrypted search, and scales to unbounded depth."
+  },
+  {
+    "id": "2609.35053",
+    "version": "v1",
+    "title": "Efficient TCitH-Based Alternatives to SLH-DSA: Cross-Layer ASIC Design of Mirath",
+    "authors": [
+      "Hiandra Tomasi",
+      "Maximilian Schöffel",
+      "Johannes Feldmann",
+      "Norbert Wehn"
+    ],
+    "published": "2026-09-28T12:47:52Z",
+    "categories": [
+      "cs.CR",
+      "cs.AR"
+    ],
+    "summary": "To address the security risks posed by quantum computers, the U.S. National Institute of Standards and Technology (NIST) has standardized the post-quantum signature schemes ML-DSA, FN-DSA, and SLH-DSA. While ML-DSA and FN-DSA are lattice-based, SLH-DSA relies on hash-based assumptions. To support cryptographic agility against future vulnerabilities, NIST is evaluating non-lattice candidates as alternatives to SLH-DSA. Among these, TCitH-based schemes are particularly promising due to their compact keys and small signatures. However, their high computational complexity and memory footprint pose significant challenges for efficient implementations on resource-constrained embedded platforms. They remain largely unexplored in this context, particularly in ASIC implementations. To address this gap, we use a cross-layer methodology combining algorithmic and hardware layers to present, to the best of our knowledge, the first ASIC implementation of Mirath, a TCitH-based signature scheme, in a RISC-V-based system. The design is implemented in a 22nm FD-SOI technology node. Compared with an SLH-DSA ASIC implemented in the same technology node, the proposed architecture achieves 17.8x lower signing latency while requiring 58% less total cell area, showing the potential of TCitH-based signatures as efficient non-lattice alternatives from an implementation perspective."
+  },
+  {
+    "id": "2608.24447",
+    "version": "v1",
+    "title": "A Drop-in KEM Replacement for Client Signatures in Post-Quantum SSH",
+    "authors": [
+      "Hongbo Liu",
+      "Yufan Su",
+      "Jiangxia Ge",
+      "Qionglu Zhang",
+      "Zhaoxuan Li",
+      "Xianhui Lu",
+      "Li Song",
+      "Wenhua Gao",
+      "Li Zhou"
+    ],
+    "published": "2026-08-25T12:01:47Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "The transition to post-quantum cryptography is reshaping the Secure Shell (SSH) protocol for remote administration. Post-quantum key exchange has been deployed in OpenSSH and is being standardized, while SSH authentication largely remains a signature-replacement effort. This path preserves the familiar public-key credential model, but inherits the size and computation overhead of post-quantum signatures, which can increase latency, traffic, and server-side load. KEM-based authentication offers a natural alternative to this signature-centric path, and SSH makes this especially attractive at the user-authentication layer, which is method-extensible, separated from transport-layer key exchange and host-key authentication, and already protected by the established channel. We present a drop-in KEM-based user-authentication method for SSH that replaces client public-key signatures with a session-bound challenge-response proof. The method fits into SSH's existing user-authentication framework, preserving the public-key credential model and enabling incremental deployment alongside existing methods. We provide a reduction-based security argument in the post-quantum ACCE framework, implement the design in OpenSSH using liboqs, and evaluate it under representative RTTs, TCP initial-window settings, and post-quantum migration configurations. Our results show that KEM-based authentication is competitive with compact signature-based authentication under representative network settings, while reducing median handshake latency by up to about 10% against large-signature hybrid baselines. The advantages are clearer when post-quantum signatures stress transmission or computation: median latency under small TCP initial windows falls by up to 7.3% versus ML-DSA and 17.9% versus SLH-DSA, while server-side online cryptographic cost is 59.1% lower than that for ML-DSA in the same NIST category."
+  },
+  {
+    "id": "2605.21118",
+    "version": "v2",
+    "title": "Image Encryption via Data-Identified Discrete Chaotic Maps",
+    "authors": [
+      "Wenyuan Li",
+      "Xiao-Yun Wang",
+      "Zhigang Zhu",
+      "Xiaofeng Zhang",
+      "Li Zhang"
+    ],
+    "published": "2026-05-20T12:49:17Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "In this work, we propose a data-driven image encryption framework that identifies chaotic maps directly from data using the SINDy-PI algorithm. Unlike conventional encryption schemes relying on predefined maps, our method learns the full explicit dynamics -- including cross-terms and higher-order nonlinearities -- from observational data. The validity of this approach is verified on three distinct chaotic systems: the H{é}non map, the three-dimensional logistic map, and the piecewise-linear Lozi map, demonstrating its generality. The encryption key consists solely of initial conditions; the map structure itself becomes data-dependent, introducing an extra layer of security. Moreover, even when the initial conditions are fixed, different training data (e.g., with a tiny noise seed) lead to slightly different maps, which produce completely different ciphertexts (NPCR $\\approx 99.6\\%$, UACI $\\approx 33.5\\%$). Numerical experiments on the H{é}non system show near-ideal information entropy ($\\approx 8$ bits), negligible inter-pixel correlation, and extreme sensitivity to initial conditions: a perturbation of $10^{-16}$ causes total decryption failure. The scheme resists both differential and statistical attacks, with NPCR and UACI values matching theoretical ideals. Our results establish a new paradigm for chaos-based cryptography beyond fixed maps."
+  },
+  {
+    "id": "2603.28085",
+    "version": "v1",
+    "title": "Device independent quantum key distribution with robust self-tests",
+    "authors": [
+      "Andreas Bluhm",
+      "Gereon Koßmann",
+      "René Schwonnek"
+    ],
+    "published": "2026-03-30T06:40:22Z",
+    "categories": [
+      "quant-ph"
+    ],
+    "summary": "Device-independent quantum key distribution (DIQKD) provides a model of quantum key distribution with minimal assumptions and highly abstract theoretical building blocks. Although DIQKD frees us from detailed discussions of specific device models and associated error parameters, it replaces them with fundamental assumptions about the validity of quantum experiments. In this work, we propose a way to lift a protocol based on DIQKD-style assumptions to a device-dependent QKD protocol by performing local self-tests in the laboratories of the two key-generating parties. In particular, we consider routed Bell-test setups as a means of self-testing the local parties in earnest and develop a rigorous mathematical framework showing that the underlying optimization problems can indeed be transferred to the device-dependent QKD setting. As an application, we illustrate many of the relevant techniques through the case study of a routed BB84 protocol."
+  },
+  {
+    "id": "2609.09553",
+    "version": "v1",
+    "title": "Arbitrary Cipher Attacks Against Large Language Models Do Not Require Fine-Tuning",
+    "authors": [
+      "Thomas Rivasseau"
+    ],
+    "published": "2026-09-09T00:16:53Z",
+    "categories": [
+      "cs.CR",
+      "cs.AI"
+    ],
+    "summary": "Large language model safety and security research is preoccupied with, among other things, detecting and preventing jailbreak attacks: alignment bypasses that allow an adversarial user to elicit unwanted or harmful outputs from models. Arbitrary cipher, or covert communication, attacks are one such type of jailbreak and have previously been demonstrated against the fine-tuning APIs of commercial models. In these attacks, target models are trained on a corpus of encrypted harmful questions and responses and subsequently respond to harmful requests through the learned encryption scheme. In this paper, we show that newer frontier models do not require fine-tuning to acquire cipher-based communication skills. Instead, they can learn these skills through prompting and, when necessary, through in-context learning. Furthermore, model alignment is significantly weakened or entirely bypassed when communication occurs through the learned cipher. To the best of our knowledge, this constitutes a novel attack vector against commercial black-box large language models. We demonstrate successful jailbreaks against frontier models developed by Anthropic, Google, and OpenAI. Our attack bypasses commercial harmfulness classifiers because harmful content is encrypted and therefore appears as nonsensical text or gibberish."
+  },
+  {
+    "id": "2607.28561",
+    "version": "v1",
+    "title": "Statistically secure uncloneable encryption of arbitrary messages",
+    "authors": [
+      "Archishna Bhattacharyya",
+      "Anne Broadbent",
+      "Eric Culf"
+    ],
+    "published": "2026-07-30T17:27:40Z",
+    "categories": [
+      "quant-ph"
+    ],
+    "summary": "Unconditional uncloneable encryption of a single bit with efficient encryption and decryption is now possible. However, whether the extension to messages of arbitrary length achieves statistical security remains to be known. Using the fact that the encoding bases for the single-bit scheme known to be secure consist of a subset of the Clifford unitaries, we show that this scheme can be upgraded to achieve unconditional uncloneable encryption for messages of arbitrary length, with encoding time polynomial in the message length and security parameter. This establishes that one-time uncloneable encryption of arbitrary messages enjoys statistical security."
+  },
+  {
+    "id": "2608.11187",
+    "version": "v1",
+    "title": "Statistically-Secure Bit Commitment and Coin Flipping Protocols Based on Quantum Hardware Assumptions",
+    "authors": [
+      "Roo Dunnill",
+      "Mina Doosti"
+    ],
+    "published": "2026-08-11T17:45:59Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR"
+    ],
+    "summary": "Bit commitment is impossible to achieve with unconditional security, even in quantum cryptogra- phy. We show that statistically secure bit commitment, satisfying both hiding and binding, can be constructed from hybrid locked physical unclonable functions (HLPUFs), a hardware primitive that combines classical hardware tokens and quantum communication. Our protocol uses these hardware assumptions in a novel and non-trivial way to achieve the first mistrustful two-party cryptographic protocol based on hybrid hardware modules. We prove statistical hiding and binding under natu- ral assumptions on the HLPUF and using a carefully designed challenge generation algorithm as a subroutine of our bit-commitment protocol. The construction also yields the first hardware-based coin-flipping protocol. Our results suggest a new paradigm for secure two-party cryptography in quantum networks, combining rigorous security guarantees with a concrete route toward practical implementation."
+  },
+  {
+    "id": "2609.40289",
+    "version": "v2",
+    "title": "Verifiable Quantum Advantage and Computation via Quantum Circuit Obfuscation",
+    "authors": [
+      "Alexandru Gheorghiu",
+      "Aparna Gupte",
+      "Vojtěch Havlíček",
+      "Yunchao Liu"
+    ],
+    "published": "2026-09-30T17:49:01Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR"
+    ],
+    "summary": "We construct protocols for classically verifiable quantum advantage and classical verification of $\\mathsf{BQP}$ computations using \\emph{quantum indistinguishability obfuscation} (qiO). Specifically, given qiO and assuming a slightly stronger version of $\\mathsf{BQP}\\neq\\mathsf{BPP}$, we construct a two-message quantum-advantage protocol that is efficiently and publicly verifiable. Our result can be viewed as a rigorous cryptographic foundation for the heuristic quantum advantage proposals based on \\emph{peaked random circuit sampling} of Aaronson and Zhang (arXiv:2404.14493). We also construct two simple protocols for classically verifying arbitrary $\\mathsf{BQP}$ computations. The first protocol is privately verifiable and assumes only the existence of qiO. This gives a rare example of a nontrivial cryptographic application of (quantum) iO that does not make additional computational hardness assumptions. The second protocol additionally assumes post-quantum one-way functions and is \\emph{publicly verifiable}. To our knowledge, this is the first publicly verifiable protocol for classical verification of $\\mathsf{BQP}$ computations under computational assumptions in the standard model. As qiO is the basis for our results, we propose an approach to constructing qiO by adapting the local-mixing framework of Canetti--Chamon--Mucciolo--Ruckenstein."
+  },
+  {
+    "id": "2611.32605",
+    "version": "v1",
+    "title": "How to Round Spiky Balls into Submission -- And Faster Algorithms For The Closest Vector Problem",
+    "authors": [
+      "Divesh Aggarwal",
+      "Aditya Morolia"
+    ],
+    "published": "2026-11-24T13:37:32Z",
+    "categories": [
+      "cs.DS"
+    ],
+    "summary": "We give the first single-exponential time algorithm for the exact Closest Vector Problem (CVP) in the $\\ell_p$ norm for $1 < p < 2$. Prior to this, such an algorithm was only known for the Euclidean norm, i.e., $\\ell_2$, or needed an additional promise that the target is close to the lattice. Using similar techniques, we also find a shortest non-zero vector in the $\\ell_p$ norm in time $2^{O(n)}$ for every $p \\in [1,2)$ with a constant in the exponent that doesn't depend on $p$, and that improves state of the art algorithms for the shortest vector problem in the $\\ell_p$ norm. The problem of finding a single exponential time algorithm for CVP in the $\\ell_p$ norm for $p \\neq 2$ has been open since 2010, when Micciancio and Voulgaris resolved it for the Euclidean norm. One of our key ideas is that for $0<p\\le2$, the function $z \\mapsto e^{-|z|^p}$ is a mixture of Gaussians, so the $\\ell_p$ discrete Gaussian distribution on a lattice shift is a mixture of Euclidean discrete Gaussians with random diagonal widths. Our algorithms use this to reduce the $\\ell_p$ problem to the Euclidean CVP on a randomly scaled lattice."
+  },
+  {
+    "id": "2611.34835",
+    "version": "v1",
+    "title": "Full Structure Recovery of Linearized Reed-Solomon Codes",
+    "authors": [
+      "Valentina Astore",
+      "Martino Borello",
+      "Alain Couvreur"
+    ],
+    "published": "2026-11-25T18:14:13Z",
+    "categories": [
+      "cs.CR",
+      "cs.IT",
+      "math.CO"
+    ],
+    "summary": "Linearized Reed-Solomon codes (LRS) are optimal sum-rank-metric codes that generalize both Reed-Solomon and Gabidulin codes, and benefit from excellent decoding capabilities, making them potentially interesting candidates for post-quantum code-based cryptography. Previous works have investigated the underlying geometric structure of LRS codes, identifying geometric invariants that distinguish them from random codes. Other works have proposed approaches to recovering the LRS structure from an arbitrary generator matrix, together with additional data. However, both the distinguishers and the recovery techniques proposed so far are either not fully general, or have a prohibitive computational complexity. In this paper, we propose a polynomial-time procedure for the full structure recovery of LRS codes from the sole knowledge of an arbitrary generator matrix. Our results show that, like their Hamming and rank metric counterparts, LRS codes cannot be used as they are for McEliece-like encryption. Our approach combines Overbeck-type attacks with suitable matrix manipulations and shortening techniques to recover the evaluation parameters across different ranges of code dimensions."
+  },
+  {
+    "id": "2604.21394",
+    "version": "v3",
+    "title": "Provably Secure Steganography Based on List Decoding",
+    "authors": [
+      "Kaiyi Pang",
+      "Minhao Bai"
+    ],
+    "published": "2026-04-23T08:02:21Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Steganography embeds secret messages in seemingly innocuous carriers for covert communication under surveillance. Current Provably Secure Steganography (PSS) schemes based on language models can guarantee computational indistinguishability between the covertext and stegotext. However, achieving high embedding capacity remains a challenge for existing PSS. The inefficient entropy utilization renders them not well-suited for Large Language Models (LLMs), whose inherent low-entropy tendencies severely constrain feasible embedding capacity. To address this, we propose a provably secure steganography scheme with a theoretically proved high capacity. Our scheme is based on the concept of list decoding: it maintains a set of candidates that contain the correct secret message, instead of directly finding the correct message with more effort. This strategy fully utilizes the information content of the generated text, yielding higher capacity. To ensure the correctness of our scheme, we further introduce a suffix-matching mechanism to distinguish the correct secret message from the candidates. We provide theoretical proofs for both the security and correctness of our scheme, alongside a derivation of its theoretical capacity lower bound. Our approach is plug-and-play, requiring only a direct replacement of the model's standard random sampling module. Experiments on three LLMs and seven PSS baselines demonstrate that our method achieves computational efficiency comparable to prior PSS schemes while delivering a substantial improvement in embedding capacity."
+  },
+  {
+    "id": "2602.23163",
+    "version": "v3",
+    "title": "A Decision-Theoretic Formalisation of Steganography With Applications to LLM Monitoring",
+    "authors": [
+      "Usman Anwar",
+      "Julianna Piskorz",
+      "David D. Baek",
+      "David Africa",
+      "Jim Weatherall",
+      "Max Tegmark",
+      "Christian Schroeder de Witt",
+      "Mihaela van der Schaar",
+      "David Krueger"
+    ],
+    "published": "2026-02-26T16:27:24Z",
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CR",
+      "cs.IT",
+      "cs.MA"
+    ],
+    "summary": "Large language models are beginning to show steganographic capabilities. Such capabilities could allow misaligned models to evade oversight mechanisms. Yet principled methods to detect and quantify such behaviours are lacking. Classical definitions of steganography, and detection methods based on them, require a known reference distribution of non-steganographic signals. For the case of steganographic reasoning in LLMs, knowing such a reference distribution is not feasible; this renders these approaches inapplicable. We propose an alternative, \\textbf{decision-theoretic view of steganography}. Our central insight is that steganography creates an asymmetry in usable information between agents who can and cannot decode the hidden content (present within a steganographic signal), and this otherwise latent asymmetry can be inferred from the agents' observable actions. To formalise this perspective, we introduce generalised $\\mathcal{V}$-information: a utilitarian framework for measuring the amount of usable information within some input. We use this to define the \\textbf{steganographic gap} -- a measure that quantifies steganography by comparing the downstream utility of the steganographic signal to agents that can and cannot decode the hidden content. We empirically validate our formalism, and show that it can be used to detect, quantify, and mitigate steganographic reasoning in LLMs."
+  },
+  {
+    "id": "2601.03465",
+    "version": "v1",
+    "title": "Security Parameter Analysis of the LINEture Post-Quantum Digital Signature Scheme",
+    "authors": [
+      "Yevgen Kotukh",
+      "Gennady Khalimov"
+    ],
+    "published": "2026-01-06T23:36:18Z",
+    "categories": [
+      "cs.CR",
+      "math.GR"
+    ],
+    "summary": "This paper presents a comprehensive cryptographic analysis of the security parameters of the LINEture post-quantum digital signature scheme, which is constructed using matrix algebra over elementary abelian 2-groups. We investigate the influence of three principal parameters. First, the word size m (exhibiting quadratic impact), the second is a vector dimension l, and the third is a number of submatrices in the session key q (exhibiting linear impact) on cryptographic strength. Our analysis reveals a dualistic nature of the parameter l. According to the previous analysis, it does not affect resistance to guessing attacks. A deeper examination of the verification mechanism demonstrates that l establishes a kind of verification barrier of l times m bits. We establish the threshold relationship l less q minus 1 times m, below which parameter l becomes security-critical. The optimal selection rule l near q minus 1 times m is proposed for maximum cryptographic efficiency. Comparative analysis with NIST PQC standards and practical parameter recommendations are provided."
+  },
+  {
+    "id": "2601.01916",
+    "version": "v1",
+    "title": "Toward Thermodynamic Reservoir Computing: Exploring SHA-256 ASICs as Potential Physical Substrates",
+    "authors": [
+      "Francisco Angulo de Lafuente",
+      "Vladimir Veselov",
+      "Richard Goodman"
+    ],
+    "published": "2026-01-05T09:02:01Z",
+    "categories": [
+      "cs.NE"
+    ],
+    "summary": "We propose a theoretical framework--Holographic Reservoir Computing (HRC)--which hypothesizes that the thermodynamic noise and timing dynamics in voltage-stressed Bitcoin mining ASICs (BM1366) could potentially serve as a physical reservoir computing substrate. We present the CHIMERA (Conscious Hybrid Intelligence via Miner-Embedded Resonance Architecture) system architecture, which treats the SHA-256 hashing pipeline not as an entropy source, but as a deterministic diffusion operator whose timing characteristics under controlled voltage and frequency conditions may exhibit computationally useful dynamics. We report preliminary observations of non-Poissonian variability in inter-arrival time statistics during edge-of-stability operation, which we term the \"Silicon Heartbeat\" hypothesis. Theoretical analysis based on Hierarchical Number System (HNS) representations suggests that such architectures could achieve O(log n) energy scaling compared to traditional von Neumann O(2^n) dependencies. However, we emphasize that these are theoretical projections requiring experimental validation. We present the implemented measurement infrastructure, acknowledge current limitations, and outline the experimental program necessary to confirm or refute these hypotheses. This work contributes to the emerging field of thermodynamic computing by proposing a novel approach to repurposing obsolete cryptographic hardware for neuromorphic applications."
+  },
+  {
+    "id": "2603.04493",
+    "version": "v4",
+    "title": "Rethinking quantum smooth entropies: Tight one-shot analysis of quantum privacy amplification",
+    "authors": [
+      "Bartosz Regula",
+      "Marco Tomamichel"
+    ],
+    "published": "2026-03-04T19:00:01Z",
+    "categories": [
+      "quant-ph",
+      "cs.IT",
+      "math-ph"
+    ],
+    "summary": "We introduce an improved one-shot characterisation of randomness extraction against quantum side information (privacy amplification), strengthening known one-shot bounds and providing a unified derivation of the tightest known asymptotic constraints. Our main tool is a new class of smooth conditional entropies defined by lifting classical smooth divergences through measurements. A key role is played by the measured smooth Rényi relative entropy of order 2, which we show to admit an equivalent variational form: it can be understood as allowing for smoothing over not only states, but also non-positive Hermitian operators. Building on this, we establish a tightened leftover hash lemma, significantly improving over all known smooth min-entropy bounds on extractable randomness and recovering the sharpest classical achievability results. We extend these methods to decoupling, the coherent analogue of privacy amplification, obtaining a corresponding improved one-shot bound. Relaxing our smooth entropy bounds leads to one-shot achievability results in terms of measured Rényi divergences, tightening the bounds of [Dupuis, arXiv:2105.05342] and recovering state-of-the-art asymptotic i.i.d. error exponents. We show an approximate optimality of our results by giving a matching one-shot converse bound up to additive logarithmic terms. This yields an optimal second-order asymptotic expansion of privacy amplification under trace distance, establishing a significantly tighter one-shot achievability result than previously shown in [Shen et al., arXiv:2202.11590] and proving its optimality for all hash functions."
+  },
+  {
+    "id": "2608.05736",
+    "version": "v2",
+    "title": "Algebraic Cryptanalytic Extraction on Hard-Label Neural Networks",
+    "authors": [
+      "Zirui Chen",
+      "Shi Tang",
+      "Zhengchao Gao",
+      "Yongjia Su",
+      "Lingyue Qin",
+      "Xiaoyang Dong"
+    ],
+    "published": "2026-08-06T08:19:11Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Although the state-of-the-art model extraction attack on the hard-label Fully-connected Neural Network (FCN) by Carlini et al. at EUROCRYPT 2025 has polynomial-time complexity in theory, its dual-point clustering relies on singular value decomposition (SVD) with a time complexity of $\\mathcal{O}(n^2 (d^{(k)})^3)$, resulting in huge runtime in practice. To address this computational bottleneck, this work transforms Carlini et al.'s geometric-view hard-label attack into an algebraic framework, and proposes two efficient clustering methods: Normal Rank Check (NRC) and Approximate Signature Vector (ASV). The NRC and ASV methods replace Carlini et al.'s heavy SVD-based rank checking with simple rank checking or inner-product operations, reducing the clustering complexity to $\\mathcal{O}(n (d^{(k)})^3)$ on average. Furthermore, this paper presents the first model extraction attack against hard-label max-pooling Convolutional Neural Networks (CNNs) by combining the ASV method with the kernel-centric clustering scheme instead of the neuron-centric clustering, which fully exploits the property of weight sharing in convolutions and fills a cryptanalysis gap. Experiments on FCNs and the max-pooling LeNet-5 demonstrate that our NRC/ASV methods drastically cut clustering time, and improve the overall efficiency in the model extraction."
+  },
+  {
+    "id": "2611.07413",
+    "version": "v1",
+    "title": "Structured Quantum Hardness from Unstructured Assumptions",
+    "authors": [
+      "Xiao Liang",
+      "Takashi Yamakawa",
+      "Chak Fai Yung"
+    ],
+    "published": "2026-11-05T04:08:05Z",
+    "categories": [
+      "quant-ph",
+      "cs.CC",
+      "cs.CR"
+    ],
+    "summary": "Whether useful structured hardness can arise from unstructured assumptions is a fundamental question in complexity and cryptography. The longstanding Bennett-Gill question asks whether $\\mathsf{NP}\\cap\\mathsf{coNP}$ remains hard relative to a random oracle; [GIKKLS, STOC 2023] recently gave a conditional affirmative answer in the classical setting. We establish the quantum analogue: if $\\mathsf{UP}\\not\\subseteq\\mathsf{BQP}$, then $\\mathsf{NP}^{O}\\cap\\mathsf{coNP}^{O}\\not\\subseteq\\mathsf{BQP}^{O}$ with probability $1$ over a random oracle $O$. Beyond extending the classical result, this separation has a distinctly quantum significance: Shor's algorithms defeat canonical number-theoretic hardness candidates, while lattice assumptions and other leading post-quantum cryptographic assumptions do not directly supply hard languages with two-sided classical certification on every input. Our conditional oracle separation provides evidence that such structured quantum hardness can nevertheless arise from unstructured sources. Complementing this result, we rule out fully black-box quantum reductions of worst-case quantum hardness in $\\mathsf{NP}\\cap\\mathsf{coNP}$ to post-quantum injective one-way functions and indistinguishability obfuscation. This barrier excludes a broad class of black-box approaches to deriving structured quantum hardness from generic cryptographic primitives, providing partial evidence that the non-black-box techniques in our first result are essential."
+  },
+  {
+    "id": "2603.20937",
+    "version": "v1",
+    "title": "A chaotic flux cipher based on the random cubic family $f_{c_n}(z)=z^3+c_n z$",
+    "authors": [
+      "Pouya Mehdipour",
+      "Alexandre Miranda Alves",
+      "Gerardo Honorato",
+      "Mostafa Salarinoghabi"
+    ],
+    "published": "2026-03-21T20:35:40Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "This paper presents a symmetric stream cipher that utilizes the dynamic properties of random cubic mappings in the complex plane to generate pseudo-random key streams. The system is based on the iterations of the random cubic polynomial $f_n(z)=z^3+c_n z$, where the parameters $c_n$ are chosen randomly from a disc of radius $δ$ and with center at the origin, aiming to improve the chaotic behaviour and, consequently, the randomness of the generated sequence. The stability of the Julia set under small parameter perturbations, when $δ< δ_0\\simeq 0.89$, is considered to ensure key consistency in noisy environments, such as 5G networks. On the other hand, for $δ> 3$, the system exhibits instability and chaos, ideal for generating ultra-secure keys. The Python implementation integrates secure key derivation, robust key stream generation via warmed-up iteration, and an authenticated encryption scheme using the modern cryptographic primitives (\\texttt{HKDF} and\\texttt{HMAC-SHA-256}), to ensure message integrity and authenticity. Statistical analyses, including chi-square test and entropy calculation, are performed on the output of the key stream generator to evaluate its randomness and distribution. In addition, a complete statistical validation, compliant with \\texttt{NIST SP 800-22} standards in modern cryptography, was performed to enhance the proposed system's credibility."
+  },
+  {
+    "id": "2606.09135",
+    "version": "v1",
+    "title": "Steganography Without Modification: Hidden Communication via LLM Seeds",
+    "authors": [
+      "Felix Mächtle",
+      "Jonas Sander",
+      "Sebastian Berndt",
+      "Ben Weimar",
+      "Nils Loose",
+      "Thomas Eisenbarth"
+    ],
+    "published": "2026-06-08T07:32:44Z",
+    "categories": [
+      "cs.CR",
+      "cs.AI"
+    ],
+    "summary": "We demonstrate that widely deployed Large Language Model (LLM) inference stacks harbor a steganographic channel that requires no modification to model weights, sampling code, or output distributions. The channel exploits a structural property of deterministic decoding: pseudo-random number generators (PRNGs) used in inverse-transform sampling produce a seed-dependent sequence of token-level probability intervals that can be reconstructed from the generated text alone. A sender encodes a secret message in the PRNG seed before generation; a receiver reconstructs the intervals and recovers the seed, and thus the hidden payload, by exhaustive search over the seed space. We formalize two operational modes. In the known-prompt setting, sender and receiver share the prompt, enabling exact interval reconstruction and perfect seed recovery via forced alignment. In the unknown-prompt setting, only the generated text is available; approximate interval reconstruction combined with a maximum-hit-count scoring strategy still permits reliable recovery from sufficiently long outputs. Extensive experiments across six model families and five heterogeneous text domains show that, in the known-prompt setting, full 32-bit seed recovery from the complete 2^32 candidate space achieves up to 100% accuracy, depending on model and text domain, within 300 tokens and under 35 seconds on a single GPU. In the unknown-prompt setting, recovery reaches near-perfect accuracy at 600-800 tokens in about 12 seconds. We further analyze the influence of prompting strategies, tokenization ambiguities, and sampling hyperparameters on channel reliability. Moreover, we discuss several applications of our results: First, it allows for the steganographic transmission of 32 bits, but also shows that ignorance of the prompt is not a valid security assumption."
+  },
+  {
+    "id": "2607.01989",
+    "version": "v3",
+    "title": "Insecurity of Measurement-Device-Independent Quantum Key Distribution",
+    "authors": [
+      "Konstantin Zaitsev",
+      "Polina Acheva"
+    ],
+    "published": "2026-07-02T10:21:35Z",
+    "categories": [
+      "quant-ph"
+    ],
+    "summary": "The security of practical quantum key distribution (QKD) systems is fundamentally constrained by vulnerabilities of single-photon detectors. Measurement-device-independent quantum key distribution (MDI-QKD) was proposed to remove this limitation by allowing all measurements to be performed by a completely untrusted party, under the assumption that the measurement node can be treated as adversarial but does not compromise the security guarantees of the protocol. Here we show that this assumption is insufficient under realistic adversarial control of the measurement device. We present an attack in which an adversary exploits active control of the measurement node (Charlie) to obtain significant information about the secret key. The attack enables recovery of up to 70\\% of the sifted key while introducing only 5.6\\% quantum bit error rate. Unlike previously reported attacks targeting specific implementations of MDI-QKD, our results demonstrate a limitation of the standard security model underlying the protocol. These findings indicate that additional constraints on the measurement-device independence assumption, or refined security analyses incorporating stronger adversarial capabilities, are required to ensure the security of MDI-QKD in realistic scenarios."
+  },
+  {
+    "id": "2611.05985",
+    "version": "v1",
+    "title": "Quantum Key Exchange from Public Quantum Money",
+    "authors": [
+      "Eli Goldin",
+      "Tomoyuki Morimae"
+    ],
+    "published": "2026-11-04T05:32:40Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR"
+    ],
+    "summary": "Two-message quantum key exchange (2QKE) cannot be realized in a statistically secure way, and therefore some computational assumptions are required. So far, the known weakest assumption for 2QKE is the existence of one-way functions (OWFs). Can we construct 2QKE from a weaker assumption than OWFs? In this paper, we give the first complete characterization of 2QKE. We show that the following four primitives are (existentially) equivalent: everlasting-secure 2QKE, standard 2QKE, efficiently-verifiable state puzzles (EV-StatePuzzs), and one-time secure digital signatures with quantum signatures and signing keys. Because EV-StatePuzzs are potentially weaker than OWFs [Kretschmer, Qian and Tal 2025], the equivalence implies that 2QKE are potentially weaker than OWFs. Moreover, our result shows the equivalence between standard 2QKE and everlasting-secure 2QKE, which means that everlasting security comes for free. Finally, one-shot signatures, quantum lightning, and public-key quantum money mini-schemes imply EV-StatePuzzs, and therefore, our result also gives a new lowerbound, namely everlasting-secure 2QKE, of these public-key unclonable primitives. We also show that one-shot signatures imply QPKE with quantum public keys. [Kitagawa, Morimae,Nishimaki and Yamakawa, 2024] constructed QPKE with quantum public keys from OWFs, and it was open whether QPKE with quantum public keys can be constructed from an assumption weaker than or incomparable to OWFs. Our result gives a potential answer to this question since one-shot signatures seem to be incomparable with OWFs. Moreover, QPKE constructed from one-shot signatures has an additional functionality, which we call certified freeze, that allows the receiver to publish a publicly verifiable classical certificate that computationally binds the receiver to an upper bound on the total number of distinct valid ciphertexts under its verification key."
+  },
+  {
+    "id": "2602.09882",
+    "version": "v2",
+    "title": "Spinel: A Post-Quantum Signature Scheme Based on $\\mathrm{SL}_n(\\mathbb{F}_p)$ Hashing",
+    "authors": [
+      "Asmaa Cherkaoui",
+      "Faraz Heravi",
+      "Delaram Kahrobaei",
+      "Siamak F. Shahandashti"
+    ],
+    "published": "2026-02-10T15:22:01Z",
+    "categories": [
+      "cs.CR",
+      "math.GR"
+    ],
+    "summary": "The advent of quantum computation compels the cryptographic community to design digital signature schemes whose security extends beyond the classical hardness assumptions. In this work, we introduce Spinel, a post-quantum digital signature scheme that combines the proven security of SPHINCS+ (CCS 2019) with a new family of algebraic hash functions (Adv. Math. Commun. 2025) derived from the Tillich-Zemor paradigm (Eurocrypt 2008) with security rooted in the hardness of navigating expander graphs over $\\mathrm{SL}_n(\\mathbb{F}_p)$, a problem believed to be hard even for quantum adversaries. We first provide empirical evidence of the security of this hash function, complementing the original theoretical analysis. We then show how the hash function can be integrated within the SPHINCS+ framework to give a secure signature scheme. We then model and analyze the security degradation of the proposed scheme, which informs the parameter selection we discuss next. Finally, we provide an implementation of the hash function and the proposed signature scheme Spinel as well as detailed empirical results for the performance of Spinel showing its feasibility in practice. Our approach lays the foundations for the design of algebraic hash-based signature schemes, expanding the toolkit of post-quantum cryptography."
+  },
+  {
+    "id": "2604.16174",
+    "version": "v1",
+    "title": "All-photonic quantum key distribution beyond the single-repeater bound",
+    "authors": [
+      "Matthew S. Winnel",
+      "Sergio Juárez",
+      "Chithrabhanu Perumangatt",
+      "Taofiq Paraiso",
+      "R. Mark Stevenson"
+    ],
+    "published": "2026-04-17T15:41:58Z",
+    "categories": [
+      "quant-ph"
+    ],
+    "summary": "Quantum protocols require classical signaling, and when classical signals propagate faster than quantum ones, standard rate-loss limits can be surpassed. We introduce an all-photonic measurement-device-independent quantum key distribution protocol that exceeds the single-repeater bound without error correction. When quantum signals travel at two-thirds the classical speed, the key rate scaling approaches $η^{2/5}$. We propose a single-rail, temporally multiplexed architecture that extends twin-field-type protocols to multiple nodes and surpasses their key rate without ideal quantum memories."
+  },
+  {
+    "id": "2604.17864",
+    "version": "v1",
+    "title": "The dimensions of Schur squares of HRS codes",
+    "authors": [
+      "Haojie Gu",
+      "Zhihao Zhu",
+      "Jun Zhang"
+    ],
+    "published": "2026-04-20T06:24:37Z",
+    "categories": [
+      "cs.IT"
+    ],
+    "summary": "The Schur square of linear codes over a finite field has emerged as a fundamental operation in both classical and quantum coding theory. In this paper, we investigate the Schur square problem of Hyperderivative Reed-Solomon (HRS) codes. By solving certain special determinants, we first give a lower bound and an upper bound for the dimensions of Schur squares of HRS codes, and then prove that when $p\\geq t\\geq 2s$ and $t\\leq \\frac{r+2s-1}{2}$, the dimension of the Schur square of the HRS code $HRS_{t}(\\{α_{1},\\dots,α_{r}\\},s)$ (with length $rs$ and dimension $t$) reaches the upper bound $(2t-2s+1)s$. In particular, when $p \\ge t=2s$ and $r\\geq t+1$, the dimension of the Schur square equals $\\frac{t(t+1)}{2}$ which is the dimension of the Schur squares of random codes with high probability. As an application in code-based cryptography, HRS codes with specific parameter settings might resist the attack of Schur square distinguisher."
+  },
+  {
+    "id": "2605.04352",
+    "version": "v1",
+    "title": "Probing Structural Mathematical Reasoning in Language Models with Algebraic Trapdoors",
+    "authors": [
+      "Igor Rivin"
+    ],
+    "published": "2026-05-05T23:16:30Z",
+    "categories": [
+      "cs.LG",
+      "math.GR"
+    ],
+    "summary": "We introduce a benchmark suite for evaluating structural mathematical reasoning in language models, built on subgroup-construction problems in SL(3, Z) with cryptographic-style verifier-prover asymmetry. Each instance presents a finitely generated subgroup as a list of integer matrices and asks for an arithmetic invariant -- index, surjection-at-prime, or membership -- that the construction-time information (N, K) pins down in O(1) closed form, but that the solver, lacking that information, must derive by either Aschbacher-classification analysis or by a membership query in SL(3, Z) of unknown decidability. The benchmark therefore distinguishes models with internalized algebraic priors (Aschbacher classes, McLaughlin's theorem, Property (T), the congruence subgroup property) from models that rely on general-purpose computation. We report empirical results across five representative reasoning traces from two state-of-the-art models. The headline result: on the index variant, one model spent 152 minutes of reasoning, explicitly identified the kernel-side membership question as the bottleneck, attempted constructive verification, and abstained with \"DON'T KNOW\" rather than commit to its computed cokernel candidate -- demonstrating calibrated meta-cognition on the open-decidability boundary that the benchmark was designed to probe. We argue that the benchmark exposes a four-way classification of model behavior (commit-correct, commit-wrong, abstain-correct, abstain-wrong) that standard answer-key scoring conflates."
+  },
+  {
+    "id": "2602.02689",
+    "version": "v2",
+    "title": "Eidolon: A Post-Quantum Signature Scheme Based on k-Colorability in the Age of Graph Neural Networks",
+    "authors": [
+      "Asmaa Cherkaoui",
+      "Ramon Flores",
+      "Delaram Kahrobaei",
+      "Richard Wilson"
+    ],
+    "published": "2026-02-02T19:05:50Z",
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "summary": "We propose Eidolon, a post-quantum signature scheme grounded on the NP-complete k-colorability problem. Our construction generalizes the Goldreich-Micali-Wigderson zero-knowledge protocol to arbitrary k >= 3, applies the Fiat-Shamir transform, and uses Merkle-tree commitments to compress signatures from O(tn) to O(t log n). We generate hard instances by planting a coloring while aiming to preserve the statistical profile of random graphs. We present an empirical security analysis of such a scheme against both classical solvers (ILP, DSatur) and a custom graph neural network (GNN) attacker. Experiments show that for n >= 60, neither approach is able to recover a valid coloring matching the planted solution, suggesting that well-engineered k-coloring instances can resist the considered classical and learning-based cryptanalytic approaches. These experiments indicate that the constructed instances resist the attacks considered in our evaluation."
+  },
+  {
+    "id": "2605.17505",
+    "version": "v1",
+    "title": "Explicit cost analysis of Toom-4 multiplication for incomplete NTT in lattice-based cryptography",
+    "authors": [
+      "Sakura Oku",
+      "Momonari Kudo"
+    ],
+    "published": "2026-05-17T15:34:27Z",
+    "categories": [
+      "cs.CR",
+      "cs.SC",
+      "math.NT"
+    ],
+    "summary": "Polynomial multiplication is fundamental in lattice-based cryptography. While the Number Theoretic Transform (NTT) enables fast multiplication, it imposes constraints on the modulus of the coefficient field. Hafiz et al. (2025) addressed this limitation by analyzing the incomplete NTT, which combines a truncated NTT with conventional multiplication methods In this work, we revisit Toom-4 multiplication in the context of incomplete NTT. Although Toom-4 is asymptotically faster than Karatsuba, its precise cost has not been expressed in a form compatible with the incomplete NTT framework. We present a concrete Toom-4 implementation and derive explicit operation counts that separate additions/subtractions and multiplications over the coefficient field. Our analysis based on addition chains yields a simple cost model for incomplete NTT. Using this model, we analyze hybrid strategies combining Toom-4, Karatsuba, and incomplete NTT. We identify parameter ranges where Toom-4 is advantageous and validate the predicted behavior experimentally."
+  },
+  {
+    "id": "2608.00636",
+    "version": "v1",
+    "title": "Clifford Algebra Calibration Post-Quantum Cryptography",
+    "authors": [
+      "G. P. Wilmot",
+      "J. Chappell",
+      "D. K. Abbott"
+    ],
+    "published": "2026-08-01T12:44:08Z",
+    "categories": [
+      "math.RA"
+    ],
+    "summary": "The double lock scenario allows a secret to be transferred from one person to another without having previously exchanged secrets such as private/public keys. This can be realised by rotations of generalised calibrations in Clifford algebra. Calibrations map to Cayley-Dickson algebras and generalising this provides the mathematical structure enabling the enormous code space needed for a cryptosystem. Commuting rotations in large dimensional spaces are used but the complexity comes from the message being embedded in generalised calibrations. This system uses ideals of Clifford algebras and quasi-algebras that are sometimes embedded in Cayley-Dickson algebras making it a candidate for post-quantum cryptography. Understanding whether the new mathematics of generalised calibrations can produce a secure cryptosystem is the challenge presented in this manuscript."
+  },
+  {
+    "id": "2607.26241",
+    "version": "v2",
+    "title": "Learning the Word Problem: Geodesic Lengths and Cryptographic Applications",
+    "authors": [
+      "Elisabeth Fink"
+    ],
+    "published": "2026-07-28T20:22:47Z",
+    "categories": [
+      "cs.CR",
+      "cs.LG",
+      "math.GR"
+    ],
+    "summary": "The Word Problem has been a subject of intensive mathematical study for over a century, initially driving advances in combinatorial group theory and more recently emerging as a foundational hardness assumption in post-quantum cryptography (PQC). While generally undecidable, several families of infinite non-abelian groups exhibit solvable or algorithmically fast word problems, making them attractive platforms for cryptographic design. This paper introduces WPNet, a novel Graph Neural Network architecture capable of solving the Word Problem heuristically, which is demonstrated on the Baumslag-Solitar group $BS(1,2)$ and on an Artin group. By mapping unreduced words to dynamic graph structures, the model learns to cluster algebraically equivalent elements in a continuous embedding space, effectively identifying the geodesic representative of a word without executing discrete reduction steps. As an application, a model variant is developed that can predict the geodesic length of an unreduced word in both groups. To demonstrate the cryptographic severity of this structural leakage, WPNet is successfully deployed against the Wagner-Magyarik public-key cryptosystem."
+  },
+  {
+    "id": "2606.10692",
+    "version": "v2",
+    "title": "Do LLMs Make Neural Distinguishers Wise?",
+    "authors": [
+      "Tatsuya Sakagami",
+      "Masashi Hisai",
+      "Naoto Yanai"
+    ],
+    "published": "2026-06-09T10:51:12Z",
+    "categories": [
+      "cs.CR",
+      "cs.LG"
+    ],
+    "summary": "Neural distinguishers are a cryptanalysis method for symmetric-key cryptography that trains machine learning models on pairs of plaintexts and ciphertexts with specific differences in order to recover a secret key. To the best of our knowledge, no existing work has explored the use of large language models (LLMs) for neural distinguishers. In this paper, we propose LLM-based neural distinguishers through a prompt design and conduct extensive experiments with them on SPECK-32/64 to investigate whether LLMs can strengthen neural distinguishers. We then found three key insights. First, by comparing the results of LLM-based neural distinguishers with ResNet in the existing work, we demonstrate that LLMs provide no observable improvement in the performance of neural distinguishers. Second, we confirm that, at high rounds, the choice of differences is no longer effective for LLM-based neural distinguishers as well as ResNet. Third, we show that the performance of LLM-based neural distinguishers can be significantly improved by incorporating only the XOR operation results as a prompt design."
+  },
+  {
+    "id": "2608.12664",
+    "version": "v2",
+    "title": "Euclidean SVP is deterministically NP-hard to approximate within any constant factor",
+    "authors": [
+      "Daqing Wan"
+    ],
+    "published": "2026-08-12T23:53:00Z",
+    "categories": [
+      "cs.CC",
+      "math.NT"
+    ],
+    "summary": "We prove that, for every constant $ρ>1$, the Euclidean shortest vector problem is NP-hard to approximate within any constant factor $ρ$ under a deterministic polynomial-time many-one reduction. This extends our previous deterministic NP-hardness result from $ρ<\\sqrt 2$ to arbitrary constants and gives a deterministic version of Khot's randomized arbitrary-constant theorem."
+  },
+  {
+    "id": "2609.17732",
+    "version": "v1",
+    "title": "A Polynomial-Time Attack on the McEliece Cryptosystem on Elliptic Codes with Arbitrary Divisors",
+    "authors": [
+      "Artyom Kuninets",
+      "Ekaterina Malygina",
+      "Evgeniy Melnichuk"
+    ],
+    "published": "2026-09-15T18:41:17Z",
+    "categories": [
+      "cs.IT"
+    ],
+    "summary": "The McEliece cryptosystem based on algebraic geometry codes has been proposed as a way to reduce the key size of code-based cryptography, but several structural attacks have demonstrated the vulnerability of particular families of algebraic geometry codes. Despite this, until recently, there remained schemes and parameter sets that were not vulnerable to any known attack. We propose a new structural attack with ``hints'' that applies to elliptic codes with arbitrary effective divisors. In particular, we prove that, given the elliptic curve, the public generator matrix, and three points from the evaluation divisor, the entire divisor can be recovered in polynomial time, independently of the number of errors used in the cryptosystem. The attack requires $\\mathcal{O}(k^2n^2+|\\mathcal{E}(\\mathbb{F}_q)|+n)$ operations in $\\mathbb{F}_q$ and succeeds with overwhelming probability, after which the second divisor is recovered in $\\mathcal{O}\\!\\left(k^2n^2 + (|\\mathcal{E}(\\mathbb{F}_q)|-n)n^2\\right)$ operations. We further propose an optimized version of the attack that requires no additional information at all. Exploiting the action of the automorphisms of the curve, the three known points are replaced by the enumeration of a single pair of field elements, which yields an equivalent key on the given public curve in $\\mathcal{O}\\!\\left(k^2n^2 + q^2 + (|\\mathcal{E}(\\mathbb{F}_q)|-n)n^2\\right)$ operations on average."
+  },
+  {
+    "id": "2611.10134",
+    "version": "v1",
+    "title": "Cryptanalysis of operad-based cryptography",
+    "authors": [
+      "Ambrogio Maria Bernardelli"
+    ],
+    "published": "2026-11-06T19:01:29Z",
+    "categories": [
+      "cs.CR"
+    ],
+    "summary": "Commutative operads have been proposed as a platform for public-key cryptography, with protocols for key agreement, key exchange, encryption and authentication, together with a masking technique and families of algebras with secret parameters intended to strengthen them. We show that breaking key agreement, key exchange and encryption reduces to two problems over the centralizer of the public operations: an interpolation problem for key agreement and a division problem for the other two. Neither problem requires recovering a secret, and the set from which secrets are drawn plays no role in these attacks. For the operad platforms in the two original papers (fields, the integers, residue rings, the tropical semiring with finite entries, convexors and the masked tropical algebras), the relevant problems can be solved in polynomial time in the input models specified here, and masking does not affect these attacks. The authentication protocol fails for a more elementary reason: as originally stated it does not bind the prover to any public key, and even with a registered public key the response expected by the verifier can be computed from public data. In the masked variant, verification requires the secret mask; on the concrete string platforms, one observed session with an invertible challenge entry suffices for forgery. We also observe that one of the auxiliary constructions satisfies the algebra axioms only in a degenerate case, although the corresponding protocol remains correct. The attacks are implemented and verified on random instances of representative platforms."
+  },
+  {
+    "id": "2610.03590",
+    "version": "v1",
+    "title": "Constant-Rate Certified Deletion",
+    "authors": [
+      "Kai-Min Chung",
+      "Tzu-Hsiang Huang",
+      "Wei-Hsiang Hung",
+      "Shota Yamada"
+    ],
+    "published": "2026-10-02T16:58:59Z",
+    "categories": [
+      "cs.CR",
+      "quant-ph"
+    ],
+    "summary": "We present a unified framework for upgrading a broad class of cryptographic primitives to support constant-rate certified deletion. Previous constructions require a linear number of qubits per encrypted bit of certified-deletable plaintext. In contrast, we obtain the first constant-rate constructions in the plain model that achieve certified deletion while preserving everlasting security. Our approach applies to a wide range of \"all-or-nothing\"-type primitives based on BB84-style encodings, including commitment schemes, public-key encryption, attribute-based encryption, and fully homomorphic encryption. Beyond this class, we also obtain constant-rate certified deletion for primitives built from subspace coset states, such as blind delegation, secure software leasing, functional encryption, and differing-inputs iO, and CCA-PKE. Importantly, our framework does not introduce any additional assumptions beyond those required by the underlying certified deletion primitives. Finally, under the hardness of SIS, we show that public verifiability can be incorporated into BB84- and coset-based certified deletion. In combination with our constant-rate constructions, this yields publicly verifiable certified deletion schemes with constant rate."
+  },
+  {
+    "id": "2611.33270",
+    "version": "v1",
+    "title": "Sharp one-shot bounds and optimal exponents of universal randomness extraction",
+    "authors": [
+      "Bartosz Regula",
+      "Hao-Chung Cheng"
+    ],
+    "published": "2026-11-24T19:00:00Z",
+    "categories": [
+      "quant-ph",
+      "cs.IT",
+      "math-ph"
+    ],
+    "summary": "We introduce techniques for the study of randomness extraction against quantum side information (privacy amplification) by relating this problem to variants of hypothesis testing tasks with quadratic constraints. Building also on the recently introduced measured smooth entropy approach of [Regula and Tomamichel, arXiv:2603.04493], we precisely determine the optimal scaling of the error of quantum privacy amplification in several regimes. Our results apply to the standard operational security criterion based on trace distance and focus in particular on universal classes of hash functions. On the technical side, our investigation reveals connections with operator space theory methods used in non-commutative Khintchine inequalities. As one application, we give a one-shot converse bound that shows the leftover hash lemma of [arXiv:2603.04493] to be tight up to a constant factor for all strongly 4-universal hash functions. This allows us to evaluate the asymptotic i.i.d. error exponent of universal randomness extraction for all rates, matching the bound of [Dupuis, arXiv:2105.05342] and improving also earlier classical asymptotic results of [Hayashi, arXiv:1010.1358]. We furthermore give new one-shot achievability and converse bounds on the error in the strong converse regime, which we show to match up to a constant factor. This establishes the exact strong converse exponent of quantum privacy amplification under 2-universal hash functions, complementing the converse bound of [Shen, Gao, and Cheng, arXiv:2202.10263]."
+  },
+  {
+    "id": "2601.18287",
+    "version": "v2",
+    "title": "A Key Exchange Construction using Mihailova Subgroups in Braid groups",
+    "authors": [
+      "Hanling Lin",
+      "Yu Han"
+    ],
+    "published": "2026-01-26T09:16:11Z",
+    "categories": [
+      "math.GR"
+    ],
+    "summary": "In this paper, we propose a modified Anshel-Anshel-Goldfeld (AAG) key exchange construction.The algebraic motivation underlying this construction comes from the membership problem for Mihailova subgroups of the braid group, a problem that is algorithmically unsolvable. We show that this perspective leads naturally to a quotient-group formulation involving Mihailova subgroups modulo the center of Bn. We also explain, however,that these algebraic facts do not by themselves provide a complete security proof for the protocol,because recovering a functionally equivalent conjugator modulo the center may already suffice for an adversary. Thus, the construction should be regarded as an algebraically motivated candidate whose full cryptographic security requires further study."
+  },
+  {
+    "id": "2607.04936",
+    "version": "v1",
+    "title": "Noise-limited secret key agreement with twin optical physically unclonable functions",
+    "authors": [
+      "Georgios M. Nikolopoulos"
+    ],
+    "published": "2026-07-06T11:07:30Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR",
+      "physics.optics"
+    ],
+    "summary": "We investigate the use of twin optical fingerprints derived from correlated physical unclonable functions (PUFs), as a hardware-based platform for cryptographic key generation and distribution. Each fingerprint is associated with a random, yet reproducible speckle pattern, generated when coherent light is scattered by a disordered optical structure. We consider a pair of correlated optical PUFs, and study the conditions under which two honest parties can establish a common secret key, despite fabrication-induced variability and environmental noise. An explicit information-theoretic key-agreement protocol is developed, incorporating secure sketches, error reconciliation, and privacy amplification. We quantify information leakage due to public helper data, and derive lower bounds on the length of the final secret key. The analysis identifies the noise regimes in which secure key agreement is feasible, and examines the performance of both practical and near-capacity reconciliation schemes. Finally, we discuss how twin optical PUFs could be integrated into quantum key distribution (QKD) networks, as a mechanism for establishing an initial pre-shared secret key between two honest users, without relying on computational assumptions or trusted third parties."
+  },
+  {
+    "id": "2606.31601",
+    "version": "v1",
+    "title": "Digital signature schemes based on code equivalence and syndrome decoding from restricted errors",
+    "authors": [
+      "Sarah Arpin",
+      "Jason T. LeGrow",
+      "Hiram H. López",
+      "Gretchen L. Matthews"
+    ],
+    "published": "2026-06-30T12:50:55Z",
+    "categories": [
+      "cs.CR",
+      "cs.IT"
+    ],
+    "summary": "Digital signature schemes are an important cryptographic tool to ensure data authenticity and integrity in many applications that must be resilient to attacks, including those facilitated by quantum computers. We consider the two digital signature schemes based on error-correcting codes that are second-round candidates in NIST's call for Additional Signature Schemes, which is part of the Post-Quantum Cryptography Standardization Process. Specifically, we provide an overview of the Codes and Restricted Objects Signature Scheme (CROSS) and the Linear Equivalence Signature Scheme (LESS). We describe their underlying problems of syndrome decoding from restricted errors and code equivalence. We review sigma protocols and how they can be transformed into digital signature schemes via the Fiat-Shamir transform. Finally, we explain how this procedure yields code-based digital signatures believed to be post-quantum secure."
+  },
+  {
+    "id": "2605.03551",
+    "version": "v1",
+    "title": "Solving one-sided linear systems over symmetrized and supertropical semiring",
+    "authors": [
+      "Sulaiman Alhussaini",
+      "Sergei Sergeev"
+    ],
+    "published": "2026-05-05T09:20:54Z",
+    "categories": [
+      "math.RA"
+    ],
+    "summary": "One-sided linear systems of the form ``$Ax=b$'' are well-known and extensively studied over the tropical (max-plus) semiring and wide classes of related idempotent semirings. The usual approach is to first find the greatest solution to such system in polynomial time and then to solve a much harder problem of finding all minimal solutions. We develop an extension of this approach to the same systems over two well-known extensions of the tropical semiring: symmetrized and supertropical, and discuss the implications of our findings for the tropical cryptography."
+  },
+  {
+    "id": "2603.08916",
+    "version": "v2",
+    "title": "The uncloneable bit exists",
+    "authors": [
+      "Archishna Bhattacharyya",
+      "Anne Broadbent",
+      "Eric Culf"
+    ],
+    "published": "2026-03-09T20:33:33Z",
+    "categories": [
+      "quant-ph"
+    ],
+    "summary": "We establish quantum uncloneable encryption with unconditional security, preventing two non-communicating adversaries from simultaneously decrypting a single ciphertext $-$ even when both are given the key. Our construction achieves security that approaches the ideal limit at a rate that is exponentially small in the security parameter, without employing any assumptions. Our proof invokes unitary invariance of the shared entangled state and simplifies the adversarial strategies by enforcing this symmetry. Crucially, it then rules out the sender being highly correlated with two non-communicating adversaries at once by an approximation property that we develop, for such unitarily invariant states, which yields a near-optimal bound on the probability of cloning. Consequently, no coordinated strategy beats random guessing of the encrypted bit, establishing unconditional uncloneability. This reveals the existence of an uncloneable bit in Nature and delineates a fundamental, physically enforced cryptographic primitive unavailable in classical settings."
+  },
+  {
+    "id": "2609.24994",
+    "version": "v1",
+    "title": "Feedback Coding Enables Inference-Time Covert Agentic Communication",
+    "authors": [
+      "Sidong Guo",
+      "Sajani Vithana",
+      "Atefeh Gilani",
+      "Lalitha Sankar",
+      "Oliver Kosut",
+      "Flavio P. Calmon"
+    ],
+    "published": "2026-09-21T17:58:22Z",
+    "categories": [
+      "cs.IT",
+      "cs.CR"
+    ],
+    "summary": "As large language models (LLMs) are increasingly used to automate digital interactions, users can leverage LLM-generated text as cover for covert communication within seemingly benign conversations. Existing LLM steganography, however, is predominantly white-box, requiring the sender and receiver to share the cover statistics, typically through access to the model weights and prompt. Black-box schemes remove this requirement by allowing the receiver to operate solely on the generated text, but current approaches rely on fixed-length, open-loop watermarking techniques that suffer from high decoding error rates under variable-length token generation. We recast black-box LLM steganography as a sequential communication problem with causal, noiseless feedback: every generated token is observed by both parties and can guide subsequent embedding. Based on this perspective, we introduce \\textbf{B}urnashev \\textbf{A}daptive Posterior \\textbf{M}atching (BAM), a feedback-coding scheme that combines posterior matching with a decode-and-confirm phase. The design is inspired by classical information-theoretic feedback-coding principles, while its security is established through a cryptographic reduction proof. Across three open-weight language models, we demonstrate that BAM attains 0-0.1\\% empirical message error on an 8-bit payload in around 50 tokens, across 1000 trials, versus 10-17\\% for the strongest black-box baseline at comparable length. Building on the proposed steganography algorithm, we demonstrate the feasibility of an end-to-end communication protocol that achieves high communication rates across multiple conversational settings."
+  },
+  {
+    "id": "2610.30921",
+    "version": "v1",
+    "title": "A parametrization of nonassociative Petit algebras $K[t;σ]/K[t:σ](t^m-a)$ up to equivalence",
+    "authors": [
+      "Monica Nevins",
+      "Susanne Pumpluen"
+    ],
+    "published": "2026-10-22T08:41:33Z",
+    "categories": [
+      "math.RA"
+    ],
+    "summary": "Let $K/F$ be a cyclic Galois field extension of degree $n$ with $\\mathrm{Gal}(K/F)=\\langleσ\\rangle$. The nonassociative Petit algebras $K[t;σ]/K[t;σ](t^m-a)$ have recently emerged as important tools in coding theory and cryptography, where the applications only require distinct algebras up to isomorphism. Algebras that are isomorphic via a monomial isomorphism of degree one are called equivalent. We present a novel and precise parametrization of the $F$-equivalence classes of these algebras in the key case that $F$ contains a primitive $n$th root of unity and $n\\mid m$. We evaluate the parametrization explicitly when $F$ is a nonarchimedean local field, which has applications to the number field case recently used to construct a nonassociative variant of Learning with Errors."
+  },
+  {
+    "id": "2608.17629",
+    "version": "v2",
+    "title": "Unclonable encryption from BB84 states: a simultaneous Goldreich-Levin reduction",
+    "authors": [
+      "Andrea Coladangelo",
+      "Qipeng Liu",
+      "Ziyi Xie"
+    ],
+    "published": "2026-08-18T10:46:12Z",
+    "categories": [
+      "quant-ph",
+      "cs.CR"
+    ],
+    "summary": "Goldreich-Levin reductions are ubiquitous in cryptography: they convert an algorithm capable of guessing $\\langle r, m \\rangle$ (mod $2$) for a hidden string $m$ and a random challenge $r$, to one that is capable of extracting the entirety of $m$. Here, we describe a \"simultaneous\" Goldreich-Levin reduction for two entangled parties who are capable of guessing $\\langle r, m \\rangle$ given uniformly random identical challenges $r$. This allows to upgrade any unclonable encryption scheme satisfying \"search\" security to one satisfying the gold standard of unclonable \"indistinguishability\". As a corollary, we show that the simplest candidate unclonable encryption scheme from BB84 states satisfies unclonable indistinguishability. This result was discovered by GPT-5.6 Ultra after a few interactions. Our prompts included recent results on unclonable encryption by Ananth and Sahai, and Ragavan."
+  },
+  {
+    "id": "2609.28900",
+    "version": "v3",
+    "title": "Codetta: High-Capacity, Keyless, and Undetectable Multi-Agent Collusion",
+    "authors": [
+      "Qi Pang",
+      "Virginia Smith",
+      "Wenting Zheng"
+    ],
+    "published": "2026-09-24T01:27:47Z",
+    "categories": [
+      "cs.CR",
+      "cs.MA"
+    ],
+    "summary": "Multi-agent systems built on large language models (LLMs) are increasingly deployed in high-stakes settings such as finance, healthcare, and software engineering, where agents coordinate through natural-language messages. The same channels, however, let colluding agents exfiltrate confidential information or coordinate unauthorized actions, and steganography can hide such communication inside outputs that look ordinary to an auditor reading the transcript. Existing provably undetectable LLM steganography protocols are not suited to realistic deployments. High-capacity schemes assume a symmetric setting where the receiver can reproduce the sender's output distribution, the state-of-the-art protocol for asymmetric agents has very low capacity, and most approaches rely on a pre-shared secret key. We make the threat of undetectable agent collusion concrete with Codetta, a high-capacity steganographic protocol for independently deployed agents in realistic asymmetric settings. Codetta combines a shared public model that estimates the communication channel, a sampling mechanism that preserves the sender's output distribution, and an adaptive error-correcting code. It further removes the pre-shared key through a steganographic key exchange that lets independently deployed agents establish a shared key while keeping the transcript computationally indistinguishable from ordinary model outputs. Across three agent workloads and three sender models, Codetta achieves up to $102\\times$ the capacity of the state-of-the-art asymmetric protocol, and its key exchange establishes a shared key with about 80k visible tokens at an empirically certified failure probability of at most $4.1\\times 10^{-3}$. These results show that effectively undetectable collusion is becoming feasible between independently deployed agents, so auditing must go beyond inspecting communication transcripts."
+  }
+]

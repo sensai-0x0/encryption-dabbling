@@ -4,7 +4,7 @@ This repository is a curated research lab. Treat it as read-mostly.
 
 ## Write scope
 
-**Edit files only under `cli/src/`.** Everything else is read-only, including:
+**Edit files only under `cli/src/` and anything explicitly outlined to create.** Everything else is read-only, including:
 
 `research/`, `analysis/`, `fables/`, `first-rodeo/`, `postulation/`, `scripts/`,
 `rules/`, `src/state/`, `cli/tests/`, `goal.md`, `README.md`, `CLAUDE.md`,

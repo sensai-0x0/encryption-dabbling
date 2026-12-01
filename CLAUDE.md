@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A research workspace for exploring novel encryption. Right now it is a curated, reproducible **corpus** of papers, protocol specs and reference implementations, plus the bun tooling that fetches it. No cipher code exists yet. Put new experimental constructions in their own top-level folder, not under `research/`.
 
+## Tooling
+
+Agents have LSP access. `opencode.json` enables it with `"lsp": true`, so diagnostics, go-to-definition, and references are available while working in the repository.
+
 ## Branching
 
 `develop` is the default and only working branch. Branch every change from `develop` and merge it back into `develop`.

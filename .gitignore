@@ -4,7 +4,4 @@ research/repos/
 research/**/*.txt
 .DS_Store
 /target/
-research/*
-mathematics/*
-cryptology/*
-ancillary/*
+**/*raw/*
