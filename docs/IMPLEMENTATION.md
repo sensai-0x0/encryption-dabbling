@@ -4,7 +4,7 @@
 >
 > **What this is not.** It is not a proof, and nothing in it is audited. Every property marked **[CLAIM]** stays a claim until the step that tests it has passed. If a gate fails, the guide says what to do, and sometimes the answer is "stop".
 >
-> **Status when written:** 2026-12-02, pre-P0. No cipher code exists. `cli/src/cipher.rs` still wires in `Pending`.
+> **Status:** 2026-12-02, pre-P0. Decisions D1–D7 are settled (§2). No cipher code exists. `cli/src/cipher.rs` still wires in `Pending`.
 
 ---
 
@@ -13,7 +13,7 @@
 | If you want to… | Read |
 |---|---|
 | Know what you are building | §1 |
-| Know what must be decided before any code | §2 |
+| See the settled build decisions (D1–D7) | §2 |
 | Build it | §3–§10, in order |
 | Check a byte count, label or dependency | Appendices A–C |
 
@@ -75,19 +75,19 @@ The adversary cannot clone the device share. It also cannot watch every carrier 
 
 ---
 
-## 2. Decisions to make before any code
+## 2. Decisions (settled 2026-12-02)
 
-`AGENTS.md` lets agents edit only `cli/src/`. It also forbids adding dependencies or crates without asking. Each item below therefore needs the **lead's** written decision. Record each one in `src/state/log.md` before the step that needs it.
+`AGENTS.md` lets agents edit only `cli/src/`, and it forbids adding dependencies or crates without asking. The lead settled D1–D7 on 2026-12-02; they are logged in `src/state/log.md`. Changing one later is a decision for the lead, not for an agent.
 
-| # | Decision | Recommendation | Why it matters |
+| # | Decision | Settled as | Consequence |
 |---|---|---|---|
-| D1 | Where the core lives | A `crates/` directory: `shaivra-core`, `shaivra-stego`, `shaivra-sqisign-sys`. Keep `cli/` as a thin front end. | Resolves the open question in `status.md`. Keeps `unsafe` confined to one `-sys` crate. |
-| D2 | Licence | Decide **before** linking `spqr` or `libsignal`. Both are **AGPL-3.0-only** ([SPQR licence](https://remotebranch.eu/Stowage/SparsePostQuantumRatchet/raw/branch/main/README.md)). | Linking them makes the `shaivra` binary AGPL. libcrux, the-sqisign and raptorq are Apache-2.0. |
-| D3 | McEliece crate | `classic-mceliece-rust` 3.1.x: pure safe Rust, passes the reference KATs, and is libcrux-psq's own dependency. **No audit found.** Do **not** use `pqcrypto-classicmceliece`, which is unmaintained ([RUSTSEC-2026-0167](https://rustsec.org/advisories/RUSTSEC-2026-0167)). | `rules/rust.md` requires primitives from audited crates. This crate falls short of that, and the gap must be written down. |
-| D4 | SQIsign binding | A new `shaivra-sqisign-sys` crate that builds `research/repos/the-sqisign` with CMake and binds `nistapi` via FFI. It is the **only** crate allowed `unsafe`, and every block carries a `// SAFETY:` comment. | No Rust SQIsign crate exists. `rules/rust.md` allows a single FFI crate to opt in to `unsafe`. |
-| D5 | ML-DSA / ML-KEM | `libcrux-ml-kem` and `libcrux-ml-dsa` (formally verified with hax/F\*). If RustCrypto `ml-dsa` is ever used, pin **≥ 0.1.0-rc.4** ([CVE-2026-24850](https://nvd.nist.gov/vuln/detail/CVE-2026-24850)). | Prefer verified code. The RustCrypto crate states it has never been audited. |
-| D6 | Extractor | See Step 5. No audited Rust Toeplitz crate was found, so the lead must approve one of: a small in-repo Toeplitz hash validated against `randextract` test vectors, or HKDF-Extract with a computational argument instead of the leftover hash lemma. | Either choice changes which theorem the proof can use. |
-| D7 | What the CLI means | `shaivra encrypt` today takes a file. Shaivra is a **session** ratchet. Decide whether the CLI drives sessions (state file, peer identity) or only exports keys. | Until D7 is decided, `Backend` stays `Pending`. |
+| D1 | Where the core lives | A `crates/` workspace: `shaivra-core`, `shaivra-stego` and `shaivra-sqisign-sys`. **`cli/` keeps the backend code**: the `Backend` implementation and session handling that wire the core crates into `shaivra`. | The protocol logic lives in the library crates, so it can be tested without the binary. `unsafe` is confined to `shaivra-sqisign-sys`. Creating `crates/` and editing `Cargo.toml` still need the lead's go-ahead at the time, per `AGENTS.md`. |
+| D2 | Licence | **AGPL-3.0.** `spqr` and `libsignal` may be linked. | The `shaivra` binary is AGPL. Add a `LICENSE` file (AGPL-3.0) before linking either crate. libcrux, the-sqisign and raptorq (Apache-2.0) and `classic-mceliece-rust` (MIT) are compatible. |
+| D3 | McEliece crate | `classic-mceliece-rust` 3.1.x, **with the audit gap recorded**. Never `pqcrypto-classicmceliece` or any other `pqcrypto-*` crate. | No audit of `classic-mceliece-rust` was found. It passes the reference KATs and is libcrux-psq's own dependency. `pqcrypto-classicmceliece` is unmaintained ([RUSTSEC-2026-0167](https://rustsec.org/advisories/RUSTSEC-2026-0167)). Re-check for an audit before any release. |
+| D4 | SQIsign binding | A `shaivra-sqisign-sys` FFI crate that builds `research/repos/the-sqisign` with CMake and binds `nistapi`. | It is the **only** crate allowed `unsafe`, and every block carries a `// SAFETY:` comment. The 336 B covert payload stands. |
+| D5 | ML-KEM / ML-DSA | **libcrux**: `libcrux-ml-kem` and `libcrux-ml-dsa` (hax/F\* verified). | RustCrypto `ml-kem`/`ml-dsa` are not used. Pin exact libcrux versions from crates.io when adding them. |
+| D6 | Extractor | **HKDF-Extract to start** (RustCrypto `hkdf`). | The hedge uses a computational argument (HMAC as an extractor), not the leftover hash lemma. A Toeplitz extractor stays a possible later upgrade, gated on `randextract` test vectors and lead sign-off. §8.3 still applies: the salt plays the role of the public seed. |
+| D7 | What the CLI means | **A session ratchet with a state file and peer identity.** | `shaivra` manages a persistent session per peer. `encrypt`/`decrypt` operate inside that session, and the state file holds ratchet state. It must be encrypted at rest, zeroized in memory, and written atomically. `Backend` stays `Pending` until Step 8. |
 
 ---
 
@@ -273,12 +273,12 @@ pub trait EntropySource {
 
 There are three sources: `getrandom` (OS), `HKDF(state, "shaivra/hedge/v1")`, and a `DeviceShare` slot. The slot holds a PUF response when hardware exists, and otherwise a TEE-sealed secret. The TEE secret is weaker: it can be cloned by an attacker who compromises the TEE.
 
-### 8.2 The extractor — choose deliberately (D6)
+### 8.2 The extractor (D6: HKDF-Extract to start)
 
-The leftover hash lemma bounds in `2603.04493` and `2611.33270` apply to **universal hash families**. `2611.33270` shows the bound is tight up to a constant for 4-universal families. Two options:
+The leftover hash lemma bounds in `2603.04493` and `2611.33270` apply to **universal hash families**. `2611.33270` shows the bound is tight up to a constant for 4-universal families. D6 chose the second option below for now. The first is kept for reference:
 
 - **Toeplitz hashing (information-theoretic).** No audited Rust crate was found. The `randextract` reference library provides test vectors, and its authors found a real bug in a deployed Toeplitz implementation ([randextract](https://arxiv.org/pdf/2506.00124)). FFT-accelerated Toeplitz hashing has leaked keys through power analysis, so use the plain O(n·m) constant-time matrix product. This is an in-repo primitive and needs explicit sign-off under `rules/rust.md`.
-- **HKDF-Extract (computational).** Uses an audited crate. You lose the information-theoretic bound and argue with HMAC as a randomness extractor instead.
+- **HKDF-Extract (computational) — chosen.** Uses an audited crate. You lose the information-theoretic bound and argue with HMAC as a randomness extractor instead. Write that argument down in `proofs/computational.md` next to the combiner argument.
 
 ### 8.3 A flaw to fix in the YOLO claim
 
@@ -305,7 +305,7 @@ That paper found Hamming-weight checks look normal *even when the key was fully 
 
 ## 9. Step 6 (P4) — Quad combiner and clone tripwire
 
-1. **Simulation first.** Build a Triple-Ratchet-shaped harness in `shaivra-core` from the `spqr` crate's SCKA plus a DR model, *if* D2 allows AGPL code. Otherwise use your own DR over `x25519-dalek` for simulation only. Integration with production libsignal comes later and is optional.
+1. **Simulation first.** Build a Triple-Ratchet-shaped harness in `shaivra-core` from the `spqr` crate's SCKA plus a DR model. D2 (AGPL) allows this. Integration with production libsignal comes later and is optional.
 2. **Combiner:** implement Step 0's root step exactly as specified. Its unit tests are Tamarin lemmas L3–L4, re-expressed as byte-level tests.
 3. **Tripwire:** each side keeps a ring buffer of `(ep_vis, tip_vis)`. On receiving a covert epoch, look up the peer's claimed `ep_vis` and compare `xc` in constant time.
    - A **match** confirms the epoch.
@@ -340,9 +340,11 @@ Pre-register ε, δ and the sample sizes in `src/state/log.md` **before** runnin
 
 ## 11. Step 8 — Wire into the CLI
 
-Do this only after Gates 1, 3, 5 and 6 pass, and only once D7 is decided.
+Do this only after Gates 1, 3, 5 and 6 pass. Under D7, the CLI drives a **session ratchet with a state file and peer identity**. Under D1, that session and backend code lives in `cli/src/` and calls the core crates.
 
 1. Implement `Backend` for the real session type in a new module under `cli/src/`. Write the failing `#[cfg(test)]` test first.
+   - **Session state file:** encrypted at rest, written atomically (temp file then rename), and refused if its version or peer identity does not match.
+   - **Peer identity:** load it from the state file and bind it into the session. An unknown or changed peer identity is an error, never a silent re-key.
 2. `is_available()` returns `true` only when every required component initialised successfully. Any initialisation error keeps it `false`. **Never** fall back to plaintext or a debug key.
 3. Map each new error to a documented exit code. Error messages must not include key material.
 4. Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`. The acceptance suite in `cli/tests/` belongs to the lead. Do not edit it to make your change pass.
@@ -387,16 +389,16 @@ Do this only after Gates 1, 3, 5 and 6 pass, and only once D7 is decided.
 | `shaivra/payload/v1` | AEAD over covert chunks |
 | `shaivra/hedge/v1` | State-derived entropy source |
 
-## Appendix C — Dependency shortlist (needs lead approval, see §2)
+## Appendix C — Dependency shortlist (as settled in §2)
 
 | Need | Crate | Licence | Assurance | Caveat |
 |---|---|---|---|---|
-| ML-KEM, ML-DSA | `libcrux-ml-kem`, `libcrux-ml-dsa` | Apache-2.0 | hax/F\* verified | Version varies across sources; check crates.io when pinning |
-| McEliece | `classic-mceliece-rust` 3.1.x | MIT | Passes the C reference KATs; no audit found | Record the audit gap |
+| ML-KEM, ML-DSA | `libcrux-ml-kem`, `libcrux-ml-dsa` | Apache-2.0 | hax/F\* verified | Chosen (D5). Pin exact versions from crates.io |
+| McEliece | `classic-mceliece-rust` 3.1.x | MIT | Passes the C reference KATs; no audit found | Audit gap recorded (D3); never `pqcrypto-*` |
 | SQIsign | `shaivra-sqisign-sys` (FFI to the-sqisign) | Apache-2.0 | Reference C, round-3 candidate | The only `unsafe` crate |
-| SCKA reference | `spqr` | **AGPL-3.0-only** | hax/F\* CI for panic-freedom | Licence decision D2 |
+| SCKA reference | `spqr` | **AGPL-3.0-only** | hax/F\* CI for panic-freedom | Allowed: D2 chose AGPL-3.0 |
 | Fountain code | `raptorq` 2.x | Apache-2.0 | RFC 6330 | — |
-| KDF, hash, AEAD | `hkdf`, `sha2`, `chacha20poly1305` | MIT/Apache | RustCrypto | — |
+| KDF, hash, AEAD | `hkdf`, `sha2`, `chacha20poly1305` | MIT/Apache | RustCrypto | `hkdf` is also the extractor (D6) |
 | Secret hygiene | `zeroize`, `subtle`, `getrandom` | MIT/Apache | — | Required by `rules/rust.md` |
 | Property tests | `proptest` | MIT/Apache | — | dev-dependency only |
 

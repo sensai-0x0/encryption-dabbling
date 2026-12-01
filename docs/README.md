@@ -60,6 +60,7 @@ the visible lane. If that proof fails, the project stops. See `goal.md` and
 | [04 — Critical files](04-critical-files.md) | Which files matter most, and what should I notice in each one? |
 | [Meta-analysis abstract](meta-analysis-abstract.md) | What did the cross-corpus meta-analysis conclude, in one page? |
 | [Meta-analysis, Feynman-style](meta-analysis-feynman.md) | Can someone with no background understand those findings? |
+| [Implementation guide](IMPLEMENTATION.md) | In what order is Shaivra built, what gates each step, and what was decided? |
 | [05 — Glossary](05-glossary.md) | What does that term or symbol mean? |
 | [06 — Workbook](06-exercises.md) | Can I retrieve and use what I think I learned? |
 
@@ -94,11 +95,13 @@ weekly schedule and spaced-repetition checkpoints.
 
 Read, in this order:
 
-1. [`04 — Critical files`](04-critical-files.md), especially the CLI walkthrough.
-2. `cli/src/cipher.rs` — the seam a real construction plugs into.
-3. `rules/rust.md` — the review gate.
-4. `AGENTS.md` — the write boundary.
-5. `src/state/status.md` — what is actually next.
+1. [`Implementation guide`](IMPLEMENTATION.md) — the step-by-step build plan, its
+   gates, and the settled decisions D1–D7.
+2. [`04 — Critical files`](04-critical-files.md), especially the CLI walkthrough.
+3. `cli/src/cipher.rs` — the seam a real construction plugs into.
+4. `rules/rust.md` — the review gate.
+5. `AGENTS.md` — the write boundary.
+6. `src/state/status.md` — what is actually next.
 
 ---
 
