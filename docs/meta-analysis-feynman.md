@@ -11,7 +11,7 @@ We read about a hundred research papers about keeping secrets. Some came from
 maths, some from people who build messaging apps, and some from strange
 neighbouring fields like quantum physics and AI. Then we asked: *if you mix ideas
 from different piles, do you get a new kind of lock?* The answer was "maybe, in six
-ways," and we picked the one that looks easiest to try first.
+ways, but none is ready yet," and we picked the one that's cheapest to test first.
 
 ---
 
@@ -42,10 +42,12 @@ puzzle in one pile that fits a lock in another.
 
 ## Step 3 — What did we find? (Seven things, said simply)
 
-**1. Three different teams found the same puzzle.**
-A puzzle called a *rank gap* turned up in three separate places. When strangers
-keep finding the same thing, it's probably important.
-*Analogy:* three explorers on different continents all draw the same mountain.
+**1. Two neighbouring puzzles look alike.**
+One team built a clever lock from a puzzle called a *rank gap*. Over in a different
+field, people protecting another kind of lock found a puzzle that looks very similar.
+Nobody has proven they're the same puzzle, though.
+*Analogy:* two explorers draw mountains that look alike. They might be the same
+mountain seen from two sides, or two different mountains. Someone has to go and check.
 
 **2. A lock-picking trick got proven.**
 People suspected a certain family of locks (called *isogenies*) could be picked
@@ -54,10 +56,10 @@ they need to be made a bit bigger.
 *Analogy:* finding out your bike lock takes 10 minutes to cut, not an hour. Buy a
 thicker one.
 
-**3. Another kind of lock got stronger on paper.**
+**3. Lattice lock-picking got measured more precisely.**
 For *lattice* locks (the kind now being rolled out to resist quantum computers),
-mathematicians got better at proving exactly how hard they are to pick. Knowing
-precisely is better than guessing.
+mathematicians proved how fast the best picking methods really are. The proven
+numbers are now close to the old guesses. Knowing precisely is better than guessing.
 
 **4. Quantum notes that can't be photocopied.**
 Using quantum physics you can write a secret note that *cannot be copied*, and if
@@ -70,7 +72,7 @@ the receipt.
 In group chats on WhatsApp, Signal, iMessage and Threema, a sneaky member can show
 Alice one message and Bob a different one, and nobody notices.
 *Analogy:* a kid in a group whispering different versions of the plan to each
-friend. The companies know and haven't fixed it.
+friend. All four companies were told. Only Signal said a future redesign might fix it.
 
 **6. Clever-looking homemade locks keep breaking.**
 People invent locks from exotic maths. Almost all of them got picked this year,
@@ -80,28 +82,33 @@ works fine as *one part* inside a lock that's already proven strong.
 
 **7. AI chatbots are great at hiding messages, bad at breaking them.**
 Two AIs can sneak secret messages to each other inside ordinary-looking chat, and
-nobody can tell. But AIs barely help at picking real locks.
+it's very hard to tell. But AIs barely help at picking real locks.
 *Analogy:* a chatbot is a great spy at hiding notes in a story, but a terrible
 safecracker.
 
 ---
 
-## Step 4 — Six new locks we could build
+## Step 4 — Six new locks we could build (someday)
 
-Each idea takes **one hard puzzle** + **one real-world app pattern** + **one weird
-technique**, and glues them together.
+Each idea glues together **one maths result** + **one real-world app pattern** + **one
+weird technique**. None of them is ready yet; the last column says how far each one is.
 
-| # | Idea | The kid version |
-|---|---|---|
-| 1 | Code-based witness encryption | A box that opens for *anyone* who can solve a specific puzzle, no key needed. |
-| 2 | Uncloneable group keys | When someone leaves a group chat, they can *prove* they threw away the key. |
-| 3 | SA-lattice encryption with certificates | A new lattice lock that comes with a stamp proving it was made properly, checkable without seeing the key. |
-| 4 | Threshold isogeny signatures | A signature that needs 3 of 5 people to agree, but still looks tiny. |
-| 5 | Quantum-safe anonymous messaging | Letters passed through many hands, so no one knows who sent them, and safe from future quantum computers. |
-| 6 | Hidden key-sharing inside AI chat | Two friends agree on a secret code by having what looks like a boring chatbot conversation. |
+| # | Idea | The kid version | How ready? |
+|---|---|---|---|
+| 1 | Code-based witness encryption | A box that opens for *anyone* who can solve a specific puzzle, no key needed. | A guess to test |
+| 2 | Uncloneable group keys | When someone leaves a group chat, they can *prove* they threw away the key. | Needs quantum hardware |
+| 3 | A new lattice puzzle (SA lattices) | A different grid-of-dots puzzle that might make a good lock. It doesn't make keys smaller. | An open question |
+| 4 | Threshold isogeny signatures | A signature that needs 3 of 5 people to agree, but still looks tiny. | One big piece missing |
+| 5 | Quantum-safe anonymous messaging | Letters passed through many hands, so no one knows who sent them, and safe from future quantum computers. | A lot of assembly |
+| 6 | Secret key refresh inside AI chat | Two friends who already share a secret quietly swap in a fresh one, hidden inside what looks like a boring chatbot conversation. | Cheapest to test |
 
-**Which first?** Idea 3. It needs no quantum computer and uses only well-understood
-maths. Idea 4 is next, because tiny signatures are valuable.
+**Which first?** Idea 6. It only uses parts that already exist, and a simple
+experiment can tell us quickly whether it works. The experiment asks how much secret
+can fit in a chat message, and whether both AIs produce exactly the same words.
+*Analogy:* before building a whole boat, first check whether the wood floats.
+
+Idea 4 comes next. Its signatures are tiny (about 200 bytes), which is valuable, but
+nobody yet knows how to split the hardest step between several people.
 
 ---
 
@@ -116,21 +123,24 @@ The Feynman technique says: find where you stumble and be honest about it.
   lattice is like an infinite grid of dots in many dimensions; the puzzle is
   finding the dot closest to the centre. An isogeny is a special path between
   curved shapes; the puzzle is finding the path.
+- **Idea 6 isn't magic.** The two friends must *already* share a secret. The AI chat
+  only helps them swap in a new one without anyone noticing. Whether it really goes
+  unnoticed has to be measured, not assumed.
 - **The quantum ideas** need real quantum hardware. Nobody's phone has that, which
-  is why idea 2 isn't the first pick.
-- **Not everything here is checked.** These are an AI-assisted analysis's
-  conclusions. One claim, an alleged quantum attack on the new ML-KEM standard, is
-  disputed by most experts. Treat this as a map of interesting directions, not
-  settled fact.
+  is why idea 2 is far from ready.
+- **Not everything here is checked.** The analysis was checked against short summaries
+  of each paper, not the full papers. One paper claims a quantum attack on the new
+  ML-KEM standard. It's one person's unreviewed work that nobody has checked yet.
+  Treat this as a map of interesting directions, not settled fact.
 
 ---
 
 ## Step 6 — Say it again, simpler
 
-> We read a year of secret-keeping research from three different worlds. The
-> strongest locks come from mixing a hard maths puzzle, a real app's design and a
-> strange new trick. Group chats have a known weak spot, AI is better at hiding
-> secrets than cracking them, and the best new lock to try first is a provably
-> strong lattice lock that comes with a certificate of good manufacture.
+> We read a year of secret-keeping research from three different worlds. The most
+> promising ideas mix a maths result, a real app's design and a strange new trick,
+> but none is ready yet. Group chats have a known weak spot, and AI is better at
+> hiding secrets than cracking them. The first thing to try is cheap: test whether two
+> friends who already share a secret can refresh it inside an ordinary-looking AI chat.
 
 If you can repeat that box to a friend, you understood it.

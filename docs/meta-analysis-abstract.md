@@ -1,6 +1,6 @@
 # Abstract — Novel Encryption Primitives: A Cross-Corpus Meta-Analysis
 
-> Source: [`research/meta-analyses/2026-12-02-novel-encryption-primitives-cross-corpus.md`](../research/meta-analyses/2026-12-02-novel-encryption-primitives-cross-corpus.md)
+> Source: [`research/meta-analyses/2026-12-02-novel-encryption-primitives-cross-corpus.md`](../research/meta-analyses/2026-12-02-novel-encryption-primitives-cross-corpus.md) (revised edition)
 > Plain-language version: [meta-analysis-feynman.md](meta-analysis-feynman.md)
 
 ---
@@ -12,40 +12,58 @@ deployed protocols such as Signal, MLS, Matrix and NIST's post-quantum standards
 The third is ancillary work on quantum, physical and LLM-based methods. Ten papers
 were excluded, mainly because they offered no security model or no new construction.
 
-Several independent findings line up. Hardness arguments built on a "rank gap" now
-link witness encryption, code-based cryptography and MinRank. The best known attack
-on isogeny schemes, running in p^{1/3} time, has been proven unconditionally, so
-isogeny security estimates need revisiting. Proven bounds on attacks against
-lattices' shortest vector problem have tightened. Quantum encryption that cannot be
-copied, and deletion that comes with a verifiable certificate, are now efficient and
-secure without computational assumptions. At the same time, deployed messengers fail
-transcript consistency: a malicious group member can show different messages to
-different people. MLS also lacks a post-quantum cipher suite and makes no
-deniability claim. Schemes built only on non-standard algebra keep getting broken,
-but the same algebra holds up when used as one part inside an already-proven
-framework. LLM-based hidden channels are close to undetectable, while LLMs barely
-help with breaking symmetric ciphers.
+Several findings stand out:
 
-From this we propose six directions, each combining a hardness result, a protocol
-pattern and a technique from the ancillary corpus:
+- **Gap-based hardness.** A rank gap in MinRank underpins the first unconditional
+  witness encryption and its practical successor, Praxis. A loosely analogous
+  dimension gap lets Hyperderivative Reed–Solomon codes resist the Schur-square
+  distinguisher, but only for restricted parameters. The two ideas are related, but no
+  paper shows that one reduces to the other.
+- **Isogenies.** The p^{1/3} attack on isogeny schemes is now proven unconditionally,
+  so parameters chosen against p^{1/2} attacks need re-checking.
+- **Lattices.** Proven costs for solving lattices' shortest vector problem moved toward
+  the heuristic estimates. Security margins should be stated against the proven bounds,
+  not only the heuristic ones.
+- **Quantum encryption.** Uncloneable quantum encryption and deletion with a
+  verifiable certificate are now efficient and secure without computational
+  assumptions. Both need quantum channels.
+- **Deployed messengers.** No major messenger provides transcript consistency: a
+  malicious group member can show different messages to different people. Only Signal
+  has said a redesign may address this. MLS also has no post-quantum cipher suite and
+  makes no deniability claim.
+- **Exotic algebra.** Schemes built only on non-standard algebra keep getting broken,
+  but such algebra survives as one part inside an already-proven framework.
+- **LLMs.** LLM-based hidden channels are strong and hard to detect, while LLMs add
+  little to breaking symmetric ciphers.
 
-1. Code-based witness encryption.
+From this we propose six directions, each combining a mathematical result, a
+protocol pattern and a technique from the ancillary corpus:
+
+1. Witness encryption to code-based statements (a hypothesis).
 2. Uncloneable MLS epoch keys, where removed members can prove they deleted them.
-3. Lattice encryption based on simultaneous-approximation (SA) lattices, with
-   certificates a verifier can check without the secret key.
+3. An average-case problem based on simultaneous-approximation (SA) lattices (an open
+   question; it should not be pitched as giving smaller keys).
 4. Threshold SQIsign signatures.
 5. Post-quantum, metadata-private mix-network messaging.
-6. Key agreement hidden steganographically in LLM output.
+6. Covert re-keying of an already-keyed session through LLM-generated text.
 
-The analysis recommends SA-lattice encryption as the first to build, since it needs
-no quantum hardware and rests only on classical assumptions. Threshold isogeny
-signatures come second, because they would keep SQIsign's ~190-byte signatures. It
-also notes that new primitives are now expected to ship with machine-checked proofs
-(Tamarin, ProVerif or Lean).
+None of the six is ready to build. By readiness:
+
+- **Direction 6 first.** It composes only standardised or candidate primitives, and
+  measuring carrier capacity and determinism can confirm or kill it cheaply. It is the
+  path this repository's design takes.
+- **Direction 4 next.** It has the most valuable payoff, keeping SQIsign's ~200-byte
+  signatures, but a distributed IdealToIsogeny procedure is still unsolved.
+- **Directions 1 and 3** remain open research questions.
+- **Directions 2 and 5** need quantum channels or a large integration effort.
+
+Finally, new primitives are now expected to ship with machine-checked proofs (Tamarin,
+ProVerif or Lean).
 
 ---
 
-**Caveat.** These are the meta-analysis's own claims and have not been checked
-against the underlying papers. The most fragile is the claimed quantum attack on
-ML-KEM (2605.17412), which the analysis itself marks as disputed. Verify citations
-before quoting this abstract.
+**Caveat.** The revised meta-analysis was checked claim by claim against the
+repository's paper digests, not against the full papers. A single-author preprint
+claiming a polynomial-time quantum attack on ML-KEM (2605.17412) is unverified and
+has no independent assessment in the corpus. Treat it as a flagged risk, not an
+established break.
