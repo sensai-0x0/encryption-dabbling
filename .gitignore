@@ -2,3 +2,7 @@ node_modules/
 research/repos/
 research/**/*.txt
 .DS_Store
+research/*
+mathematics/*
+cryptology/*
+ancillary/*
