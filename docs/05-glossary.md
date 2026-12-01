@@ -73,8 +73,8 @@ exists, otherwise a TEE-sealed secret.
 **Diffie–Hellman (DH).** Two parties derive a shared secret from each other's
 public values. X25519 is the standard curve. → Primer §4.
 
-**Domain separation.** Giving each use of a key derivation its own label so keys
-for different jobs can never collide. → Primer §3.
+**Domain separation.** Giving each use of a key derivation its own label, so keys
+for different jobs are computationally independent. → Primer §3.
 
 **Double Ratchet (DR).** Signal's classical ratchet: a hash chain per message for
 forward secrecy, plus a DH step per round trip for post-compromise security. →
@@ -107,8 +107,10 @@ Primer §6.
 
 ## H
 
-**Hedged entropy.** Drawing randomness from several sources through an extractor
-so one failing source isn't fatal. → YOLO §5, IMPLEMENTATION §8.
+**Hedged entropy.** Combining several randomness sources so one failing source
+isn't fatal. Shaivra extracts a key from ratchet state and the device share, then
+uses it to process OS randomness with HKDF (option (b)). → YOLO §5,
+IMPLEMENTATION §8.3.
 
 **HKDF.** HMAC-based key derivation: *extract* a uniform key, then *expand* it
 into labelled sub-keys. → Primer §3.
@@ -132,18 +134,21 @@ primitive, used to check an implementation.
 the other's public key; the other decapsulates it. → Primer §4.
 
 **Kerckhoffs's principle.** A system must stay secure even when the attacker
-knows everything about it except the key. → `first-rodeo/01` §1.
+knows everything about it except the key. → `first-rodeo/01-threat-models-and-security-goals.md` §1.
 
 **Kill criterion.** A pre-registered result that stops or shrinks the project. →
 `goal.md`.
 
 ## L
 
-**Lattice.** A regular grid of points in many dimensions. Finding a short
-vector in it is hard, which is the basis for ML-KEM and ML-DSA.
+**Lattice.** A regular grid of points in many dimensions. Finding a short vector
+in a high-dimensional lattice is believed hard, even for quantum computers. ML-KEM
+and ML-DSA rest on related structured problems (Module-LWE and Module-SIS).
 
 **Leftover hash lemma.** The theorem that a universal hash with a random seed
-extracts nearly uniform bits from a source with enough min-entropy.
+extracts nearly uniform bits from a source with enough min-entropy, provided the
+source does not depend on the seed. That proviso is why IMPLEMENTATION §8.3
+exists.
 
 **L1–L4.** The four combiner lemmas gate P0 must prove: secrecy preservation, PCS
 preservation, no strand confusion and epoch binding. → IMPLEMENTATION §4.1.
@@ -196,7 +201,8 @@ computers.
 anyone without the key.
 
 **PUF (physically unclonable function).** A hardware fingerprint that comes from
-manufacturing variation and can't be copied.
+manufacturing variation and is believed infeasible to clone. Its security is a
+physical assumption, not a proof.
 
 ## Q
 
@@ -270,6 +276,6 @@ transcript tips. → IMPLEMENTATION §3.
 | `rk`, `rk'` | Root key before and after a ratchet step |
 | `k_dr`, `k_spqr`, `k_cov` | The three strand keys feeding Shaivra's combiner |
 | `ep_vis`, `ep_cov` | Visible-lane and covert-lane epoch numbers |
-| `Ext_s` | Extractor with seed `s` |
+| `Ext_s`, `Ext` | Extractor (with seed `s`); Shaivra's chosen hedge uses HKDF-Extract |
 | `H` | Hash function, or mean per-token entropy in the stego sections |
-| `p^{1/3}` | The cost of the best known attack on isogeny schemes, for a prime `p` |
+| `p^{1/3}` | Shorthand for `p^{1/3+o(1)}`: the best known *unconditional classical* attack on the supersingular isogeny and endomorphism-ring problems (2609.22018, 2610.21488) |

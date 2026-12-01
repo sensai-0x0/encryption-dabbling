@@ -48,7 +48,7 @@ Shaivra leaves Signal's Triple Ratchet unchanged on the **visible** channel. Bes
                ─ SPQR (ML-KEM braid) ──┼─► combiner ─► root ─► chain ─► AEAD
  covert  lane  ─ McEliece SCKA (stego) ┘      ▲
                                               │
-          r = Ext_s( OS_RNG ∥ HKDF(state) ∥ device_share )
+          r = HKDF( salt = Ext(HKDF(state) ∥ device_share), ikm = OS_RNG )   (§8.3, option b)
 ```
 
 ### 1.1 What the covert lane buys, and when
@@ -99,14 +99,21 @@ The adversary cannot clone the device share. It also cannot watch every carrier 
 Write down every byte. A Tamarin model, a Rust test and a future auditor must all read the same document. At minimum, the spec covers the following.
 
 1. **Domain-separation labels.** Use Appendix B as the starting registry. Changing a label is a breaking change (`rules/rust.md`).
-2. **Strand encoding in the combiner.** Encode every strand as `presence_tag(1 B) ∥ len(u16 BE) ∥ bytes`. An absent strand (⊥) is `0x00 ∥ 0x0000`. A present strand is `0x01 ∥ len ∥ key`. Never let ⊥ and a present all-zero key encode the same way.
+2. **Strand encoding in the combiner (settled: fixed 32 B).** Every strand is exactly 32 bytes, encoded as `presence_tag(1 B) ∥ key(32 B)`. A present strand is `0x01 ∥ key`. An absent strand (⊥) is `0x00 ∥ 0^32`. There is no length field, so `ikm` is always 99 bytes, and the honest strands always sit at fixed offsets (0–32 and 33–65). That is the shape the dual-PRF combiner proofs assume (§4.1). The presence tag keeps ⊥ distinct from a present all-zero key.
+   - The covert key `k_cov` must be derived to exactly 32 bytes: `HKDF-SHA-256` over the McEliece shared secret, with info `"shaivra/cov-key/v1" ∥ u64(ep_cov)`.
+   - `k_dr` and `k_spqr` are already 32 bytes in libsignal (`rust/protocol/src/ratchet.rs`, `ratchet/keys.rs`).
 3. **The root step.**
    ```
    ikm  = enc(k_dr) ∥ enc(k_spqr) ∥ enc(k_cov)
    info = "shaivra/root/v1" ∥ u64(ep_spqr) ∥ u64(ep_cov)
    rk'  = HKDF-SHA-256(salt = rk, ikm, info, L = 32)
    ```
-4. **The covert epoch payload** (Appendix A gives the sizes).
+4. **Where the strands are mixed — decide before Gate 0.** libsignal does *not* mix SPQR into the root key. It derives each message key as `HKDF(salt = SPQR message key, ikm = DR message-key seed, info = "WhisperMessageKeys")` (`rust/protocol/src/ratchet/keys.rs`, `derive_keys`). Item 3 instead re-derives the root key from all three strands, which changes the Triple Ratchet the design promises to keep "unchanged" (§1). Choose one and record it in the spec:
+   - (i) Keep item 3 and say plainly that the visible ratchet is modified. Lemmas L1–L2 must then be proven for the modified ratchet.
+   - (ii) Leave the Triple Ratchet byte-for-byte unchanged, and mix `k_cov` in at the message-key layer. For example, set the message-key salt to `HKDF-Extract(k_spqr_msg, enc(k_cov))`.
+
+   This choice decides what the Tamarin model in Step 1 has to model.
+5. **The covert epoch payload** (Appendix A gives the sizes).
    ```
    xc   = SHA-256("shaivra/xc/v1" ∥ u64(ep_vis) ∥ tip_vis ∥ u64(ep_cov) ∥ tip_cov)
    body = u64(ep_cov) ∥ ct_mceliece ∥ xc
@@ -114,7 +121,7 @@ Write down every byte. A Tamarin model, a Rust test and a future auditor must al
    payload = body ∥ sig
    ```
    `ep_vis` goes inside `xc` on purpose. Each side compares the peer's `xc` against **its own visible tip at that epoch**, not its latest tip. Reordering and message loss then cannot cause a false clone alarm (see Step 6).
-5. **The claims list.** Number every **[CLAIM]** from YOLO and name the step that tests it.
+6. **The claims list.** Number every **[CLAIM]** from YOLO and name the step that tests it.
 
 **Gate 0:** the spec has no "TBD" in any byte layout, and every [CLAIM] is mapped to a step.
 
@@ -147,7 +154,7 @@ Starting points, all in the corpus or linked:
 
 - When `rk` is secret, `HKDF-Extract(rk, ikm)` is HMAC keyed by `rk`. This is a PRF, so adversarial `ikm` does no harm.
 - When `rk` is compromised, security rests on HMAC as a **dual PRF**, keyed through `ikm` by the honest `k_dr` or `k_spqr`. Concatenation followed by HKDF-Extract is the hybrid-KEM combiner whose security under the dual-PRF assumption on HMAC was proven by Bindel et al. ([discussion](https://arxiv.org/pdf/2611.21528)). The dual-PRF property of HMAC was itself only rigorously established in 2023 ([draft-wang-cfrg-key-combiners](https://www.ietf.org/archive/id/draft-wang-cfrg-key-combiners-01.txt)).
-- State the gap honestly: in those proofs the honest secret sits at a fixed position among other inputs of fixed length. Check that the length-prefixed encoding from Step 0 keeps that true when `k_cov` is adversarial and variable-length. **If it does not, make `k_cov` fixed-length (32 B) and drop the length field for it.**
+- State the gap honestly: in those proofs the honest secret sits at a fixed position among other inputs of fixed length. Step 0 now fixes every strand at 32 bytes with no length field (settled 2026-12-02), so the honest strands sit at fixed positions whatever `k_cov` is. The write-up must still check that an adversarial `k_cov` in the last position, together with the presence tags, stays within the proven combiner shape.
 
 ### 4.2 Deliverables
 
@@ -280,15 +287,29 @@ The leftover hash lemma bounds in `2603.04493` and `2611.33270` apply to **unive
 - **Toeplitz hashing (information-theoretic).** No audited Rust crate was found. The `randextract` reference library provides test vectors, and its authors found a real bug in a deployed Toeplitz implementation ([randextract](https://arxiv.org/pdf/2506.00124)). FFT-accelerated Toeplitz hashing has leaked keys through power analysis, so use the plain O(n·m) constant-time matrix product. This is an in-repo primitive and needs explicit sign-off under `rules/rust.md`.
 - **HKDF-Extract (computational) — chosen.** Uses an audited crate. You lose the information-theoretic bound and argue with HMAC as a randomness extractor instead. Write that argument down in `proofs/computational.md` next to the combiner argument.
 
-### 8.3 A flaw to fix in the YOLO claim
+### 8.3 A flaw in the YOLO claim, and the fix chosen
 
-YOLO §5 says the output is uniform "as long as *any one* source holds enough min-entropy". With a **public, fixed seed** `s`, that is false against A1. A subverted RNG shim that knows `s` can choose its output to bias `Ext_s`, because seeded extractors require the source to be independent of the seed. Before claiming hedging, do one of the following:
+YOLO §5 says the output is uniform "as long as *any one* source holds enough min-entropy". With a **public, fixed seed** `s`, that is false against A1. A subverted RNG shim that knows `s` can choose its output to bias `Ext_s`, because seeded extractors require the source to be independent of the seed. With D6's HKDF-Extract, the public salt plays the role of `s`. Three fixes were considered:
 
-- (a) Derive `s` per session from a source the shim cannot see (for example, the device share), and prove that independence.
-- (b) Apply the extractor only to the honest-by-assumption sources, and combine its output with the OS RNG through a computational combiner.
+- (a) Derive `s` per session from a source the shim cannot see, and prove that independence.
+- **(b) Chosen (2026-12-02).** Apply the extractor only to the honest-by-assumption sources, and combine its output with the OS RNG through a computational combiner.
 - (c) Downgrade the claim to "uniform if the OS RNG is not adversarial and *some* source has entropy".
 
-Record which one you chose as a [CLAIM] in the spec.
+**Construction under (b):**
+
+```
+k_int = HKDF-Extract(salt = "shaivra/hedge/v1", ikm = HKDF(state, "shaivra/hedge/v1") ∥ device_share)
+r     = HKDF-Expand(HKDF-Extract(salt = k_int, ikm = OS_RNG(32 B)), info = "shaivra/hedge/v1" ∥ purpose, L)
+```
+
+This has the same structure as the root combiner, and it gets the same two-case argument:
+
+- **OS RNG subverted, internal sources healthy.** `k_int` is secret and uniform. The shim cannot see the state or the device share, so it cannot choose its output as a function of `k_int`. HMAC keyed by `k_int` is a PRF, so `r` is pseudorandom whatever the shim returns.
+- **Internal sources compromised (stolen state, no device share), OS RNG healthy.** Security rests on HMAC as a dual PRF, keyed through `ikm` by the fresh OS randomness.
+
+**[CLAIM]**, to be argued in `proofs/computational.md`: `r` is pseudorandom if *either* (the OS RNG is healthy) *or* (the device share is secret *and* the shim has no access to it).
+
+What (b) does **not** give: protection when the OS RNG is subverted *and* the attacker holds the device share. Also, the state-derived input adds no fresh entropy after a full state compromise, which is why the device share matters.
 
 ### 8.4 Fault injection
 
@@ -387,7 +408,8 @@ Do this only after Gates 1, 3, 5 and 6 pass. Under D7, the CLI drives a **sessio
 | `shaivra/lane-sig/v1` | Prefix of the SQIsign-signed message |
 | `shaivra/stego/v1` | Stego key derivation |
 | `shaivra/payload/v1` | AEAD over covert chunks |
-| `shaivra/hedge/v1` | State-derived entropy source |
+| `shaivra/hedge/v1` | Hedged-entropy derivation (§8.3) |
+| `shaivra/cov-key/v1` | Derivation of the 32 B covert strand key |
 
 ## Appendix C — Dependency shortlist (as settled in §2)
 

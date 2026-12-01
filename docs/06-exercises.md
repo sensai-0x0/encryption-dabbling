@@ -22,17 +22,18 @@ questions to revisit on your spacing days.
 
 **Recall**
 1. State Kerckhoffs's principle in one sentence. Why is it the starting
-   assumption rather than a pessimistic one? → `first-rodeo/01` §1
+   assumption rather than a pessimistic one? → `first-rodeo/01-threat-models-and-security-goals.md` §1
 2. Name three different attackers a messaging app should consider, and one thing
-   each can do. → `first-rodeo/01` §2
+   each can do. → `first-rodeo/01-threat-models-and-security-goals.md` §2
 3. What is the difference between a *security goal* and a *threat model*? →
-   `first-rodeo/01` §2–§3
+   `first-rodeo/01-threat-models-and-security-goals.md` §2–§3
 
 **Apply**
-4. In the magpie fable, Mira can carry, copy, delay, drop or alter messages. Map
-   each ability to a real network attacker capability. → `fables/01`
+4. In the magpie fable, Mira can look at, drop, delay, reorder or modify
+   messages, and copy one to deliver it again. Map each ability to a real network
+   attacker capability. → `fables/01-the-magpie-and-the-sealed-letters.md` (postdoc telling)
 5. Write the threat sheet for your own group chat. Which of its goals would you
-   most like to drop if you had to, and what would you lose? → `first-rodeo/01` §5
+   most like to drop if you had to, and what would you lose? → `first-rodeo/01-threat-models-and-security-goals.md` §5
 
 **Stretch**
 6. A protocol promises confidentiality against a network attacker. Describe an
@@ -52,7 +53,7 @@ questions to revisit on your spacing days.
    you had a channel that carries a few hundred bytes a week, which part would
    you send over it, and which over a normal channel? → Primer §9
 5. Why is reusing an AEAD nonce worse than reusing a hash input? →
-   `first-rodeo/04` §6
+   `first-rodeo/04-attack-patterns.md` §6
 
 **Stretch**
 6. A colleague proposes deriving the encryption key and the MAC key with the
@@ -62,7 +63,7 @@ questions to revisit on your spacing days.
 
 **Recall**
 1. Name the four artefacts first-rodeo 03 asks you to produce for any protocol.
-   → `first-rodeo/03` §2
+   → `first-rodeo/03-reading-a-protocol.md` §2
 2. In X3DH, what does Bob upload in advance, and why? → Primer §5
 3. What does PQXDH add to X3DH, and what is the "concatenation combiner"? →
    Primer §5
@@ -96,7 +97,7 @@ questions to revisit on your spacing days.
 
 **Stretch**
 6. Why must a receiver keep "skipped message keys", and what attack does keeping
-   them too long enable? → `fables/03`; `first-rodeo/04` §13
+   them too long enable? → `fables/03-the-mill-that-forgot-old-keys.md`; `first-rodeo/04-attack-patterns.md` §13
 
 ## §5 Groups and post-quantum (Stage 5)
 
@@ -114,35 +115,36 @@ questions to revisit on your spacing days.
 
 **Stretch**
 6. MLS has a transcript-consistency hook. Signal groups don't. Name one thing
-   that makes adding it to Signal groups hard. → `decompose/05`;
-   `research/meta-analyses/…` Finding 5
+   that makes adding it to Signal groups hard. → `decompose/05-mls-implementations.md`;
+   `research/meta-analyses/2026-12-02-novel-encryption-primitives-cross-corpus.md`,
+   Converging Evidence 5
 
 ## §6 Attacks (Stage 6)
 
 **Recall**
 1. List the five message-level attacks in first-rodeo 04 §A. →
-   `first-rodeo/04` §A
-2. What is an unknown-key-share attack? → `first-rodeo/04` §3
+   `first-rodeo/04-attack-patterns.md` §A
+2. What is an unknown-key-share attack? → `first-rodeo/04-attack-patterns.md` §3
 3. What did the APQKE-DR paper (2611.32024) find about Hamming-weight checks on
    keys? → IMPLEMENTATION §8.4
 
 **Apply**
 4. Run the first-rodeo 04 checklist over your X3DH artefacts. Name one check
-   that blocks a replay. → `first-rodeo/04` closing checklist
+   that blocks a replay. → `first-rodeo/04-attack-patterns.md` closing checklist
 5. Explain *ambiguous encoding* and point to the line in IMPLEMENTATION Step 0
-   that defends Shaivra's combiner against it. → `first-rodeo/04` §10;
+   that defends Shaivra's combiner against it. → `first-rodeo/04-attack-patterns.md` §10;
    IMPLEMENTATION §3 item 2
 
 **Stretch**
 6. Pick one assumption from `decompose/02-shared-assumptions.md` that you think
    is weakest in practice. Design a lab experiment (on systems you own) that
-   would test it. Read `first-rodeo/05` §Ethics first.
+   would test it. Read `first-rodeo/05-tools-practice-and-ethics.md` §Ethics first.
 
 ## §7 The argument (Stage 7)
 
 **Recall**
 1. State observation B6 in your own words. Why does it point toward
-   steganography? → `analysis/01` §6; Primer §9
+   steganography? → `analysis/01-core-of-modern-encryption.md` §6; Primer §9
 2. What are Shaivra's four kill criteria in `goal.md`? → `goal.md`
 3. What does the covert lane *not* buy, by design? → IMPLEMENTATION §1.1
 
@@ -154,8 +156,8 @@ questions to revisit on your spacing days.
 
 **Stretch**
 6. IMPLEMENTATION §8.3 says YOLO's "any one source" entropy claim is false with
-   a public seed. Explain the attack in two sentences, then argue for one of the
-   three fixes.
+   a public seed. Explain the attack in two sentences. The lead chose fix (b):
+   say what it protects against, and the one case it does not cover.
 7. The [meta-analysis](meta-analysis-abstract.md) ranks this direction first
    because it is cheap to test, not because it is likely to work. Is that a good
    reason to pursue it? Argue both sides.

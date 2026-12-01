@@ -57,7 +57,7 @@ The write boundary. Notice:
 
 ## 2. The CLI walkthrough (`cli/`)
 
-The crate is small: seven source files and two test files. Read them in this
+The crate is small: eight source files and two test files. Read them in this
 order.
 
 ### `cli/src/main.rs` — the entry point (19 lines)
@@ -140,7 +140,7 @@ the same width and fits in 80 columns.
 
 | File | Asserts |
 |---|---|
-| `cli.rs` | `--version` and `--help` work; `encrypt` and `decrypt` exit 3, print nothing to stdout, say "not implemented" and create no file; an unknown subcommand exits 2 |
+| `cli.rs` | `--version` and `--help` work; `encrypt --help` lists the I/O flags; `encrypt` and `decrypt` exit 3, print nothing to stdout and say "not implemented"; `encrypt` creates no output file; an unknown subcommand exits 2 |
 | `splash.rs` | No arguments prints a bordered splash on stdout with "Metacogna", "coming soon" and "command palette", exits 0, fits 80 columns; `--version` stays free of the splash |
 
 These were written **before** the code they test (`src/state/log.md`,

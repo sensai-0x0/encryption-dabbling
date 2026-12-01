@@ -2,6 +2,34 @@
 
 Append-only. Newest first. One entry per working session or phase change.
 
+## 2026-12-02 — Licence, entropy fix, fixed-length strands, docs verification
+
+- **Licence.** Added `LICENSE.md` with the verbatim AGPL-3.0 text from
+  gnu.org/licenses/agpl-3.0.txt (SHA-256
+  `0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0`).
+  `Cargo.toml` has no `license` field yet; adding one needs the lead's go-ahead.
+- **Entropy (IMPLEMENTATION §8.3).** Lead chose option (b): an internal key is
+  extracted from ratchet state and the device share, then used to key HKDF over
+  the OS randomness. The claim to argue: output is pseudorandom if *either* the OS
+  RNG is healthy *or* the device share is secret and unseen by the shim.
+- **Combiner encoding (§3, item 2).** Lead chose fixed-length strands: every strand
+  is `presence_tag ∥ 32 B`, so `ikm` is always 99 B. `k_dr` and `k_spqr` are
+  32 B in libsignal (`ratchet.rs`, `ratchet/keys.rs`). Added the label
+  `shaivra/cov-key/v1`.
+- **New finding.** libsignal mixes SPQR at the message-key layer
+  (`HKDF(salt = SPQR key, ikm = DR seed, "WhisperMessageKeys")`), not into the
+  root key as YOLO §4 assumes. This is recorded as an open spec decision
+  (IMPLEMENTATION §3, item 4).
+- **Docs.** Field-guide chapters 01–06 (added in `63acd19`) were checked claim by
+  claim against the repo. 01 and 02 were accurate. Corrected:
+  - 03: HKDF-Expand formula; PQXDH authentication caveat; Megolm partial FS;
+    B1–B5 scope.
+  - 04: source-file count; acceptance-test list.
+  - 05: definitions of domain separation, leftover hash lemma, PUF and `p^{1/3}`.
+  - 06: the magpie's abilities; meta-analysis pointer.
+
+  All docs were updated for option (b) and the 32 B strands.
+
 ## 2026-12-02 — Build decisions D1–D7
 
 Lead decisions on the open choices in `docs/IMPLEMENTATION.md` §2:

@@ -51,7 +51,7 @@ version numbers.
 Examples: AES-GCM, ChaCha20-Poly1305.
 
 > **In the repo:** `fables/01-the-magpie-and-the-sealed-letters.md`;
-> `first-rodeo/02-primitives-toolbox.md` §AEAD; `first-rodeo/05` has a
+> `first-rodeo/02-primitives-toolbox.md` §AEAD; `first-rodeo/05-tools-practice-and-ethics.md` has a
 > 60-second nonce-reuse demo.
 
 ## §2 Fingerprints and stamps: hashes and MACs
@@ -69,9 +69,11 @@ fixes both in two steps:
 
 1. **Extract:** `PRK = HMAC(salt, input key material)` squeezes the input into a
    uniform pseudorandom key.
-2. **Expand:** `HMAC(PRK, info ∥ counter)` stretches it into as many independent
-   keys as needed. The **info** string is a label that separates uses, so a key
-   derived for "encryption" can never equal one derived for "authentication".
+2. **Expand:** `T(i) = HMAC(PRK, T(i−1) ∥ info ∥ i)`, with `T(0)` empty,
+   stretches it into as many output bytes as needed (RFC 5869). The **info**
+   string is a label that separates uses. Keys derived for "encryption" and for
+   "authentication" are then computationally independent: knowing one tells you
+   nothing useful about the other.
 
 That label is called **domain separation**. Shaivra registers every label it uses
 (`shaivra/root/v1`, `shaivra/stego/v1`, …) in `docs/IMPLEMENTATION.md`
@@ -97,7 +99,7 @@ one side push a secret to the other.
 **Signatures** (Ed25519, ML-DSA, SQIsign) prove who sent something: only the
 private key can sign, anyone with the public key can verify.
 
-> **In the repo:** `first-rodeo/02` §Diffie–Hellman, §KEMs;
+> **In the repo:** `first-rodeo/02-primitives-toolbox.md` §Diffie–Hellman, §KEMs;
 > `decompose/01-base-protocol-anatomy.md` §5.
 
 ## §5 Starting a conversation while the other side sleeps: X3DH and PQXDH
@@ -112,9 +114,14 @@ one HKDF. The result authenticates both parties *and* is fresh.
 
 **PQXDH** adds one ML-KEM encapsulation to Bob's signed post-quantum prekey and
 concatenates that secret into the same HKDF. This is the **concatenation
-combiner**: the output is safe as long as *either* the classical DH *or* the KEM
-holds. In libsignal's `pqxdh.rs` the HKDF label is literally
-`WhisperText_X25519_SHA-256_CRYSTALS-KYBER-1024`.
+combiner**: the key stays *secret* as long as *either* the classical DH *or* the
+KEM holds (under the dual-PRF assumption on HMAC). In libsignal's `pqxdh.rs` the
+HKDF label is literally `WhisperText_X25519_SHA-256_CRYSTALS-KYBER-1024`.
+
+One caveat matters: PQXDH's *authentication* is still classical. The PQXDH
+specification says "Authentication in PQXDH is not quantum-secure", so it protects
+against harvest-now-decrypt-later, not against an *active* quantum attacker
+(`research/protocols/signal/processed/signal-pqxdh.md`).
 
 > **In the repo:** `fables/02-the-sleeping-badgers-key-cupboard.md`;
 > `research/protocols/signal/processed/signal-x3dh.md` and `signal-pqxdh.md`;
@@ -135,9 +142,11 @@ changing keys in two interlocking ways:
    **post-compromise security (PCS)**, also called healing.
 
 Forward secrecy protects the past. Post-compromise security protects the future.
-They are different properties, and a protocol can have one without the other:
-Megolm's hash ratchet only runs forward, but a Megolm session never heals after
-compromise, so it has no PCS.
+They are different properties, and a protocol can have one without the other.
+Megolm's hash ratchet only moves forward, which gives *partial* forward secrecy:
+a stored ratchet value still decrypts everything after that point. But a Megolm
+session never heals after compromise, so it has no PCS
+(`research/protocols/matrix/processed/matrix-megolm.md`).
 
 > **In the repo:** `fables/03-the-mill-that-forgot-old-keys.md`;
 > `research/protocols/signal/processed/signal-double-ratchet.md`;
@@ -186,10 +195,11 @@ this, so a malicious member can show different people different messages.
 
 ## §9 The fourth strand: what Shaivra adds
 
-`analysis/01` lists six assumptions every stack shares (B1–B6). Shaivra aims at
-four of them: good endpoint randomness (B1), independent hybrid failures (B2),
-undetectable key copies (B3), and ciphertext that visibly looks like ciphertext
-(B4).
+`analysis/01-core-of-modern-encryption.md` §6 lists six assumptions every stack shares (B1–B6). Shaivra aims
+at five of them: good endpoint randomness (B1), independent hybrid failures (B2),
+undetectable key copies (B3), ciphertext that visibly looks like ciphertext (B4)
+and, through its group extension, one shared group transcript (B5,
+`analysis/YOLO.md` §7).
 
 Its observation (B6): SPQR already made key agreement tolerant of a *slow, lossy,
 low-capacity* channel. Steganography is exactly that kind of channel. So:
@@ -199,7 +209,7 @@ low-capacity* channel. Steganography is exactly that kind of channel. So:
                ─ SPQR (ML-KEM braid) ──┼─► combiner ─► root ─► chain ─► AEAD
  covert  lane  ─ McEliece SCKA (stego) ┘      ▲
                                               │
-          r = Ext_s( OS_RNG ∥ HKDF(state) ∥ device_share )
+          r = HKDF( salt = Ext(HKDF(state) ∥ device_share), ikm = OS_RNG )
 ```
 
 - **The covert lane** is a third SCKA. Each epoch sends a 96 B Classic McEliece
@@ -208,16 +218,19 @@ low-capacity* channel. Steganography is exactly that kind of channel. So:
 - **Why McEliece:** its public key is huge (261,120 B) but its ciphertext is tiny
   (96 B). Send the public key once over the visible lane; send only ciphertexts
   covertly.
-- **The combiner** concatenates the three strand keys (with length and presence
-  tags) into one HKDF, keyed by the old root key. The central claim is
+- **The combiner** concatenates the three strand keys, each fixed at 32 bytes
+  with a presence tag, into one HKDF keyed by the old root key. Where the strands
+  are mixed (root key or message key) is still to be decided:
+  libsignal mixes SPQR at the message-key layer (IMPLEMENTATION §3, item 4). The central claim is
   **monotonicity**: an attacker who fully controls the covert key still can't
   weaken the visible Triple Ratchet. Gate P0 must prove this, or the project
   stops.
-- **Hedged entropy** passes every random draw through an extractor over several
-  sources, so one failing source (for example, a subverted RNG) isn't fatal. The
-  build plan currently uses HKDF-Extract (decision D6) and flags an open flaw: a
-  public extractor seed lets a malicious RNG bias the output
-  (IMPLEMENTATION §8.3).
+- **Hedged entropy** combines several sources so one failing source (for
+  example, a subverted RNG) isn't fatal. The design sketch's original version had
+  a flaw: with a public extractor seed, a malicious RNG could bias the output. The
+  fix chosen is to extract from the state and the device share only, then use that
+  key to process the OS randomness with HKDF (decisions D6 and option (b),
+  IMPLEMENTATION §8.3). That fix is itself a **[CLAIM]** until it is argued.
 - **The clone tripwire:** each lane commits to the other's transcript. A cloned
   device that starts sending on one lane makes the lanes disagree, which raises
   `CLONE_SUSPECTED`. A clone that only reads is not detected.

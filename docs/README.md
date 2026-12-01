@@ -41,7 +41,7 @@ the visible lane. If that proof fails, the project stops. See `goal.md` and
 | Research corpus | 92 arXiv papers, 17 protocol/standard documents, 12 reference repositories listed, 2 manual-download entries |
 | Per-paper digests | 109 processed files; a handful still carry `TODO(summary)` markers |
 | Deep repository reviews | 9 hand-written analyses in `decompose/` |
-| Research avenue | Scored and written in `analysis/01` and `analysis/02` |
+| Research avenue | Scored and written in `analysis/01-core-of-modern-encryption.md` and `analysis/02-avenue.md` |
 | Construction sketch | Written in `analysis/YOLO.md`, explicitly unproven |
 | Rust CLI | Splash screen and fail-closed `encrypt`/`decrypt`; no backend |
 | Tests | 14 Rust tests covering the scaffold's observable behaviour |
