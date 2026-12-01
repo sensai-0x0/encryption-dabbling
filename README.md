@@ -1,29 +1,38 @@
 # enc-shaivra
 
-**A laboratory for novel encryption.**
+**A curious amateur's playground for encryption.**
 
-Explore cryptology and mathematics at their edges, connect unexpected ideas, and build a shared research base for safer, more imaginative encryption systems. 110 Research papers sourced from mathematics, cryptography and ancillary scientific fields. The goal is to perhaps unearth some novel encyrption techniques while learning the fundamentals because it is fun.
+I'm not a cryptographer. I'm someone who finds this stuff fascinating, mostly over my head, and fun to poke at anyway. This repo is where I do that poking.
 
-You'll find:
-- Deep technical documentation.
-- Fables to teach a 5 year old, 10 year old and post doc the modern encryption stack and how it functions.
-- The primitives for a Cargo based CLi
+The idea is simple: gather a pile of research (about 110 papers so far, from cryptography, mathematics and a few neighbouring fields), read and remix it with help from Claude Opus 5.5, and see what turns up. Maybe something novel. Probably just a better understanding of the basics. Either outcome is a win.
 
-In reality we are just evaluating the extent to which Claude Opus 5.5 can use existing information to find gaps in the leading algos. Why? Fun.
+## What's in here
 
-## Purpose
+- **Technical notes** that dig into how things actually work.
+- **Fables** that explain the modern encryption stack three ways: for a 5-year-old, a 10-year-old and a post-doc. Writing them is half the fun.
+- **The beginnings of a Cargo-based CLI** for playing with the primitives.
 
-This project is an exercise in being completely ignorant and trying to develop an intuition for cryptographic practices and pushing models as far as I can. Part of the exercise is using fables and other means of trying to promote creativity from the models. Does this work? Who knows. 
+## Why bother?
 
-My simple hope is to come to understand cryptology at a layman's level because it's like a bed time story for me to engage with things over my head.
+Honestly? Because it's fun.
 
-## Research layout
+Part of it is learning. I want to understand cryptology at a layman's level, the way you might read about black holes before bed: not to become an expert, just to enjoy wrestling with ideas that are bigger than me.
 
-- `research/cryptology/` — cryptographic constructions, protocols, attacks, and proofs
-- `research/mathematics/` — supporting mathematical techniques and frontier results
-- `ancillary/` — adjacent papers, concepts, and ingenious related content
-- `research/` — the consolidated research collection
+Part of it is an experiment. How far can a model like Claude go when it's handed a stack of papers and asked to look for gaps in the leading algorithms? Do creative prompts, like asking for fables, shake loose anything interesting? I don't know yet. That's the point.
 
-## Research targets
+**A friendly warning:** nothing here is audited, peer-reviewed or fit for protecting real secrets. Treat it as a notebook, not a library.
 
-Gather and connect 2026 arXiv papers, Signal documentation, Element/Matrix materials, leading encryption papers, and notable open-source encryption projects. Prioritize primary sources, clearly separate conjecture from proven results, and preserve citations.
+## Finding your way around
+
+Everything lives under `research/`:
+
+- `cryptology/` — constructions, attacks and proofs
+- `mathematics/` — the maths underneath, including some frontier results
+- `protocols/` — Signal, Matrix and standards docs (MLS, Noise, NIST PQC)
+- `repos/` — reference implementations to read alongside the papers (libsignal, liboqs, OpenMLS and friends)
+- `ancillary/` — adjacent papers and ideas that seemed too interesting to leave out
+- `meta-analyses/` — write-ups that look across the whole pile for patterns and gaps
+
+## What I'm collecting
+
+2026 arXiv papers, Signal and Element/Matrix documentation, landmark encryption papers and notable open-source projects. I try to stick to primary sources, keep citations intact and mark clearly what's proven and what's just a hunch.
