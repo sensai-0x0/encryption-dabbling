@@ -58,11 +58,11 @@ the visible lane. If that proof fails, the project stops. See `goal.md` and
 | [02 — Learning journey](02-learning-journey.md) | In what order do I learn this, and how do I make it stick? |
 | [03 — Cryptography primer](03-cryptography-primer.md) | How does the cryptography stack actually work, from AEAD to the fourth strand? |
 | [04 — Critical files](04-critical-files.md) | Which files matter most, and what should I notice in each one? |
-| [Meta-analysis abstract](meta-analysis-abstract.md) | What did the cross-corpus meta-analysis conclude, in one page? |
-| [Meta-analysis, Feynman-style](meta-analysis-feynman.md) | Can someone with no background understand those findings? |
-| [Implementation guide](IMPLEMENTATION.md) | In what order is Shaivra built, what gates each step, and what was decided? |
 | [05 — Glossary](05-glossary.md) | What does that term or symbol mean? |
 | [06 — Workbook](06-exercises.md) | Can I retrieve and use what I think I learned? |
+| [Implementation guide](IMPLEMENTATION.md) | In what order is Shaivra built, what gates each step, and what was decided? |
+| [Meta-analysis abstract](meta-analysis-abstract.md) | What did the cross-corpus meta-analysis conclude, in one page? |
+| [Meta-analysis, Feynman-style](meta-analysis-feynman.md) | Can someone with no background understand those findings? |
 
 ---
 
