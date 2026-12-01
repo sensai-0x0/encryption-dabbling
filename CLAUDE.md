@@ -31,6 +31,19 @@ Do not run `bun run decompose --force` once summaries exist. It regenerates the 
 
 You need `pdftotext` (poppler) on your PATH for the PDF→Markdown step.
 
+## Rust CLI
+
+The encryption toolchain is Rust, not TypeScript. The research tooling above stays Bun.
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo run -p shaivra-cli -- --help
+```
+
+With no arguments, `shaivra` prints the bordered Metacogna splash ("coming soon") and exits 0. `encrypt` and `decrypt` are fail-closed until a backend is wired into `cli/src/cipher.rs`; they exit 3 and write nothing. Tests live in `cli/tests/` and are written before implementation. Read `rules/rust.md` and `AGENTS.md` before changing Rust.
+
 ## Architecture
 
 **`research/manifest.json` is the single source of truth.** Everything else is derived from it, either downloaded or generated. To add or remove sources, edit the manifest and then run `bun run fetch`. Never hand-edit `research/INDEX.md`.

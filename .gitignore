@@ -3,6 +3,7 @@ node_modules/
 research/repos/
 research/**/*.txt
 .DS_Store
+/target/
 research/*
 mathematics/*
 cryptology/*
