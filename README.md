@@ -6,7 +6,9 @@ Explore cryptology and mathematics at their edges, connect unexpected ideas, and
 
 ## Purpose
 
-This project investigates novel means of encryption by combining rigorous mathematical reasoning, cryptographic research, ancillary discoveries, and open-source practice.
+This project is an exercise in being completely ignorant and trying to develop an intuition for cryptographic practices and pushing models as far as I can. Part of the exercise is using fables and other means of trying to promote creativity from the models. Does this work? Who knows. 
+
+My simple hope is to come to understand cryptology at a layman's level because it's like a bed time story for me to engage with things over my head.
 
 ## Research layout
 
