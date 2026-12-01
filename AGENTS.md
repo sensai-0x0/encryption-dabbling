@@ -16,6 +16,14 @@ If a task seems to require an edit outside `cli/src/`, stop and ask. Do not
 "helpfully" update docs, manifests, generated indexes, state files, tests, or
 dependency manifests on your own.
 
+## Branching
+
+`develop` is the default and only working branch. Create every branch from
+`develop` and merge it back into `develop`.
+
+Never commit, push, or merge into `main`. It is the release line and moves only
+when the user explicitly instructs a promotion.
+
 ## TDD contract
 
 - Write the failing test first, inside a `#[cfg(test)]` module in `cli/src/`.
