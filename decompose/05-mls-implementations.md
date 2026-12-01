@@ -180,7 +180,7 @@ MLS credential validation is application-specific:
 
 OpenMLS treats credentials as opaque and requires callers to inspect `credentials_to_verify()` after staging relevant Commits before merge ([credential API](../research/repos/openmls/openmls/src/credentials/mod.rs#L1-L25); [verification queue](../research/repos/openmls/openmls/src/group/mls_group/staged_commit.rs#L1099-L1144)). BasicCredential is built in; X.509 is represented but not a built-in supported provider.
 
-mls-rs exposes a richer `IdentityProvider` interface for member/external-sender validation, stable identity extraction, timestamp use, and successor authorization ([provider contract](../research/repos/mls-rs/mls-rs-core/src/identity/provider.rs#L12-L99)). Its Basic provider is explicitly testing-oriented; X.509 is supplied by a separate crate/feature.
+mls-rs exposes a richer `IdentityProvider` interface for member/external-sender validation, stable identity extraction, timestamp use, and successor authorization ([provider contract](../research/repos/mls-rs/mls-rs-core/src/identity/provider.rs#L12-L99)). Its Basic credential documentation warns that basic credentials cannot be properly validated and are not recommended for production; X.509 is supplied by a separate `mls-rs-identity-x509` crate ([Basic warning](../research/repos/mls-rs/mls-rs-core/src/identity/basic.rs#L18-L30)).
 
 ## 9. Delivery Service (DS): transport plus convergence policy
 
@@ -194,7 +194,7 @@ A deployment normally needs:
 - bounded out-of-order application-message handling;
 - fork detection/resolution where the deployment permits forks.
 
-OpenMLS deliberately does not automatically queue locally created proposals; the application processes them again after DS acceptance, allowing DS rejection. mls-rs leaves a created Commit pending until accepted/applied. Its example DS permits one winning Commit per state while proposals can arrive in any order ([example](../research/repos/mls-rs/mls-rs/examples/basic_server_usage.rs#L54-L100)).
+OpenMLS queues a locally created proposal immediately and returns its reference so the application can roll it back; proposals received from the DS are only queued when the application inspects and calls `store_pending_proposal`, which lets the application reject or ignore them ([local proposal path](../research/repos/openmls/openmls/src/group/mls_group/proposal.rs#L424-L477); [received-proposal path](../research/repos/openmls/openmls/src/group/mls_group/processing.rs#L446-L457)). mls-rs leaves a created Commit pending until accepted/applied. Its example DS permits one winning Commit per state while proposals can arrive in any order ([example](../research/repos/mls-rs/mls-rs/examples/basic_server_usage.rs#L54-L100)).
 
 MLS is transport agnostic, but transport-agnostic does not mean ordering-independent or immune to malicious-delivery availability attacks.
 
