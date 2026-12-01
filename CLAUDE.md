@@ -41,6 +41,8 @@ Do not run `bun run decompose --force` once summaries exist. It regenerates the 
 
 You need `pdftotext` (poppler) on your PATH for the PDF→Markdown step.
 
+`bunfig.toml` sets the test root to `scripts/`. Without that, `bun test` would also pick up the test suites inside the cloned `research/repos/`.
+
 ## Rust CLI
 
 The encryption toolchain is Rust, not TypeScript. The research tooling above stays Bun.
@@ -87,6 +89,13 @@ research/
 Each `raw/` folder follows the `/download-papers` → `/decompose-research` convention, and its sibling `processed/` folder holds one digest per source. Digests are built in two stages:
 1. `scripts/decompose.ts` fills the mechanical parts: YAML frontmatter (from the arXiv cache or the manifest), the verbatim abstract, and verbatim references cut from the text. It also writes reading-order text to `raw/<slug>.txt` (gitignored) and leaves `<!-- TODO(summary|abstract|metadata|citations) -->` markers.
 2. A reader (a person or an agent) reads `raw/<slug>.txt`, replaces each marker with grounded content, and must not invent anything. `--check` is the done-gate.
+
+The automatic reference extraction has known failure modes, all caused by PDF layout:
+- running page headers and figure captions get captured as entries;
+- two-column papers come out with labels like `[26] [1]` separated from their text;
+- entries are cut at page breaks.
+
+Two other text modes fix most of these. For two-column papers, use `pdftotext -raw`, which keeps each label with its entry. For label-in-margin bibliographies such as `[AB13]` or `AAA+ 24.`, use the `-layout` `.md` file. A digest whose list was repaired ends with a `(re-extracted …)` or `(auto-cleaned …)` note.
 
 Run `/meta-analysis` over the `processed/` folders for cross-paper synthesis.
 
