@@ -2,7 +2,14 @@
 
 **A laboratory for novel encryption.**
 
-Explore cryptology and mathematics at their edges, connect unexpected ideas, and build a shared research base for safer, more imaginative encryption systems.
+Explore cryptology and mathematics at their edges, connect unexpected ideas, and build a shared research base for safer, more imaginative encryption systems. 110 Research papers sourced from mathematics, cryptography and ancillary scientific fields. The goal is to perhaps unearth some novel encyrption techniques while learning the fundamentals because it is fun.
+
+You'll find:
+- Deep technical documentation.
+- Fables to teach a 5 year old, 10 year old and post doc the modern encryption stack and how it functions.
+- The primitives for a Cargo based CLi
+
+In reality we are just evaluating the extent to which Claude Opus 5.5 can use existing information to find gaps in the leading algos. Why? Fun.
 
 ## Purpose
 
