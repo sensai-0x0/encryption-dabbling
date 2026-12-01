@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A research workspace for exploring novel encryption. Right now it is a curated, reproducible **corpus** of papers, protocol specs and reference implementations, plus the bun tooling that fetches it. No cipher code exists yet. Put new experimental constructions in their own top-level folder, not under `research/`.
 
+## Branching
+
+`develop` is the default working branch. Branch features from `develop` and merge them back there; `main` is the release line and only receives promoted changes.
+
 ## Commands
 
 Use bun only. Do not use npm, yarn or pnpm.
