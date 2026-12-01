@@ -6,6 +6,7 @@
     "fetch:papers": "bun run scripts/fetch-papers.ts",
     "fetch:repos": "bun run scripts/fetch-repos.ts",
     "index": "bun run scripts/build-index.ts",
+    "decompose": "bun run scripts/decompose.ts",
     "fetch": "bun run fetch:papers && bun run index",
     "typecheck": "tsc --noEmit",
     "test": "bun test"

@@ -23,7 +23,11 @@ bun run fetch:papers 2609.11882 signal-pqxdh   # only entries whose id/slug cont
 bun run fetch:repos            # shallow-clone clone:true repos into research/repos/ (gitignored)
 bun run fetch:repos element-web                # clone a repo that has clone:false
 bun run index                  # regenerate research/INDEX.md
+bun run decompose              # scaffold processed/<slug>.md for every raw/ source (skips existing)
+bun run decompose --check      # list digests with unresolved TODO markers; exit 1 if any
 ```
+
+Do not run `bun run decompose --force` once summaries exist. It regenerates the scaffolds from scratch and overwrites the summaries that readers wrote by hand.
 
 You need `pdftotext` (poppler) on your PATH for the PDF→Markdown step.
 
@@ -57,7 +61,11 @@ research/
   repos/               shallow clones (gitignored)
 ```
 
-Each `raw/` folder follows the `/download-papers` → `/decompose-research` convention. Running `/decompose-research` on a `raw/` folder produces a sibling `processed/` folder with one digest per paper. Run `/meta-analysis` over the `processed/` folders for cross-paper synthesis.
+Each `raw/` folder follows the `/download-papers` → `/decompose-research` convention, and its sibling `processed/` folder holds one digest per source. Digests are built in two stages:
+1. `scripts/decompose.ts` fills the mechanical parts: YAML frontmatter (from the arXiv cache or the manifest), the verbatim abstract, and verbatim references cut from the text. It also writes reading-order text to `raw/<slug>.txt` (gitignored) and leaves `<!-- TODO(summary|abstract|metadata|citations) -->` markers.
+2. A reader (a person or an agent) reads `raw/<slug>.txt`, replaces each marker with grounded content, and must not invent anything. `--check` is the done-gate.
+
+Run `/meta-analysis` over the `processed/` folders for cross-paper synthesis.
 
 ### Element / Matrix note
 Element clients delegate all E2EE to `matrix-rust-sdk` (`crates/matrix-sdk-crypto`), which builds on `vodozemac` (Olm/Megolm). Read those two repos for Element's crypto. `element-web` is UI code.
