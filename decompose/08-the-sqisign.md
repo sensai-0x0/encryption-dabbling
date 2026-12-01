@@ -136,9 +136,9 @@ The reviewed parameter documentation lists:
 | `p500_27` | 3 | `27·2^500 − 1` | ref/opt/Broadwell/ARM64 | 129 B public key / 306 B signature |
 | `p664_17` | 5 | `17·2^664 − 1` | ref/opt/Broadwell/ARM64 | 169 B public key / 406 B signature |
 
-Source: [parameter-set table](../research/repos/the-sqisign/ADD_PARAMETERS.md#L130-L136).
+Sources: [parameter-set table](../research/repos/the-sqisign/ADD_PARAMETERS.md#L130-L136); encoded sizes from each set's generated header — [`p324_3`](../research/repos/the-sqisign/src/precomp/ref/p324_3/include/encoded_sizes.h#L4-L17), [`p500_27`](../research/repos/the-sqisign/src/precomp/ref/p500_27/include/encoded_sizes.h#L4-L17), and [`p664_17`](../research/repos/the-sqisign/src/precomp/ref/p664_17/include/encoded_sizes.h#L4-L17).
 
-The parameter set controls challenge, response, key, and signature sizes as well as the security target. Exact size constants are generated per set, for example [`p324_3`](../research/repos/the-sqisign/src/precomp/ref/p324_3/include/encoded_sizes.h#L4-L17). The set must be part of any protocol negotiation and public-key/credential type; a verifier cannot safely infer it from arbitrary untrusted bytes alone. These byte sizes and level labels are implementation/design facts, not settled independent security estimates.
+The parameter set controls challenge, response, key, and signature sizes as well as the security target; those constants are generated per set. The set must be part of any protocol negotiation and public-key/credential type; a verifier cannot safely infer it from arbitrary untrusted bytes alone. These byte sizes and level labels are implementation/design facts, not settled independent security estimates.
 
 ### Current concrete-security warning for this v2-style checkout
 
