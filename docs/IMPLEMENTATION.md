@@ -39,14 +39,15 @@ Shaivra leaves Signal's Triple Ratchet unchanged on the **visible** channel. Bes
 
 - Its messages are a Classic McEliece ciphertext, a SQIsign signature and a cross-lane commitment.
 - They are erasure-coded and hidden in ordinary LLM-generated text.
-- Its output key is mixed into the root key as a **fourth strand**.
+- Its output key is mixed into each **message key** as a fourth strand, at the same layer where libsignal mixes SPQR. The root and chain keys stay exactly as libsignal derives them (decision 2026-12-02; spec §4).
 - All randomness passes through a **hedged-entropy extractor**.
 - The two lanes commit to each other's transcripts, so a silently cloned device that starts sending creates a detectable divergence.
 
 ```
- visible lane  ─ DR (X25519) ──────────┐
-               ─ SPQR (ML-KEM braid) ──┼─► combiner ─► root ─► chain ─► AEAD
- covert  lane  ─ McEliece SCKA (stego) ┘      ▲
+ visible lane  ─ DR (X25519) ─► root ─► chain ─► seed ──┐
+               ─ SPQR (ML-KEM braid) ─► k_spqr ─────────┼─► message keys ─► AEAD
+ covert  lane  ─ McEliece SCKA (stego) ─► k_cov ────────┘   (salt mix, spec §4.2)
+                                              ▲
                                               │
           r = HKDF( salt = Ext(HKDF(state) ∥ device_share), ikm = OS_RNG )   (§8.3, option b)
 ```
@@ -99,29 +100,18 @@ The adversary cannot clone the device share. It also cannot watch every carrier 
 Write down every byte. A Tamarin model, a Rust test and a future auditor must all read the same document. At minimum, the spec covers the following.
 
 1. **Domain-separation labels.** Use Appendix B as the starting registry. Changing a label is a breaking change (`rules/rust.md`).
-2. **Strand encoding in the combiner (settled: fixed 32 B).** Every strand is exactly 32 bytes, encoded as `presence_tag(1 B) ∥ key(32 B)`. A present strand is `0x01 ∥ key`. An absent strand (⊥) is `0x00 ∥ 0^32`. There is no length field, so `ikm` is always 99 bytes, and the honest strands always sit at fixed offsets (0–32 and 33–65). That is the shape the dual-PRF combiner proofs assume (§4.1). The presence tag keeps ⊥ distinct from a present all-zero key.
-   - The covert key `k_cov` must be derived to exactly 32 bytes: `HKDF-SHA-256` over the McEliece shared secret, with info `"shaivra/cov-key/v1" ∥ u64(ep_cov)`.
-   - `k_dr` and `k_spqr` are already 32 bytes in libsignal (`rust/protocol/src/ratchet.rs`, `ratchet/keys.rs`).
-3. **The root step.**
-   ```
-   ikm  = enc(k_dr) ∥ enc(k_spqr) ∥ enc(k_cov)
-   info = "shaivra/root/v1" ∥ u64(ep_spqr) ∥ u64(ep_cov)
-   rk'  = HKDF-SHA-256(salt = rk, ikm, info, L = 32)
-   ```
-4. **Where the strands are mixed — decide before Gate 0.** libsignal does *not* mix SPQR into the root key. It derives each message key as `HKDF(salt = SPQR message key, ikm = DR message-key seed, info = "WhisperMessageKeys")` (`rust/protocol/src/ratchet/keys.rs`, `derive_keys`). Item 3 instead re-derives the root key from all three strands, which changes the Triple Ratchet the design promises to keep "unchanged" (§1). Choose one and record it in the spec:
-   - (i) Keep item 3 and say plainly that the visible ratchet is modified. Lemmas L1–L2 must then be proven for the modified ratchet.
-   - (ii) Leave the Triple Ratchet byte-for-byte unchanged, and mix `k_cov` in at the message-key layer. For example, set the message-key salt to `HKDF-Extract(k_spqr_msg, enc(k_cov))`.
+The byte-level result of this step is **`docs/spec/shaivra-v1.md`** (draft, 2026-12-02). The items below summarise its decisions; the spec is authoritative.
 
-   This choice decides what the Tamarin model in Step 1 has to model.
-5. **The covert epoch payload** (Appendix A gives the sizes).
+2. **Fixed-length, labelled inputs (settled: 32 B strands).** `k_cov` is exactly 32 bytes, derived by HKDF over the McEliece shared secret (spec §5.4). It enters the mix as `"shaivra/msg-salt/v1" ∥ u64(ep_cov) ∥ k_cov`, always 47 bytes, with no length field. A covert key therefore always sits at a fixed offset, and two different `(ep_cov, k_cov)` pairs can never encode to the same bytes. This is the defence against ambiguous encoding. `k_dr` and `k_spqr` are 32 bytes in libsignal (`rust/protocol/src/ratchet.rs`, `ratchet/keys.rs`).
+3. **The mix (settled: message-key layer).** libsignal derives message keys as `HKDF(salt = k_spqr, ikm = seed, "WhisperMessageKeys")` (`ratchet/keys.rs`, `derive_keys`). Shaivra replaces only the salt, and only when a covert key is active (spec §4.2):
    ```
-   xc   = SHA-256("shaivra/xc/v1" ∥ u64(ep_vis) ∥ tip_vis ∥ u64(ep_cov) ∥ tip_cov)
-   body = u64(ep_cov) ∥ ct_mceliece ∥ xc
-   sig  = SQIsign.Sign(sk_lane, "shaivra/lane-sig/v1" ∥ body)
-   payload = body ∥ sig
+   salt = k_spqr                                                    if k_cov = ⊥   (byte-identical to libsignal)
+   salt = HMAC(k_spqr or 0^32, "shaivra/msg-salt/v1" ∥ u64(ep_cov) ∥ k_cov)   otherwise
    ```
-   `ep_vis` goes inside `xc` on purpose. Each side compares the peer's `xc` against **its own visible tip at that epoch**, not its latest tip. Reordering and message loss then cannot cause a false clone alarm (see Step 6).
-6. **The claims list.** Number every **[CLAIM]** from YOLO and name the step that tests it.
+   Root and chain keys are untouched, so the Triple Ratchet stays unchanged, as `goal.md` requires. The trade-off: the covert strand protects message keys only while it is active, and does not heal the root chain.
+4. **Key agreement without a header field.** Covert keys are chosen by bounded trial decryption against libsignal's existing MAC: the active key, then at most one pending key. Once active, there is no downgrade to ⊥ (spec §4.3, §5.5).
+5. **The covert epoch payload** (336 B; spec §5.3 and §6). `xc` commits to both visible directions' hash chains *with their message counts* and to the covert chain. Each side checks the peer's `xc` against its own records at those counts, so reordering and loss cannot cause a false clone alarm (Step 6).
+6. **The claims list.** Spec §9 registers claims C1–C8 and the gate that tests each one. Spec §10 lists every deviation from YOLO, with its reason.
 
 **Gate 0:** the spec has no "TBD" in any byte layout, and every [CLAIM] is mapped to a step.
 
@@ -137,10 +127,10 @@ Write the property in two forms, because neither one covers it alone.
 
 **(a) Symbolic (Tamarin 1.12 or ProVerif).** Model `k_cov` as **adversary-chosen**: the attacker supplies it, possibly as a function of everything it has seen. Then prove:
 
-- **L1 Secrecy preservation:** if `rk` is secret, *or* the round's `k_dr` is honest and secret, *or* `k_spqr` is honest and secret, then `rk'` is secret. This must hold for every `k_cov`.
-- **L2 PCS preservation:** after a full state compromise, one honest DR round trip, or one honest SPQR epoch, restores secrecy of later message keys. This is exactly as in the Triple Ratchet without the fourth strand.
-- **L3 No strand confusion:** no `(k_dr, k_spqr, ⊥)` and `(k_dr', k_spqr', k_cov)` produce the same `ikm` unless the components are equal. This tests the encoding from Step 0.
-- **L4 Epoch binding:** a replayed or rolled-back covert key changes `info`, so it cannot reproduce an earlier `rk'`.
+- **L1 Secrecy preservation:** for every adversary-chosen `k_cov`, a message key is secret whenever its `seed` is secret *or* its `k_spqr` is secret. This is spec claim C1.
+- **L2 PCS preservation:** after a full state compromise, one honest DR round trip or one honest SPQR epoch restores secrecy of later message keys, exactly as in the unmodified Triple Ratchet.
+- **L3 No input confusion:** two different `(ep_cov, k_cov)` pairs, or ⊥ and any present key, never yield the same salt input. This tests item 2's encoding.
+- **L4 Epoch binding and no downgrade:** a replayed or rolled-back covert key yields different message keys. After activation, a receiver never accepts a message under `k_cov = ⊥` (spec §4.3).
 - **Sanity lemmas:** every rule is reachable (an `exists-trace` lemma per step). Without these, a model that proves L1 by never running is useless.
 
 Starting points, all in the corpus or linked:
@@ -152,9 +142,10 @@ Starting points, all in the corpus or linked:
 
 **(b) Computational write-up.** A symbolic model treats HKDF as a perfect hash, so it **cannot** see the real risk. The real risk is whether HMAC stays a PRF in its *message* input when part of that input is adversarial. Write a two-page argument:
 
-- When `rk` is secret, `HKDF-Extract(rk, ikm)` is HMAC keyed by `rk`. This is a PRF, so adversarial `ikm` does no harm.
-- When `rk` is compromised, security rests on HMAC as a **dual PRF**, keyed through `ikm` by the honest `k_dr` or `k_spqr`. Concatenation followed by HKDF-Extract is the hybrid-KEM combiner whose security under the dual-PRF assumption on HMAC was proven by Bindel et al. ([discussion](https://arxiv.org/pdf/2611.21528)). The dual-PRF property of HMAC was itself only rigorously established in 2023 ([draft-wang-cfrg-key-combiners](https://www.ietf.org/archive/id/draft-wang-cfrg-key-combiners-01.txt)).
-- State the gap honestly: in those proofs the honest secret sits at a fixed position among other inputs of fixed length. Step 0 now fixes every strand at 32 bytes with no length field (settled 2026-12-02), so the honest strands sit at fixed positions whatever `k_cov` is. The write-up must still check that an adversarial `k_cov` in the last position, together with the presence tags, stays within the proven combiner shape.
+- **When `k_spqr` is secret,** `salt = HMAC(k_spqr, …)` is a PRF output whatever `k_cov` is. HKDF then proceeds exactly as in libsignal, with a pseudorandom salt.
+- **When only `seed` is secret,** `HKDF-Extract(salt, seed)` is HMAC keyed through its *message* input by `seed`. This is the **dual-PRF** assumption. The salt may be adversarial, but it is chosen without knowledge of `seed`. Concatenation followed by HKDF-Extract is the hybrid-KEM combiner whose security under the dual-PRF assumption on HMAC was proven by Bindel et al. ([discussion](https://arxiv.org/pdf/2611.21528)). The dual-PRF property of HMAC was itself only rigorously established in 2023 ([draft-wang-cfrg-key-combiners](https://www.ietf.org/archive/id/draft-wang-cfrg-key-combiners-01.txt)).
+- **When only `k_cov` is secret** (claim C2), HMAC keyed by a known `s0` must still be a PRF through its message input. This is again the dual-PRF assumption, applied to a fixed 47-byte input with the key at a fixed offset (item 2).
+- State the gaps honestly: these arguments assume the salt is independent of `seed`, and that the dual-PRF assumption holds for HMAC-SHA-256. Write both down.
 
 ### 4.2 Deliverables
 
@@ -187,12 +178,12 @@ Procedure:
 
 ### 5.2 Capacity: does one covert epoch fit in a week?
 
-The payload is **336 B** (Appendix A). With rate-½ fountain coding it becomes **5,376 bits** of cover capacity per covert epoch. The kill criterion is one epoch per week.
+The payload is **336 B** (Appendix A). After the payload AEAD, per-chunk encryption and RaptorQ's 4-byte packet ID, the embedded cost per covert epoch is `2·⌈352/T⌉ × (T + 40)` bytes at rate ½, where T is the symbol size (spec §7.2). That is about **6,912 bits** at T = 176 and **9,984 bits** at T = 64. The figure of 5,376 bits used earlier ignored that overhead, and is only a lower bound. The kill criterion is one epoch per week.
 
 | Scheme (corpus) | Published rate | Tokens needed per epoch | Notes |
 |---|---|---|---|
-| List-decoding PSS (`2604.21394`) | Approaches the mean token entropy H bits/token; F1 of a steganalyser ≈ 50% | ≈ 5,376 / H. **H is unmeasured for your carrier.** | White-box. Needs Gate 2a. |
-| Feedback coding, BAM (`2609.24994`) | 8 bits in about 50 tokens, 0–0.1% error | ≈ 33,600 tokens | Black-box: shared seed only. 6–30% slower than ArcMark. |
+| List-decoding PSS (`2604.21394`) | Approaches the mean token entropy H bits/token; F1 of a steganalyser ≈ 50% | ≈ (6,912 to 9,984) / H. **H is unmeasured for your carrier.** | White-box. Needs Gate 2a. |
+| Feedback coding, BAM (`2609.24994`) | 8 bits in about 50 tokens, 0–0.1% error | ≈ 43,000–62,000 tokens | Black-box: shared seed only. 6–30% slower than ArcMark. |
 | Seed channel (`2606.09135`) | 32 bits per generation, recovered from about 300 tokens with a known prompt | about 168 generations | No sampler change. The payload must already be uniform-looking ciphertext. |
 
 Procedure:
@@ -201,7 +192,7 @@ Procedure:
 2. Measure the per-token entropy H on that corpus with the pinned model.
 3. Compute weekly capacity = H × (tokens the user really generates per week) × (fraction of the time the user would accept assisted text).
 
-**Gate 2b:** measured weekly capacity ≥ 5,376 bits, with margin. **If not:** shrink the payload (drop SQIsign and authenticate with a MAC keyed from the visible lane, giving 136 B) and re-measure. If even that fails, the avenue shrinks to "covert PSK refresh" (`analysis/02-avenue.md` §3).
+**Gate 2b:** measured weekly capacity ≥ the embedded cost per epoch for the chosen T (≥ 6,912 bits), with margin. **If not:** shrink the payload (drop SQIsign and authenticate with a MAC keyed from the visible lane, giving 136 B) and re-measure. If even that fails, the avenue shrinks to "covert PSK refresh" (`analysis/02-avenue.md` §3).
 
 ---
 
@@ -245,7 +236,7 @@ Rules from `rules/rust.md` that bite here:
    - *Uniqueness:* no two epochs yield the same key.
    - *Liveness:* when loss is below the fountain code's overhead, every epoch eventually completes.
 3. **Erasure coding:** wrap the payload with `raptorq` (RFC 6330, Apache-2.0). Reconstruction succeeds with probability 1 − 1/256^(h+1) after K + h packets ([raptorq docs](https://docs.rs/crate/raptorq/latest)). Pick the overhead h from Step 2's measured loss rate.
-4. **Real KEM:** swap `FakeKem` for Classic McEliece 348864. The public key (261,120 B) is sent **once per rotation period over the visible lane**, signed with ML-DSA. Only the 96 B ciphertext travels covertly.
+4. **Real KEM:** swap `FakeKem` for Classic McEliece 348864. The public key (261,120 B) is sent **once per rotation period inside the visible session** (spec §5.1). Its authenticity is the session's own, which is classical. YOLO's ML-DSA signature is dropped, because Signal has no ML-DSA identity key to verify it against (spec §10, D-3). Only the 96 B ciphertext travels covertly.
 5. **Real lane signature:** SQIsign `p324_3` through `shaivra-sqisign-sys` (D4). The clone's `api.h` gives an 83 B public key and a 200 B signature. Test against the KAT files in `the-sqisign/KAT`. SQIsign is a NIST additional-signatures **round-3** candidate, not a standard ([NIST, May 2026](https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc)). Keep it behind the `LaneSigner` trait so it can be replaced.
 
 **Gate 3:** 100% of the property tests pass on ≥ 10⁵ random schedules with real primitives. The KAT tests pass. `cargo clippy -D warnings` is clean.
@@ -256,7 +247,7 @@ Rules from `rules/rust.md` that bite here:
 
 **Input:** the scheme chosen by Step 2. **Output:** `crates/shaivra-stego/`.
 
-1. **Encrypt before you embed.** The embedded bits must already be pseudorandom. `2606.09135` notes that its "perfect security" argument assumes a uniform seed. Derive the stego key per YOLO §3.2: `K_stego = HKDF(root_k ∥ device_share, "shaivra/stego/v1" ∥ epoch)`. Encrypt the chunk with an AEAD under a key derived from it.
+1. **Encrypt before you embed.** The embedded bits must already be pseudorandom. `2606.09135` notes that its "perfect security" argument assumes a uniform seed. Derive the stego key per spec §7.1, from both parties' rotation secrets plus an optional *shared* twin-PUF secret. A local-only PUF cannot be used, because the peer could not compute it (spec §10, D-2). Encrypt every chunk, header included, under an AEAD with a random nonce, as in spec §7.2.
 2. **Implement the codec as a `Carrier`**, so Step 3's property tests run unchanged over real cover text.
 3. **Harness:** run inference out of process (the pinned model from Step 2), and give the codec only token distributions or token IDs. That keeps model code out of the trusted core.
 4. **Measure real throughput:** bits per token, decode error rate, and time per epoch, on the carrier corpus from Step 2.
@@ -327,7 +318,7 @@ That paper found Hamming-weight checks look normal *even when the key was fully 
 ## 9. Step 6 (P4) — Quad combiner and clone tripwire
 
 1. **Simulation first.** Build a Triple-Ratchet-shaped harness in `shaivra-core` from the `spqr` crate's SCKA plus a DR model. D2 (AGPL) allows this. Integration with production libsignal comes later and is optional.
-2. **Combiner:** implement Step 0's root step exactly as specified. Its unit tests are Tamarin lemmas L3–L4, re-expressed as byte-level tests.
+2. **Message-key mix:** implement spec §4.2–§4.3 exactly: the salt mix, bounded trial decryption and no downgrade. Its unit tests are lemmas L3–L4, re-expressed as byte-level tests, plus a test that with `k_cov = ⊥` the message keys are byte-identical to libsignal's.
 3. **Tripwire:** each side keeps a ring buffer of `(ep_vis, tip_vis)`. On receiving a covert epoch, look up the peer's claimed `ep_vis` and compare `xc` in constant time.
    - A **match** confirms the epoch.
    - A **mismatch** raises `CLONE_SUSPECTED` and forces full re-initialisation.
@@ -396,20 +387,25 @@ Do this only after Gates 1, 3, 5 and 6 pass. Under D7, the CLI drives a **sessio
 | Epoch counter | 8 | spec |
 | Cross-lane commitment `xc` | 32 | spec (SHA-256) |
 | **Covert payload per epoch** | **336** | 96 + 200 + 8 + 32 |
-| After rate-½ fountain coding | 672 (5,376 bits) | Step 2 |
+| Encrypted payload (AEAD tag) | 352 | spec §7.2 |
+| Embedded per epoch, rate ½: `2·⌈352/T⌉ × (T + 40)` | 864 (T = 176) to 1,248 (T = 64) | spec §7.2; Step 2 |
 | Payload without SQIsign (MAC instead) | 136 | Step 2 fallback |
 
 ## Appendix B — Domain-separation registry (v1)
 
 | Label | Used for |
 |---|---|
-| `shaivra/root/v1` | Combiner HKDF info |
-| `shaivra/xc/v1` | Cross-lane commitment |
-| `shaivra/lane-sig/v1` | Prefix of the SQIsign-signed message |
-| `shaivra/stego/v1` | Stego key derivation |
-| `shaivra/payload/v1` | AEAD over covert chunks |
-| `shaivra/hedge/v1` | Hedged-entropy derivation (§8.3) |
-| `shaivra/cov-key/v1` | Derivation of the 32 B covert strand key |
+| `shaivra/msg-salt/v1` | Message-key salt mix (spec §4.2) |
+| `shaivra/cov-key/v1` | 32 B covert strand key (spec §5.4) |
+| `shaivra/xc/v1` | Cross-lane commitment (spec §6) |
+| `shaivra/tip/v1` | Transcript hash chains (spec §6) |
+| `shaivra/lane-sig/v1` | Prefix of the SQIsign-signed message (spec §5.3) |
+| `shaivra/lane-keys/v1` | Lane-key announcement (spec §5.1) |
+| `shaivra/stego/v1` | Stego key (spec §7.1) |
+| `shaivra/payload/v1` | Payload and chunk AEAD (spec §7.2) |
+| `shaivra/hedge/v1` | Hedged entropy (spec §8, §8.3 here) |
+
+`shaivra/root/v1` from earlier drafts is retired: Shaivra no longer touches the root key.
 
 ## Appendix C — Dependency shortlist (as settled in §2)
 

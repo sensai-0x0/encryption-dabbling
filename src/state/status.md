@@ -1,6 +1,6 @@
 # Status
 
-- **Phase:** pre-P0 (scaffold; build decisions D1–D7 settled)
+- **Phase:** Step 0 (spec draft written; awaiting Gate 0 review)
 - **Branch:** `develop` (working); `main` is the release line
 - **Updated:** 2026-12-02
 
@@ -19,12 +19,15 @@
 - [x] Build decisions D1–D7 settled (see `log.md`, 2026-12-02, and `docs/IMPLEMENTATION.md` §2).
 - [x] AGPL-3.0 licence added (`LICENSE.md`, verbatim FSF text) (D2).
 - [x] Field-guide chapters 01–06 verified against the repository and corrected.
+- [x] Mixing point settled: message-key layer, so the Triple Ratchet stays unchanged (spec §4).
+- [x] `Cargo.toml` declares `license = "AGPL-3.0-only"`; `shaivra-cli` inherits it.
+- [x] Step 0 deliverable drafted: `docs/spec/shaivra-v1.md`.
 
 ## Next
 
-- [ ] Step 0: freeze the byte-level spec (`docs/spec/shaivra-v1.md`) and the Tamarin lemma set L1–L4.
+- [ ] Gate 0: review `docs/spec/shaivra-v1.md` (draft v1). Every byte layout is fixed; claims C1–C8 are mapped to gates. Freeze it, or return comments.
+- [ ] Step 1: Tamarin/ProVerif model of the message-key mix, with lemmas L1–L4 (IMPLEMENTATION §4.1).
 - [ ] Step 2a: run the determinism and capacity measurement alongside P0 (kill gate).
-- [ ] Decide where the strands are mixed: root key or message-key layer (IMPLEMENTATION §3, item 4). libsignal mixes SPQR at the message-key layer. Needed before Gate 0.
 - [ ] Create the `crates/` workspace members when P1 starts (D1; needs a `Cargo.toml` edit).
 - [ ] Design the structured command palette (commands, key handling, layout) before coding it.
 - [ ] Align `cipher::Backend` with the P1 carrier API before either hardens.

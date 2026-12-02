@@ -2,6 +2,17 @@
 
 Append-only. Newest first. One entry per working session or phase change.
 
+## 2026-12-02 — Mixing point, Cargo licence, spec v1 draft
+
+- **Mixing point (lead decision).** The covert key is mixed at the message-key layer. libsignal derives message keys as `HKDF(salt = k_spqr, ikm = seed, "WhisperMessageKeys")` (`ratchet/keys.rs`, commit `68ba4f5`). Shaivra replaces only that salt, with `HMAC(k_spqr or 0^32, "shaivra/msg-salt/v1" ∥ u64(ep_cov) ∥ k_cov)`, and only while a covert key is active. The root and chain keys are untouched. Trade-off: no healing of the root chain. The label `shaivra/root/v1` is retired.
+- **Cargo licence (lead go-ahead).** Added `license = "AGPL-3.0-only"` to `[workspace.package]` and `license.workspace = true` to `cli/Cargo.toml`. fmt, clippy and all 14 tests pass.
+- **Spec.** Drafted `docs/spec/shaivra-v1.md` (Step 0). Writing it at byte level exposed three problems in YOLO, recorded as deviations D-1 to D-5:
+  - the stego key cannot depend on a *local* PUF, because the peer cannot compute it, so it needs a shared or twin secret;
+  - YOLO’s ML-DSA signature on lane keys has no ML-DSA identity to verify against, so v1 inherits the session’s classical authentication;
+  - which covert key protects a message must be settled without a visible header field, so v1 uses bounded trial decryption against libsignal’s MAC.
+- **Capacity correction.** Real embedded cost per epoch is `2·⌈352/T⌉ × (T + 40)` bytes (about 6.9–10 kbit), not 5,376 bits. Updated IMPLEMENTATION §5.2 and Appendix A.
+- **Not changed:** `goal.md` and `analysis/YOLO.md` still describe root-key mixing and a public-seed extractor. The spec states that it supersedes YOLO where they differ.
+
 ## 2026-12-02 — Licence, entropy fix, fixed-length strands, docs verification
 
 - **Licence.** Added `LICENSE.md` with the verbatim AGPL-3.0 text from
